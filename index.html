@@ -50,8 +50,6 @@
     }
     button:hover { opacity: 0.9; }
     .status { font-size: 12px; color: var(--muted); margin-bottom: 14px; min-height: 16px; }
-
-    /* KPI Kartları */
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px; margin-bottom: 16px;
@@ -63,15 +61,11 @@
     .card-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .card-val { font-size: 21px; font-weight: 700; color: #fff; }
     .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    /* 2x2 Grafik Alanı */
     .charts-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
     }
     @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
     .chart-box { height: 245px; position: relative; }
-
-    /* DCF & Outlook */
     .outlook-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px; margin-top: 12px;
@@ -89,8 +83,6 @@
     }
     .dcf-pill span { color: var(--muted); display: block; font-size: 11px; margin-bottom: 2px; }
     .dcf-pill strong { font-size: 15px; color: #fff; }
-
-    /* Tablo */
     .table-wrap {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 12px; overflow-x: auto; margin-top: 16px;
@@ -128,7 +120,6 @@
     </div>
     <div class="status" id="statusMsg">Tablodan herhangi bir hisseye tıkla; tüm temel rasyo grafikleri ve Outlook DCF simülatörü o hisseye göre güncellenir. BIST hisseleri için sonuna <strong>.IS</strong> ekle.</div>
 
-    <!-- Üst KPI Kartları -->
     <div class="kpi-grid">
       <div class="card">
         <div class="card-title">Seçili Hisse &amp; Fiyat</div>
@@ -152,7 +143,6 @@
       </div>
     </div>
 
-    <!-- DCF & Şirket Outlook Paneli -->
     <div class="card" style="margin-bottom:16px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
         <div class="card-title" style="margin:0;font-size:14px;color:#fff;">DCF Simülatörü &amp; Şirket Outlook Verileri (Forward F/K Hesabı)</div>
@@ -196,7 +186,6 @@
       </div>
     </div>
 
-    <!-- 2x2 Temel Analiz Grafikleri -->
     <div class="charts-grid">
       <div class="card">
         <div class="card-title">Temel Rasyolar Radar Grafiği (0–100 Güç Skoru)</div>
@@ -216,7 +205,6 @@
       </div>
     </div>
 
-    <!-- Hisse Tablosu -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -240,7 +228,6 @@
   </div>
 
   <script>
-    // https://atlasquant-api.ibrahimaltin4141.workers.dev
     const API_BASE = "https://atlasquant-api.ibrahimaltin4141.workers.dev";
 
     let stocks = [];
@@ -257,7 +244,6 @@
     function updateCharts(s, fwdPe, baseEps, fwdEps, projYears, projValues) {
       if (!s) return;
 
-      // 1. Radar Grafiği
       const pos52 = (s.price != null && s.fiftyTwoWeekHigh && s.fiftyTwoWeekLow && s.fiftyTwoWeekHigh > s.fiftyTwoWeekLow)
         ? clamp(((s.price - s.fiftyTwoWeekLow) / (s.fiftyTwoWeekHigh - s.fiftyTwoWeekLow)) * 100)
         : 55;
@@ -294,7 +280,6 @@
         }
       });
 
-      // 2. Çarpan Karşılaştırması Grafiği
       const multLabels = ['Mevcut F/K', 'Forward F/K', 'FD/FAVÖK'];
       const multVals = [s.pe || 0, fwdPe || 0, s.evEbitda || 0];
       if (multiplesChart) multiplesChart.destroy();
@@ -319,7 +304,6 @@
         }
       });
 
-      // 3. 5 Yıllık DCF Nakit Akışı (EPS) Projeksiyonu
       if (dcfChart) dcfChart.destroy();
       dcfChart = new Chart(document.getElementById('dcfChart'), {
         type: 'bar',
@@ -342,7 +326,6 @@
         }
       });
 
-      // 4. Kârlılık & Büyüme Oranları
       const gSlider = Number(document.getElementById('sGrowth').value);
       const netMarginSlider = Number(document.getElementById('sNetMargin').value);
       if (marginsChart) marginsChart.destroy();
@@ -430,4 +413,103 @@
       document.getElementById('kpiScore').innerHTML = `${s.score != null ? s.score : '-'} / 100 <span class="badge ${s.signal}" style="vertical-align:middle;">${s.signal}</span>`;
       document.getElementById('kpiDebt').textContent = `Borç/Özkaynak: ${fmt(s.debtToEquity)}`;
 
-      if (s.revenueGrowthPct != null && s.revenueGrowthPct > 0 && s.revenue
+      if (s.revenueGrowthPct != null && s.revenueGrowthPct > 0 && s.revenueGrowthPct <= 60) {
+        document.getElementById('sGrowth').value = Math.round(s.revenueGrowthPct);
+      }
+      if (s.operatingMarginPct != null && s.operatingMarginPct > 0 && s.operatingMarginPct <= 55) {
+        document.getElementById('sNetMargin').value = Math.round(s.operatingMarginPct);
+      }
+
+      updateDCF();
+    }
+
+    function render() {
+      document.getElementById('countInfo').textContent = `${stocks.length} hisse`;
+      const tbody = document.getElementById('tableBody');
+      if (!stocks.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:24px;">Henüz hisse yok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = stocks.map(s => {
+        const key = s.yfSymbol || s.symbol;
+        const chg = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
+        return `
+          <tr class="${key === selectedSymbol ? 'active-row' : ''}" data-key="${key}">
+            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''}</span></td>
+            <td>${s.market || '-'}</td>
+            <td>${s.price != null ? `${s.price} ${s.currency || ''}` : '-'}</td>
+            <td>${chg}</td>
+            <td>${fmt(s.pe)}</td>
+            <td>${fmt(s.evEbitda)}</td>
+            <td>${fmt(s.revenueGrowthPct, '%')}</td>
+            <td>${fmt(s.operatingMarginPct, '%')}</td>
+            <td>${fmt(s.debtToEquity)}</td>
+            <td><strong>${s.score != null ? s.score : '-'}</strong></td>
+            <td><span class="badge ${s.signal}">${s.signal}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('tr[data-key]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          selectedSymbol = tr.dataset.key;
+          document.getElementById('inOutlookEps').value = '';
+          render();
+        });
+      });
+
+      renderSelected();
+    }
+
+    async function fetchLiveStock() {
+      const input = document.getElementById('liveTickerInput');
+      const status = document.getElementById('statusMsg');
+      const symbol = input.value.trim().toUpperCase();
+      if (!symbol) return;
+
+      status.textContent = `${symbol} için canlı veri getiriliyor...`;
+      try {
+        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(symbol)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Hisse bulunamadı");
+
+        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
+        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data };
+        else stocks.unshift(data);
+
+        selectedSymbol = data.yfSymbol;
+        document.getElementById('inOutlookEps').value = '';
+        input.value = '';
+        status.textContent = `${data.yfSymbol} canlı güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
+        render();
+      } catch (err) {
+        status.textContent = `Hata: ${err.message}`;
+      }
+    }
+
+    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
+    document.getElementById('liveTickerInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') fetchLiveStock();
+    });
+    ['sGrowth', 'sNetMargin', 'sWacc', 'sTerm', 'sMargin', 'inOutlookEps'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDCF);
+    });
+
+    (async function init() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (res.ok) {
+          const d = await res.json();
+          stocks = Array.isArray(d.stocks) ? d.stocks : [];
+          if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
+          document.getElementById('metaInfo').textContent = `Otomatik liste yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
+        }
+      } catch (_) {
+        document.getElementById('metaInfo').textContent = 'Canlı terminal hazır';
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
