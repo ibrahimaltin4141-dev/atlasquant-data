@@ -1,1246 +1,157 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finansal Yatırım Karar Destek Terminali</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            slate: {
-              850: '#151e2e',
-              900: '#0f172a',
-              950: '#080d1a',
-            },
-            emerald: { 450: '#10b981' }
-          }
-        }
-      }
-    }
-  </script>
+  <title>AtlasQuant | Sınırsız Canlı Arama</title>
   <style>
-    body {
-      background-color: #080d1a;
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
+    :root {
+      --bg: #0b1120; --panel: #111827; --border: #1f2937;
+      --text: #e5e7eb; --muted: #9ca3af; --accent: #38bdf8;
+      --buy: #22c55e; --watch: #f59e0b; --hold: #94a3b8; --sell: #ef4444;
     }
-    .font-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    /* Range slider styling */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #1e293b;
-      height: 6px;
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #38bdf8;
-      cursor: pointer;
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
-    }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      backdrop-filter: blur(8px);
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1150px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0; font-size: 22px; color: var(--accent); }
+    .meta { font-size: 13px; color: var(--muted); }
+    .search-box { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; background: var(--panel); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
+    input { flex: 1; min-width: 220px; background: #0b1120; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; font-size: 14px; outline: none; }
+    input:focus { border-color: var(--accent); }
+    button { background: var(--accent); color: #0b1120; border: none; border-radius: 8px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .status { font-size: 13px; color: var(--muted); margin-bottom: 12px; min-height: 18px; }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .symbol { font-weight: 700; color: #fff; }
+    .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .pos { color: var(--buy); font-weight: 600; }
+    .neg { color: var(--sell); font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .AL { background: rgba(34,197,94,0.15); color: var(--buy); }
+    .İZLE { background: rgba(245,158,11,0.15); color: var(--watch); }
+    .TUT { background: rgba(148,163,184,0.15); color: var(--hold); }
+    .SAT { background: rgba(239,68,68,0.15); color: var(--sell); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 glass-card border-b border-slate-800 px-4 lg:px-6 py-3">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-900/40">
-            <i class="fa-solid fa-chart-line text-white text-lg"></i>
-          </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-              AtlasQuant <span class="text-xs font-medium px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30">v2.4 Terminal</span>
-            </h1>
-            <p class="text-[11px] text-slate-400">BIST & ABD Finansal Yatırım Karar Destek Sistemi</p>
-          </div>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AtlasQuant • Sınırsız Canlı Hisse Terminali</h1>
+        <div class="meta" id="metaInfo">Başlatılıyor...</div>
       </div>
+      <div class="meta" id="countInfo">0 hisse</div>
+    </header>
 
-      <!-- Stock Selector & Action Buttons -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="relative flex items-center">
-          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3"></i>
-          <select id="stock-selector" class="pl-8 pr-8 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm font-medium text-white focus:outline-none focus:border-sky-500 cursor-pointer">
-            <!-- JS ile doldurulacak -->
-          </select>
-        </div>
-
-        <button id="btn-fav-toggle" onclick="toggleFavoriteCurrent()" class="p-2 px-3 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-300 transition flex items-center gap-1.5 text-xs font-medium" title="İzleme Listesine Ekle/Çıkar">
-          <i class="fa-regular fa-star text-amber-400" id="fav-icon"></i>
-          <span class="hidden sm:inline">Favori</span>
-        </button>
-
-        <button onclick="openModal('import-modal')" class="py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
-          <i class="fa-solid fa-file-import"></i>
-          <span>Veri Yapıştır / İçe Aktar</span>
-        </button>
-
-        <button onclick="openModal('edit-modal')" class="py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Manuel Düzenle</span>
-        </button>
-      </div>
+    <div class="search-box">
+      <input type="text" id="liveTickerInput" placeholder="İstediğin hisseyi yaz (ör: AAPL, PLTR, KO, EREGL.IS, SASA.IS)..." />
+      <button id="fetchBtn">Canlı Getir &amp; Listeye Ekle</button>
     </div>
+    <div class="status" id="statusMsg">BIST hisseleri için sonuna <strong>.IS</strong> ekle (ör: EREGL.IS).</div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto mt-3 pt-2 border-t border-slate-800/80 flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1">
-      <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-slate-800 text-sky-400 border border-slate-700">
-        <i class="fa-solid fa-gauge-high mr-1.5"></i>Özet & Skor
-      </button>
-      <button onclick="switchTab('dcf')" data-tab="dcf" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
-        <i class="fa-solid fa-calculator mr-1.5"></i>DCF & Değerleme
-      </button>
-      <button onclick="switchTab('ratios')" data-tab="ratios" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
-        <i class="fa-solid fa-heart-pulse mr-1.5"></i>Finansal Sağlık & Grafikler
-      </button>
-      <button onclick="switchTab('watchlist')" data-tab="watchlist" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
-        <i class="fa-solid fa-table-list mr-1.5"></i>Karşılaştırma & İzleme Listesi
-      </button>
-      <button onclick="switchTab('notes')" data-tab="notes" class="tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
-        <i class="fa-solid fa-pen-to-square mr-1.5"></i>Yatırım Tezi & Notlar
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-6 py-5 space-y-5">
-
-    <!-- CORS / Veri Kaynağı Bilgi Bandı -->
-    <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-      <div class="flex items-start sm:items-center gap-2.5 text-amber-200/90">
-        <i class="fa-solid fa-circle-info text-amber-400 mt-0.5 sm:mt-0"></i>
-        <span><strong>Veri Modu:</strong> Tarayıcı CORS kısıtlamaları nedeniyle Midas Atlas verileri doğrudan çekilemez. Önceden yüklenmiş gerçekçi örnek verileri inceleyebilir, <strong>"Veri Yapıştır / İçe Aktar"</strong> ile Midas tablolarınızı yapıştırabilir veya değerleri manuel güncelleyebilirsiniz.</span>
-      </div>
-      <span id="last-updated-badge" class="text-[11px] font-mono text-slate-400 whitespace-nowrap bg-slate-800 px-2.5 py-1 rounded border border-slate-700"></span>
-    </div>
-
-    <!-- Üst Özet Kartı (Her sekmede görünür) -->
-    <section class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-700/80 shadow-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-        <!-- Hisse Kimliği & Fiyat -->
-        <div class="lg:col-span-5 flex flex-col gap-2">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span id="ui-market-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">NASDAQ</span>
-            <span id="ui-sector" class="text-xs text-slate-400 font-medium">Yarı İletken & Yapay Zeka</span>
-            <span id="ui-currency-badge" class="text-[11px] font-mono text-slate-500">Para Birimi: USD</span>
-          </div>
-          <div class="flex items-baseline gap-3 flex-wrap">
-            <h2 id="ui-name" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">NVIDIA Corp.</h2>
-            <span id="ui-ticker" class="text-lg font-mono font-semibold text-sky-400">NVDA</span>
-          </div>
-          <div class="flex items-baseline gap-3 mt-1">
-            <span id="ui-price" class="text-3xl sm:text-4xl font-bold font-num text-white">$138.50</span>
-            <span id="ui-upside-pill" class="px-2.5 py-1 rounded-lg text-xs font-bold font-num bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-              DCF Potansiyeli: +18.4%
-            </span>
-          </div>
-        </div>
-
-        <!-- Karar Destek Skoru & Sinyal -->
-        <div class="lg:col-span-4 flex items-center gap-4 bg-slate-900/90 p-3.5 rounded-xl border border-slate-800">
-          <div class="relative w-20 h-20 flex-shrink-0">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
-              <path class="text-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.2" />
-              <path id="score-ring" class="text-emerald-400 transition-all duration-700" stroke-dasharray="78, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="ui-score" class="text-xl font-bold font-num text-white">78</span>
-              <span class="text-[9px] text-slate-400 uppercase tracking-wider">Skor</span>
-            </div>
-          </div>
-          <div class="flex-1">
-            <div class="text-xs text-slate-400 mb-1">Karar Destek Sinyali</div>
-            <div id="ui-signal-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-sm font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-              <i class="fa-solid fa-arrow-trend-up"></i> AL
-            </div>
-            <p id="ui-signal-desc" class="text-[11px] text-slate-400 mt-1.5 leading-snug">Yüksek kârlılık ve güçlü nakit akışı büyümesi fiyatlanıyor.</p>
-          </div>
-        </div>
-
-        <!-- Hızlı Aksiyon / Piyasa Değeri -->
-        <div class="lg:col-span-3 grid grid-cols-2 gap-2.5">
-          <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800">
-            <div class="text-[11px] text-slate-400">Piyasa Değeri</div>
-            <div id="ui-mcap" class="text-sm font-bold font-num text-white mt-0.5">$3.4T</div>
-          </div>
-          <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800">
-            <div class="text-[11px] text-slate-400">İçsel Değer (DCF)</div>
-            <div id="ui-fair-value-top" class="text-sm font-bold font-num text-sky-400 mt-0.5">$164.00</div>
-          </div>
-          <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800">
-            <div class="text-[11px] text-slate-400">FCF Getirisi</div>
-            <div id="ui-fcf-yield-top" class="text-sm font-bold font-num text-white mt-0.5">2.1%</div>
-          </div>
-          <div class="bg-slate-900/70 p-2.5 rounded-lg border border-slate-800">
-            <div class="text-[11px] text-slate-400">ROE (%)</div>
-            <div id="ui-roe-top" class="text-sm font-bold font-num text-emerald-400 mt-0.5">115.2%</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 1: ÖZET & SKOR -->
-    <div id="tab-overview" class="tab-content space-y-5">
-      <!-- Temel Göstergeler Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="kpi-grid">
-        <!-- JS ile doldurulacak -->
-      </div>
-
-      <!-- Skor Dağılımı ve Hızlı DCF Önizleme -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-slate-800">
-          <h3 class="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-layer-group text-sky-400"></i> Karar Destek Skor Kırılımı
-          </h3>
-          <div id="score-breakdown-list" class="space-y-3.5">
-            <!-- JS ile doldurulacak -->
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5 border border-slate-800 flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-              <i class="fa-solid fa-chart-column text-emerald-400"></i> Çeyreklik/Yıllık Gelir, FAVÖK ve FCF Trendi
-            </h3>
-            <span class="text-[11px] text-slate-400 font-mono" id="chart-unit-label">Milyar USD</span>
-          </div>
-          <div class="relative flex-1 min-h-[240px]">
-            <canvas id="trendChartOverview"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: DCF & DEĞERLEME -->
-    <div id="tab-dcf" class="tab-content hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Slider Kontrolleri -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-slate-800 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-semibold text-white flex items-center gap-2">
-              <i class="fa-solid fa-sliders text-sky-400"></i> DCF Varsayımları
-            </h3>
-            <button onclick="resetDCFDefaults()" class="text-xs text-sky-400 hover:underline">Varsayılana Dön</button>
-          </div>
-
-          <div class="space-y-4">
-            <!-- WACC -->
-            <div>
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-300 font-medium">WACC (Sermaye Maliyeti)</span>
-                <span id="val-wacc" class="font-num font-bold text-sky-400">9.5%</span>
-              </div>
-              <input type="range" id="slider-wacc" min="5" max="25" step="0.5" value="9.5" class="w-full" oninput="updateDCF()">
-              <div class="flex justify-between text-[10px] text-slate-500 mt-1"><span>%5 (Düşük Risk)</span><span>%25 (Yüksek Risk/BIST)</span></div>
-            </div>
-
-            <!-- Büyüme Oranı -->
-            <div>
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-300 font-medium">5 Yıllık FCF Büyüme Oranı</span>
-                <span id="val-growth" class="font-num font-bold text-emerald-400">18.0%</span>
-              </div>
-              <input type="range" id="slider-growth" min="-10" max="60" step="1" value="18" class="w-full" oninput="updateDCF()">
-              <div class="flex justify-between text-[10px] text-slate-500 mt-1"><span>%-10</span><span>%60</span></div>
-            </div>
-
-            <!-- Terminal Büyüme -->
-            <div>
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-300 font-medium">Terminal Büyüme Oranı (g)</span>
-                <span id="val-terminal" class="font-num font-bold text-indigo-400">3.0%</span>
-              </div>
-              <input type="range" id="slider-terminal" min="1" max="8" step="0.5" value="3.0" class="w-full" oninput="updateDCF()">
-              <div class="flex justify-between text-[10px] text-slate-500 mt-1"><span>%1</span><span>%8</span></div>
-            </div>
-
-            <!-- Güvenlik Marjı -->
-            <div>
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="text-slate-300 font-medium">Güvenlik Marjı (Margin of Safety)</span>
-                <span id="val-mos" class="font-num font-bold text-amber-400">15%</span>
-              </div>
-              <input type="range" id="slider-mos" min="0" max="50" step="5" value="15" class="w-full" oninput="updateDCF()">
-              <div class="flex justify-between text-[10px] text-slate-500 mt-1"><span>%0 (Agresif)</span><span>%50 (Defansif)</span></div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
-            <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> Model, hisse başına Serbest Nakit Akışı (FCF/Hisse) üzerinden 5 yıllık projeksiyon ve Gordon Growth terminal değeri hesaplar.
-          </div>
-        </div>
-
-        <!-- Sonuçlar ve Görsel Karşılaştırma -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="glass-card rounded-xl p-4 border border-slate-800">
-              <div class="text-xs text-slate-400">İçsel Değer (Fair Value)</div>
-              <div id="dcf-fair-value" class="text-2xl font-bold font-num text-sky-400 mt-1">$0.00</div>
-              <div id="dcf-upside" class="text-xs font-num font-semibold mt-1 text-emerald-400">+0.0%</div>
-            </div>
-            <div class="glass-card rounded-xl p-4 border border-slate-800">
-              <div class="text-xs text-slate-400">Güvenlik Marjlı Alım Fiyatı</div>
-              <div id="dcf-buy-price" class="text-2xl font-bold font-num text-amber-400 mt-1">$0.00</div>
-              <div class="text-[11px] text-slate-400 mt-1">İskontolu hedef</div>
-            </div>
-            <div class="glass-card rounded-xl p-4 border border-slate-800">
-              <div class="text-xs text-slate-400">Güncel Piyasa Fiyatı</div>
-              <div id="dcf-current-price" class="text-2xl font-bold font-num text-white mt-1">$0.00</div>
-              <div id="dcf-status-label" class="text-xs font-semibold mt-1 text-slate-300">-</div>
-            </div>
-          </div>
-
-          <!-- Duyarlılık Matrisi (Sensitivity Analysis) -->
-          <div class="glass-card rounded-2xl p-5 border border-slate-800">
-            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-              <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                <i class="fa-solid fa-table-cells text-indigo-400"></i> Duyarlılık Matrisi (WACC vs. Terminal Büyüme)
-              </h3>
-              <span class="text-[11px] text-slate-400">Yeşil: Güncel fiyattan yüksek | Kırmızı: Düşük</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs text-center border-collapse font-num" id="sensitivity-table">
-                <!-- JS ile doldurulacak -->
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: FİNANSAL SAĞLIK & GRAFİKLER -->
-    <div id="tab-ratios" class="tab-content hidden space-y-5">
-      <!-- Sağlık Kartları -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="health-cards-container">
-        <!-- JS ile doldurulacak -->
-      </div>
-
-      <!-- Karşılaştırmalı Rasyo & Sektör Grafiği -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="glass-card rounded-2xl p-5 border border-slate-800">
-          <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-scale-balanced text-sky-400"></i> Hisse vs. Sektör Ortalaması (%)
-          </h3>
-          <div class="relative h-[280px]">
-            <canvas id="sectorRadarChart"></canvas>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 border border-slate-800">
-          <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-chart-bar text-emerald-400"></i> Kârlılık Marjları Karşılaştırması
-          </h3>
-          <div class="relative h-[280px]">
-            <canvas id="marginBarChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: KARŞILAŞTIRMA & İZLEME LİSTESİ -->
-    <div id="tab-watchlist" class="tab-content hidden space-y-4">
-      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-semibold text-white flex items-center gap-2">
-            <i class="fa-solid fa-table-list text-sky-400"></i> Hisse Karşılaştırma & İzleme Listesi
-          </h3>
-          <div class="flex items-center gap-2">
-            <button onclick="filterWatchlist('all')" id="wl-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white">Tümü</button>
-            <button onclick="filterWatchlist('fav')" id="wl-filter-fav" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">
-              <i class="fa-solid fa-star text-amber-400 mr-1"></i>Favoriler
-            </button>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-800 text-slate-400 text-[11px] uppercase tracking-wider">
-                <th class="py-3 px-2 cursor-pointer hover:text-white" onclick="sortWatchlist('ticker')">Hisse <i class="fa-solid fa-sort ml-1"></i></th>
-                <th class="py-3 px-2">Pazar</th>
-                <th class="py-3 px-2 text-right cursor-pointer hover:text-white" onclick="sortWatchlist('price')">Fiyat</th>
-                <th class="py-3 px-2 text-right cursor-pointer hover:text-white" onclick="sortWatchlist('pe')">F/K</th>
-                <th class="py-3 px-2 text-right cursor-pointer hover:text-white" onclick="sortWatchlist('evEbitda')">FD/FAVÖK</th>
-                <th class="py-3 px-2 text-right cursor-pointer hover:text-white" onclick="sortWatchlist('roe')">ROE</th>
-                <th class="py-3 px-2 text-right cursor-pointer hover:text-white" onclick="sortWatchlist('revGrowth')">Gelir Büy.</th>
-                <th class="py-3 px-2 text-center cursor-pointer hover:text-white" onclick="sortWatchlist('score')">Skor <i class="fa-solid fa-sort ml-1"></i></th>
-                <th class="py-3 px-2 text-center">Sinyal</th>
-                <th class="py-3 px-2 text-center">İşlem</th>
-              </tr>
-            </thead>
-            <tbody id="watchlist-tbody" class="divide-y divide-slate-800/70">
-              <!-- JS ile doldurulacak -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 5: YATIRIM TEZİ & NOTLAR -->
-    <div id="tab-notes" class="tab-content hidden space-y-4">
-      <div class="glass-card rounded-2xl p-5 border border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-semibold text-white flex items-center gap-2">
-              <i class="fa-solid fa-pen-to-square text-sky-400"></i> Yatırım Tezi & Risk Notları: <span id="notes-stock-label" class="text-sky-400">NVDA</span>
-            </h3>
-            <p class="text-xs text-slate-400">Notlarınız tarayıcınızda (localStorage) otomatik olarak saklanır.</p>
-          </div>
-          <button onclick="saveNote()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5 self-start sm:self-auto">
-            <i class="fa-solid fa-floppy-disk"></i> Notu Kaydet
-          </button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-emerald-400 mb-1.5"><i class="fa-solid fa-plus-circle mr-1"></i>Yatırım Tezi & Katalizörler (Boğa Senaryosu)</label>
-            <textarea id="note-bull" rows="6" placeholder="Şirketin rekabet avantajları, yeni ürün lansmanları, büyüme katalizörleri..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-rose-400 mb-1.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Riskler & Dikkat Edilmesi Gerekenler (Ayı Senaryosu)</label>
-            <textarea id="note-bear" rows="6" placeholder="Regülasyon riskleri, borçluluk, marj daralması, değerleme riskleri..." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-rose-500"></textarea>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- MODAL 1: VERİ YAPIŞTIR / İÇE AKTAR -->
-  <div id="import-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-file-import text-sky-400"></i> Veri Yapıştır / İçe Aktar (Midas Atlas / CSV / JSON)
-        </h3>
-        <button onclick="closeModal('import-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <p class="text-xs text-slate-400 leading-relaxed">
-        Midas Atlas'tan kopyaladığınız bilanço/rasyo satırlarını (ör. <code class="text-sky-300">F/K: 32.4</code>, <code class="text-sky-300">ROE: %45.2</code>), <strong>JSON</strong> nesnesini veya <strong>anahtar,değer</strong> şeklindeki metni aşağıya yapıştırın. Sistem mevcut hisseyi otomatik güncelleyecektir.
-      </p>
-      <textarea id="import-textarea" rows="8" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none focus:border-sky-500" placeholder='Örnek 1 (JSON):
-{"ticker":"NVDA","price":142.0,"pe":48.5,"pb":35.0,"roe":118}
-
-Örnek 2 (Midas Metin):
-F/K: 48,5
-PD/DD: 35,0
-FD/FAVÖK: 40,2
-ROE: %118,0
-Net Kar Marjı: %55,0'></textarea>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button onclick="loadSamplePaste()" class="px-3 py-2 rounded-lg text-xs text-slate-300 hover:bg-slate-800 border border-slate-700">Örnek Metin Doldur</button>
-        <button onclick="closeModal('import-modal')" class="px-4 py-2 rounded-lg text-xs text-slate-300 hover:bg-slate-800">İptal</button>
-        <button onclick="parseAndImportData()" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">Ayrıştır & Güncelle</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: MANUEL DÜZENLE -->
-  <div id="edit-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-sky-400"></i> Metrikleri Manuel Düzenle (<span id="edit-ticker-title" class="text-sky-400">NVDA</span>)
-        </h3>
-        <button onclick="closeModal('edit-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="manual-edit-form">
-        <!-- JS ile doldurulacak -->
-      </div>
-      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
-        <button onclick="closeModal('edit-modal')" class="px-4 py-2 rounded-lg text-xs text-slate-300 hover:bg-slate-800">İptal</button>
-        <button onclick="saveManualEdits()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Değişiklikleri Kaydet</button>
-      </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hisse</th>
+            <th>Piyasa</th>
+            <th>Fiyat</th>
+            <th>Günlük %</th>
+            <th>52H Zirve / Dip</th>
+            <th>Skor</th>
+            <th>Sinyal</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    // --- BAŞLANGIÇ ÖRNEK VERİLERİ (ABD & BIST) ---
-    const defaultStocks = [
-      {
-        ticker: "NVDA", name: "NVIDIA Corp.", market: "NASDAQ", currency: "$", sector: "Yarı İletken & AI",
-        price: 138.50, marketCap: "3.4T", fcfPerShare: 2.85,
-        pe: 47.2, pb: 51.4, evEbitda: 41.5, peg: 1.25, fcfYield: 2.06, debtEquity: 0.17, roe: 115.2,
-        grossMargin: 75.1, ebitdaMargin: 64.2, netMargin: 55.4, revGrowth: 94.0, epsGrowth: 103.0, currentRatio: 4.1,
-        defaultWacc: 10.0, defaultGrowth: 24, defaultTerminal: 3.5,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [22.1, 26.0, 30.0, 35.1, 39.3], ebitdaTrend: [14.2, 17.5, 19.6, 23.1, 25.8], fcfTrend: [11.2, 14.9, 13.5, 16.8, 19.2],
-        unit: "Milyar USD",
-        sectorAvg: { pe: 32, roe: 28, grossMargin: 52, netMargin: 22, revGrowth: 20 }
-      },
-      {
-        ticker: "AVGO", name: "Broadcom Inc.", market: "NASDAQ", currency: "$", sector: "Yarı İletken & Altyapı",
-        price: 224.00, marketCap: "1.05T", fcfPerShare: 5.40,
-        pe: 36.8, pb: 15.8, evEbitda: 27.4, peg: 1.48, fcfYield: 2.41, debtEquity: 1.05, roe: 32.5,
-        grossMargin: 64.5, ebitdaMargin: 51.8, netMargin: 24.6, revGrowth: 44.0, epsGrowth: 22.0, currentRatio: 1.2,
-        defaultWacc: 9.0, defaultGrowth: 16, defaultTerminal: 3.0,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [9.3, 12.0, 12.5, 13.1, 14.1], ebitdaTrend: [5.4, 6.2, 6.8, 7.1, 7.9], fcfTrend: [4.7, 4.4, 4.8, 5.2, 5.6],
-        unit: "Milyar USD",
-        sectorAvg: { pe: 32, roe: 28, grossMargin: 52, netMargin: 22, revGrowth: 20 }
-      },
-      {
-        ticker: "CRWV", name: "CoreWeave Inc.", market: "NASDAQ", currency: "$", sector: "AI Bulut Altyapı",
-        price: 54.20, marketCap: "24.8B", fcfPerShare: 0.45,
-        pe: 68.0, pb: 9.4, evEbitda: 22.0, peg: 1.80, fcfYield: 0.83, debtEquity: 2.40, roe: 14.5,
-        grossMargin: 62.0, ebitdaMargin: 54.0, netMargin: 8.5, revGrowth: 165.0, epsGrowth: 85.0, currentRatio: 1.1,
-        defaultWacc: 13.0, defaultGrowth: 32, defaultTerminal: 3.5,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [0.35, 0.48, 0.62, 0.81, 1.05], ebitdaTrend: [0.18, 0.25, 0.33, 0.44, 0.58], fcfTrend: [-0.15, -0.10, -0.05, 0.08, 0.14],
-        unit: "Milyar USD",
-        sectorAvg: { pe: 42, roe: 18, grossMargin: 58, netMargin: 14, revGrowth: 35 }
-      },
-      {
-        ticker: "ASTS", name: "AST SpaceMobile", market: "NASDAQ", currency: "$", sector: "Uydu İletişim",
-        price: 26.80, marketCap: "7.8B", fcfPerShare: -0.60,
-        pe: 0, pb: 11.2, evEbitda: 0, peg: 0, fcfYield: -2.2, debtEquity: 0.52, roe: -28.0,
-        grossMargin: 28.0, ebitdaMargin: -120.0, netMargin: -145.0, revGrowth: 110.0, epsGrowth: 15.0, currentRatio: 6.2,
-        defaultWacc: 14.5, defaultGrowth: 40, defaultTerminal: 3.0,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [0.002, 0.005, 0.008, 0.012, 0.021], ebitdaTrend: [-0.04, -0.045, -0.05, -0.055, -0.048], fcfTrend: [-0.06, -0.07, -0.08, -0.065, -0.055],
-        unit: "Milyar USD",
-        sectorAvg: { pe: 24, roe: 12, grossMargin: 45, netMargin: 10, revGrowth: 18 }
-      },
-      {
-        ticker: "ASELS", name: "Aselsan Elektronik", market: "BIST", currency: "₺", sector: "Savunma Sanayi",
-        price: 74.50, marketCap: "339.7B ₺", fcfPerShare: 2.15,
-        pe: 24.8, pb: 3.1, evEbitda: 14.2, peg: 0.95, fcfYield: 2.88, debtEquity: 0.24, roe: 16.8,
-        grossMargin: 31.5, ebitdaMargin: 24.8, netMargin: 14.2, revGrowth: 54.0, epsGrowth: 42.0, currentRatio: 1.85,
-        defaultWacc: 21.0, defaultGrowth: 26, defaultTerminal: 5.0,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [21.0, 15.2, 20.5, 21.8, 32.4], ebitdaTrend: [5.1, 3.6, 4.9, 5.2, 8.1], fcfTrend: [1.8, -0.5, 1.2, 2.1, 4.4],
-        unit: "Milyar TL",
-        sectorAvg: { pe: 20, roe: 18, grossMargin: 28, netMargin: 12, revGrowth: 40 }
-      },
-      {
-        ticker: "THYAO", name: "Türk Hava Yolları", market: "BIST", currency: "₺", sector: "Havacılık & Ulaştırma",
-        price: 308.00, marketCap: "425.0B ₺", fcfPerShare: 42.50,
-        pe: 3.8, pb: 0.65, evEbitda: 4.1, peg: 0.35, fcfYield: 13.8, debtEquity: 0.78, roe: 21.5,
-        grossMargin: 26.8, ebitdaMargin: 22.4, netMargin: 15.8, revGrowth: 46.0, epsGrowth: 38.0, currentRatio: 1.05,
-        defaultWacc: 20.0, defaultGrowth: 18, defaultTerminal: 4.5,
-        labels: ["2023 Q4", "2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4"],
-        revTrend: [132, 147, 182, 221, 194], ebitdaTrend: [28, 25, 44, 68, 42], fcfTrend: [12, 8, 24, 39, 18],
-        unit: "Milyar TL",
-        sectorAvg: { pe: 7.5, roe: 16, grossMargin: 22, netMargin: 9, revGrowth: 30 }
-      }
-    ];
+    // Adım 1'deki Cloudflare Worker adresini buraya yapıştır (sonunda / olmasın)
+    const API_BASE = https://atlasquant-api.ibrahimaltin4141.workers.dev;
 
-    // --- UYGULAMA DURUMU (STATE) ---
     let stocks = [];
-    let currentTicker = "NVDA";
-    let favorites = [];
-    let notes = {};
-    let watchlistFilter = "all";
-    let sortConfig = { key: "score", dir: "desc" };
-    let charts = {};
+    const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(v)) ? '-' : `${v}${s}`;
 
-    // LocalStorage Yükleme
-    function initStorage() {
-      const savedStocks = localStorage.getItem("atlas_stocks_v1");
-      stocks = savedStocks ? JSON.parse(savedStocks) : JSON.parse(JSON.stringify(defaultStocks));
-      favorites = JSON.parse(localStorage.getItem("atlas_favs_v1") || '["NVDA","THYAO","ASELS"]');
-      notes = JSON.parse(localStorage.getItem("atlas_notes_v1") || '{}');
-    }
-
-    function saveStocks() {
-      localStorage.setItem("atlas_stocks_v1", JSON.stringify(stocks));
-    }
-
-    function getStock(ticker = currentTicker) {
-      return stocks.find(s => s.ticker === ticker) || stocks[0];
-    }
-
-    // --- KARAR DESTEK SKORU HESAPLAMA (0-100) ---
-    function calculateScore(s) {
-      // 1. Kârlılık (0-25)
-      let prof = 0;
-      if (s.roe >= 25) prof += 10; else if (s.roe >= 15) prof += 7; else if (s.roe > 0) prof += 3;
-      if (s.netMargin >= 20) prof += 8; else if (s.netMargin >= 10) prof += 5; else if (s.netMargin > 0) prof += 2;
-      if (s.grossMargin >= 50) prof += 7; else if (s.grossMargin >= 30) prof += 4; else if (s.grossMargin > 0) prof += 2;
-
-      // 2. Büyüme (0-25)
-      let growth = 0;
-      if (s.revGrowth >= 40) growth += 14; else if (s.revGrowth >= 20) growth += 10; else if (s.revGrowth >= 10) growth += 6; else if (s.revGrowth > 0) growth += 3;
-      if (s.epsGrowth >= 30) growth += 11; else if (s.epsGrowth >= 15) growth += 8; else if (s.epsGrowth > 0) growth += 4;
-
-      // 3. Değerleme (0-25)
-      let val = 0;
-      if (s.pe > 0 && s.pe <= 15) val += 10; else if (s.pe > 15 && s.pe <= 30) val += 7; else if (s.pe > 30 && s.pe <= 50) val += 4;
-      if (s.peg > 0 && s.peg <= 1.2) val += 8; else if (s.peg > 1.2 && s.peg <= 1.8) val += 5; else if (s.peg > 0) val += 2;
-      if (s.fcfYield >= 5) val += 7; else if (s.fcfYield >= 2) val += 4; else if (s.fcfYield > 0) val += 2;
-
-      // 4. Finansal Sağlık / Borç (0-25)
-      let health = 0;
-      if (s.debtEquity <= 0.5) health += 15; else if (s.debtEquity <= 1.0) health += 10; else if (s.debtEquity <= 1.8) health += 5;
-      if (s.currentRatio >= 1.5) health += 10; else if (s.currentRatio >= 1.0) health += 6; else health += 2;
-
-      const total = Math.min(100, Math.max(0, prof + growth + val + health));
-      let signal = "İZLE", color = "amber", desc = "Karma görünüm; daha uygun giriş seviyesi beklenebilir.";
-      if (total >= 75) { signal = "AL"; color = "emerald"; desc = "Güçlü kârlılık, büyüme ve dengeli finansal yapı."; }
-      else if (total >= 58) { signal = "TUT"; color = "sky"; desc = "Pozitif temeller korunuyor, mevcut pozisyon sürdürülebilir."; }
-      else if (total < 42) { signal = "SAT"; color = "rose"; desc = "Zayıf kârlılık veya yüksek borç/değerleme riski mevcut."; }
-
-      return { total, signal, color, desc, breakdown: { prof, growth, val, health } };
-    }
-
-    // --- DCF HESAPLAMA ---
-    function computeDCFValue(fcfPerShare, waccPct, growthPct, termPct) {
-      const w = waccPct / 100;
-      const g = growthPct / 100;
-      const t = termPct / 100;
-      if (w <= t) return null;
-      const baseFcf = fcfPerShare <= 0 ? 0 : fcfPerShare;
-      if (baseFcf === 0) return 0;
-
-      let pvSum = 0;
-      let fcf = baseFcf;
-      for (let i = 1; i <= 5; i++) {
-        fcf = fcf * (1 + g);
-        pvSum += fcf / Math.pow(1 + w, i);
+    function render() {
+      document.getElementById('countInfo').textContent = `${stocks.length} hisse`;
+      const tbody = document.getElementById('tableBody');
+      if (!stocks.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:24px;">Henüz hisse yok. Yukarıdan herhangi bir hisse kodu arat.</td></tr>';
+        return;
       }
-      const terminalVal = (fcf * (1 + t)) / (w - t);
-      const pvTerminal = terminalVal / Math.pow(1 + w, 5);
-      return pvSum + pvTerminal;
+      tbody.innerHTML = stocks.map(s => {
+        const chg = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
+        const range52 = (s.fiftyTwoWeekHigh != null || s.fiftyTwoWeekLow != null)
+          ? `${fmt(s.fiftyTwoWeekHigh)} / ${fmt(s.fiftyTwoWeekLow)}`
+          : '-';
+        return `
+          <tr>
+            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''} • ${s.sector || ''}</span></td>
+            <td>${s.market || '-'}</td>
+            <td>${s.price != null ? `${s.price} ${s.currency || ''}` : '-'}</td>
+            <td>${chg}</td>
+            <td>${range52}</td>
+            <td><strong>${fmt(s.score)}</strong></td>
+            <td><span class="badge ${s.signal}">${s.signal}</span></td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    // --- ARAYÜZ GÜNCELLEME ---
-    function populateSelector() {
-      const sel = document.getElementById("stock-selector");
-      sel.innerHTML = stocks.map(s => `<option value="${s.ticker}">${s.ticker} - ${s.name} (${s.market})</option>`).join("");
-      sel.value = currentTicker;
-      sel.onchange = (e) => {
-        currentTicker = e.target.value;
-        loadDCFSlidersForCurrent();
-        renderAll();
-      };
-    }
+    async function fetchLiveStock() {
+      const input = document.getElementById('liveTickerInput');
+      const status = document.getElementById('statusMsg');
+      const symbol = input.value.trim().toUpperCase();
+      if (!symbol) return;
 
-    function loadDCFSlidersForCurrent() {
-      const s = getStock();
-      document.getElementById("slider-wacc").value = s.defaultWacc || 10;
-      document.getElementById("slider-growth").value = s.defaultGrowth || 15;
-      document.getElementById("slider-terminal").value = s.defaultTerminal || 3;
-      document.getElementById("slider-mos").value = 15;
-    }
-
-    function renderAll() {
-      const s = getStock();
-      const sc = calculateScore(s);
-
-      // Header / Top Summary
-      document.getElementById("ui-market-badge").textContent = s.market;
-      document.getElementById("ui-sector").textContent = s.sector;
-      document.getElementById("ui-currency-badge").textContent = `Para Birimi: ${s.currency === "$" ? "USD" : "TRY"}`;
-      document.getElementById("ui-name").textContent = s.name;
-      document.getElementById("ui-ticker").textContent = s.ticker;
-      document.getElementById("ui-price").textContent = `${s.currency}${s.price.toFixed(2)}`;
-      document.getElementById("ui-mcap").textContent = s.marketCap;
-      document.getElementById("ui-fcf-yield-top").textContent = `${s.fcfYield.toFixed(1)}%`;
-      document.getElementById("ui-roe-top").textContent = `${s.roe.toFixed(1)}%`;
-      document.getElementById("last-updated-badge").textContent = `Seçili: ${s.ticker} | Güncel`;
-
-      // Favori butonu
-      const isFav = favorites.includes(s.ticker);
-      document.getElementById("fav-icon").className = isFav ? "fa-solid fa-star text-amber-400" : "fa-regular fa-star text-slate-400";
-
-      // Skor halkası
-      document.getElementById("ui-score").textContent = sc.total;
-      const ring = document.getElementById("score-ring");
-      ring.setAttribute("stroke-dasharray", `${sc.total}, 100`);
-      const colorMap = { emerald: "text-emerald-400", sky: "text-sky-400", amber: "text-amber-400", rose: "text-rose-400" };
-      ring.className = `${colorMap[sc.color]} transition-all duration-700`;
-
-      const badge = document.getElementById("ui-signal-badge");
-      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-sm font-bold bg-${sc.color}-500/20 text-${sc.color}-400 border border-${sc.color}-500/40`;
-      const iconMap = { AL: "fa-arrow-trend-up", TUT: "fa-pause", İZLE: "fa-eye", SAT: "fa-arrow-trend-down" };
-      badge.innerHTML = `<i class="fa-solid ${iconMap[sc.signal]}"></i> ${sc.signal}`;
-      document.getElementById("ui-signal-desc").textContent = sc.desc;
-
-      // KPI Grid
-      const kpis = [
-        { label: "F/K (P/E)", val: s.pe > 0 ? s.pe.toFixed(1) : "A/D", sub: s.pe > 0 && s.pe < 25 ? "Makul" : "Yüksek/Zarar" },
-        { label: "PD/DD (P/B)", val: s.pb.toFixed(2), sub: s.pb < 3 ? "İskontolu" : "Primli" },
-        { label: "FD/FAVÖK", val: s.evEbitda > 0 ? s.evEbitda.toFixed(1) : "A/D", sub: "Çarpan" },
-        { label: "PEG Oranı", val: s.peg > 0 ? s.peg.toFixed(2) : "A/D", sub: s.peg > 0 && s.peg <= 1.2 ? "Cazip" : "Nötr" },
-        { label: "FCF Getirisi", val: `${s.fcfYield.toFixed(2)}%`, sub: "Nakit Verimi" },
-        { label: "Borç/Özsermaye", val: s.debtEquity.toFixed(2), sub: s.debtEquity < 0.8 ? "Düşük Borç" : "Orta/Yüksek" },
-        { label: "ROE (%)", val: `${s.roe.toFixed(1)}%`, sub: "Özsermaye Kârl." }
-      ];
-      document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
-        <div class="glass-card rounded-xl p-3 border border-slate-800 hover:border-slate-600 transition">
-          <div class="text-[11px] text-slate-400">${k.label}</div>
-          <div class="text-lg font-bold font-num text-white mt-0.5">${k.val}</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">${k.sub}</div>
-        </div>
-      `).join("");
-
-      // Skor Kırılımı
-      const bItems = [
-        { name: "Kârlılık (ROE, Marjlar)", val: sc.breakdown.prof, max: 25, color: "bg-emerald-500" },
-        { name: "Büyüme (Gelir & EPS)", val: sc.breakdown.growth, max: 25, color: "bg-sky-500" },
-        { name: "Değerleme (F/K, PEG, FCF)", val: sc.breakdown.val, max: 25, color: "bg-indigo-500" },
-        { name: "Finansal Sağlık & Borç", val: sc.breakdown.health, max: 25, color: "bg-amber-500" }
-      ];
-      document.getElementById("score-breakdown-list").innerHTML = bItems.map(item => `
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">${item.name}</span>
-            <span class="font-num font-bold text-white">${item.val} / ${item.max}</span>
-          </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div class="${item.color} h-full rounded-full transition-all duration-500" style="width:${(item.val/item.max)*100}%"></div>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("chart-unit-label").textContent = s.unit;
-
-      updateDCF();
-      renderHealthCards(s);
-      renderCharts(s);
-      renderWatchlist();
-      loadNotes();
-    }
-
-    function updateDCF() {
-      const s = getStock();
-      const wacc = parseFloat(document.getElementById("slider-wacc").value);
-      const growth = parseFloat(document.getElementById("slider-growth").value);
-      const term = parseFloat(document.getElementById("slider-terminal").value);
-      const mos = parseFloat(document.getElementById("slider-mos").value);
-
-      document.getElementById("val-wacc").textContent = `${wacc.toFixed(1)}%`;
-      document.getElementById("val-growth").textContent = `${growth.toFixed(1)}%`;
-      document.getElementById("val-terminal").textContent = `${term.toFixed(1)}%`;
-      document.getElementById("val-mos").textContent = `${mos}%`;
-
-      const fv = computeDCFValue(s.fcfPerShare, wacc, growth, term);
-      const fvEl = document.getElementById("dcf-fair-value");
-      const buyEl = document.getElementById("dcf-buy-price");
-      const upEl = document.getElementById("dcf-upside");
-      const stEl = document.getElementById("dcf-status-label");
-      const topPill = document.getElementById("ui-upside-pill");
-
-      document.getElementById("dcf-current-price").textContent = `${s.currency}${s.price.toFixed(2)}`;
-
-      if (fv === null || fv <= 0) {
-        fvEl.textContent = "A/D";
-        buyEl.textContent = "A/D";
-        upEl.textContent = "Negatif FCF / Geçersiz";
-        upEl.className = "text-xs font-num font-semibold mt-1 text-slate-400";
-        document.getElementById("ui-fair-value-top").textContent = "A/D";
-        topPill.textContent = "DCF: Negatif FCF";
-        topPill.className = "px-2.5 py-1 rounded-lg text-xs font-bold font-num bg-slate-800 text-slate-400 border border-slate-700";
-        stEl.textContent = "Pozitif FCF gerekli";
-      } else {
-        const buyPrice = fv * (1 - mos / 100);
-        const upside = ((fv - s.price) / s.price) * 100;
-        fvEl.textContent = `${s.currency}${fv.toFixed(2)}`;
-        buyEl.textContent = `${s.currency}${buyPrice.toFixed(2)}`;
-        document.getElementById("ui-fair-value-top").textContent = `${s.currency}${fv.toFixed(2)}`;
-
-        const sign = upside >= 0 ? "+" : "";
-        upEl.textContent = `${sign}${upside.toFixed(1)}% Potansiyel`;
-        upEl.className = `text-xs font-num font-semibold mt-1 ${upside >= 0 ? "text-emerald-400" : "text-rose-400"}`;
-
-        topPill.textContent = `DCF Potansiyeli: ${sign}${upside.toFixed(1)}%`;
-        topPill.className = `px-2.5 py-1 rounded-lg text-xs font-bold font-num border ${upside >= 0 ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-rose-500/15 text-rose-400 border-rose-500/30"}`;
-        stEl.textContent = s.price <= buyPrice ? "İskontolu (Güvenli Bölge)" : (s.price <= fv ? "Makul Fiyat" : "Primli Bölge");
-      }
-
-      // Duyarlılık Matrisi
-      const wSteps = [wacc - 2, wacc - 1, wacc, wacc + 1, wacc + 2].filter(v => v >= 3);
-      const tSteps = [Math.max(1, term - 1), Math.max(1, term - 0.5), term, term + 0.5, term + 1];
-
-      let html = `<thead><tr class="bg-slate-900/80 text-slate-400"><th class="p-2 border border-slate-800">WACC \\ g</th>`;
-      tSteps.forEach(t => html += `<th class="p-2 border border-slate-800">${t.toFixed(1)}%</th>`);
-      html += `</tr></thead><tbody>`;
-
-      wSteps.forEach(w => {
-        html += `<tr><td class="p-2 border border-slate-800 font-bold text-slate-300 bg-slate-900/60">${w.toFixed(1)}%</td>`;
-        tSteps.forEach(t => {
-          const val = computeDCFValue(s.fcfPerShare, w, growth, t);
-          if (!val || val <= 0) {
-            html += `<td class="p-2 border border-slate-800 text-slate-500">-</td>`;
-          } else {
-            const isHigher = val >= s.price;
-            const bg = isHigher ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300";
-            const ringClass = (w === wacc && t === term) ? "outline outline-2 outline-sky-400 font-bold" : "";
-            html += `<td class="p-2 border border-slate-800 ${bg} ${ringClass}">${s.currency}${val.toFixed(1)}</td>`;
-          }
-        });
-        html += `</tr>`;
-      });
-      html += `</tbody>`;
-      document.getElementById("sensitivity-table").innerHTML = html;
-    }
-
-    function resetDCFDefaults() {
-      loadDCFSlidersForCurrent();
-      updateDCF();
-      showToast("DCF varsayımları sıfırlandı.", "info");
-    }
-
-    // --- FİNANSAL SAĞLIK KARTLARI ---
-    function renderHealthCards(s) {
-      const statusBadge = (val, good, warn) => {
-        if (val >= good) return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Güçlü</span>`;
-        if (val >= warn) return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400">Orta</span>`;
-        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400">Zayıf</span>`;
-      };
-      const barColor = (val, good, warn) => val >= good ? "bg-emerald-500" : (val >= warn ? "bg-amber-500" : "bg-rose-500");
-
-      const cards = [
-        {
-          title: "Kârlılık Marjları", icon: "fa-coins text-emerald-400",
-          items: [
-            { l: "Brüt Kâr Marjı", v: `${s.grossMargin.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.grossMargin)), b: statusBadge(s.grossMargin, 45, 25), c: barColor(s.grossMargin, 45, 25) },
-            { l: "FAVÖK Marjı", v: `${s.ebitdaMargin.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.ebitdaMargin)), b: statusBadge(s.ebitdaMargin, 25, 15), c: barColor(s.ebitdaMargin, 25, 15) },
-            { l: "Net Kâr Marjı", v: `${s.netMargin.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.netMargin)), b: statusBadge(s.netMargin, 18, 8), c: barColor(s.netMargin, 18, 8) }
-          ]
-        },
-        {
-          title: "Büyüme Dinamikleri", icon: "fa-rocket text-sky-400",
-          items: [
-            { l: "Yıllık Gelir Büyümesi", v: `${s.revGrowth.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.revGrowth)), b: statusBadge(s.revGrowth, 25, 10), c: barColor(s.revGrowth, 25, 10) },
-            { l: "EPS (Hisse Başı Kâr) Büy.", v: `${s.epsGrowth.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.epsGrowth)), b: statusBadge(s.epsGrowth, 25, 10), c: barColor(s.epsGrowth, 25, 10) },
-            { l: "ROE (Özsermaye Kârl.)", v: `${s.roe.toFixed(1)}%`, pct: Math.min(100, Math.max(0, s.roe)), b: statusBadge(s.roe, 20, 12), c: barColor(s.roe, 20, 12) }
-          ]
-        },
-        {
-          title: "Likidite & Borçluluk", icon: "fa-shield-halved text-amber-400",
-          items: [
-            { l: "Cari Oran", v: s.currentRatio.toFixed(2), pct: Math.min(100, (s.currentRatio / 3) * 100), b: statusBadge(s.currentRatio, 1.5, 1.0), c: barColor(s.currentRatio, 1.5, 1.0) },
-            { l: "Borç / Özsermaye", v: s.debtEquity.toFixed(2), pct: Math.min(100, (s.debtEquity / 2.5) * 100), b: s.debtEquity <= 0.6 ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Düşük</span>` : (s.debtEquity <= 1.2 ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400">Orta</span>` : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400">Yüksek</span>`), c: s.debtEquity <= 0.6 ? "bg-emerald-500" : (s.debtEquity <= 1.2 ? "bg-amber-500" : "bg-rose-500") },
-            { l: "FCF Getirisi", v: `${s.fcfYield.toFixed(2)}%`, pct: Math.min(100, Math.max(0, s.fcfYield * 10)), b: statusBadge(s.fcfYield, 4, 1.5), c: barColor(s.fcfYield, 4, 1.5) }
-          ]
-        }
-      ];
-
-      document.getElementById("health-cards-container").innerHTML = cards.map(card => `
-        <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-4">
-          <h4 class="text-sm font-semibold text-white flex items-center gap-2"><i class="fa-solid ${card.icon}"></i> ${card.title}</h4>
-          <div class="space-y-3">
-            ${card.items.map(i => `
-              <div>
-                <div class="flex justify-between items-center text-xs mb-1">
-                  <span class="text-slate-300">${i.l}</span>
-                  <div class="flex items-center gap-2">${i.b}<span class="font-num font-bold text-white">${i.v}</span></div>
-                </div>
-                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                  <div class="${i.c} h-full rounded-full" style="width:${i.pct}%"></div>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // --- CHART.JS GRAFİKLER ---
-    function renderCharts(s) {
-      Chart.defaults.color = "#94a3b8";
-      Chart.defaults.borderColor = "rgba(51, 65, 85, 0.5)";
-
-      // 1. Trend Grafiği
-      if (charts.trend) charts.trend.destroy();
-      const ctxTrend = document.getElementById("trendChartOverview").getContext("2d");
-      charts.trend = new Chart(ctxTrend, {
-        type: "bar",
-        data: {
-          labels: s.labels,
-          datasets: [
-            { label: "Gelir", data: s.revTrend, backgroundColor: "rgba(56, 189, 248, 0.75)", borderRadius: 4 },
-            { label: "FAVÖK", data: s.ebitdaTrend, backgroundColor: "rgba(16, 185, 129, 0.75)", borderRadius: 4 },
-            { label: "FCF", data: s.fcfTrend, backgroundColor: "rgba(245, 158, 11, 0.8)", borderRadius: 4 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
-          scales: { y: { beginAtZero: true } }
-        }
-      });
-
-      // 2. Radar Grafiği (Hisse vs Sektör)
-      if (charts.radar) charts.radar.destroy();
-      const ctxRadar = document.getElementById("sectorRadarChart").getContext("2d");
-      charts.radar = new Chart(ctxRadar, {
-        type: "radar",
-        data: {
-          labels: ["ROE (%)", "Brüt Marj (%)", "Net Marj (%)", "Gelir Büy. (%)"],
-          datasets: [
-            {
-              label: s.ticker,
-              data: [Math.min(100, Math.max(0, s.roe)), Math.max(0, s.grossMargin), Math.max(0, s.netMargin), Math.min(100, Math.max(0, s.revGrowth))],
-              backgroundColor: "rgba(56, 189, 248, 0.2)", borderColor: "#38bdf8", pointBackgroundColor: "#38bdf8"
-            },
-            {
-              label: "Sektör Ort.",
-              data: [s.sectorAvg.roe, s.sectorAvg.grossMargin, s.sectorAvg.netMargin, s.sectorAvg.revGrowth],
-              backgroundColor: "rgba(148, 163, 184, 0.15)", borderColor: "#94a3b8", pointBackgroundColor: "#94a3b8"
-            }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          scales: { r: { grid: { color: "rgba(51,65,85,0.6)" }, angleLines: { color: "rgba(51,65,85,0.6)" }, pointLabels: { color: "#cbd5e1", font: { size: 11 } } } }
-        }
-      });
-
-      // 3. Marj Bar Grafiği
-      if (charts.margin) charts.margin.destroy();
-      const ctxMargin = document.getElementById("marginBarChart").getContext("2d");
-      charts.margin = new Chart(ctxMargin, {
-        type: "bar",
-        data: {
-          labels: ["Brüt Marj", "FAVÖK Marjı", "Net Kâr Marjı"],
-          datasets: [
-            {
-              label: `${s.ticker} (%)`,
-              data: [s.grossMargin, s.ebitdaMargin, s.netMargin],
-              backgroundColor: ["rgba(16, 185, 129, 0.8)", "rgba(56, 189, 248, 0.8)", "rgba(99, 102, 241, 0.8)"],
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } }
-        }
-      });
-    }
-
-    // --- İZLEME LİSTESİ & KARŞILAŞTIRMA ---
-    function filterWatchlist(mode) {
-      watchlistFilter = mode;
-      document.getElementById("wl-filter-all").className = mode === "all" ? "px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700";
-      document.getElementById("wl-filter-fav").className = mode === "fav" ? "px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700";
-      renderWatchlist();
-    }
-
-    function sortWatchlist(key) {
-      if (sortConfig.key === key) sortConfig.dir = sortConfig.dir === "asc" ? "desc" : "asc";
-      else { sortConfig.key = key; sortConfig.dir = "desc"; }
-      renderWatchlist();
-    }
-
-    function renderWatchlist() {
-      let list = stocks.map(s => ({ ...s, scoreData: calculateScore(s), score: calculateScore(s).total }));
-      if (watchlistFilter === "fav") list = list.filter(s => favorites.includes(s.ticker));
-
-      list.sort((a, b) => {
-        const av = a[sortConfig.key] ?? 0;
-        const bv = b[sortConfig.key] ?? 0;
-        if (typeof av === "string") return sortConfig.dir === "asc" ? av.localeCompare(bv) : bv.localeCompare(av);
-        return sortConfig.dir === "asc" ? av - bv : bv - av;
-      });
-
-      const tbody = document.getElementById("watchlist-tbody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">Listede gösterilecek hisse bulunamadı.</td></tr>`;
+      if (API_BASE.includes("BURAYA_")) {
+        status.textContent = "Önce index.html içindeki API_BASE satırına Cloudflare Worker adresini yapıştırmalısın.";
         return;
       }
 
-      tbody.innerHTML = list.map(s => {
-        const isFav = favorites.includes(s.ticker);
-        const sc = s.scoreData;
-        return `
-          <tr class="hover:bg-slate-800/40 transition">
-            <td class="py-3 px-2">
-              <div class="flex items-center gap-2">
-                <button onclick="toggleFavorite('${s.ticker}')" class="text-sm">
-                  <i class="${isFav ? 'fa-solid fa-star text-amber-400' : 'fa-regular fa-star text-slate-600 hover:text-amber-400'}"></i>
-                </button>
-                <div>
-                  <div class="font-bold text-white font-mono">${s.ticker}</div>
-                  <div class="text-[11px] text-slate-400 hidden sm:block">${s.name}</div>
-                </div>
-              </div>
-            </td>
-            <td class="py-3 px-2"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">${s.market}</span></td>
-            <td class="py-3 px-2 text-right font-num text-white font-medium">${s.currency}${s.price.toFixed(2)}</td>
-            <td class="py-3 px-2 text-right font-num text-slate-300">${s.pe > 0 ? s.pe.toFixed(1) : '-'}</td>
-            <td class="py-3 px-2 text-right font-num text-slate-300">${s.evEbitda > 0 ? s.evEbitda.toFixed(1) : '-'}</td>
-            <td class="py-3 px-2 text-right font-num ${s.roe >= 15 ? 'text-emerald-400' : 'text-slate-300'}">${s.roe.toFixed(1)}%</td>
-            <td class="py-3 px-2 text-right font-num ${s.revGrowth >= 20 ? 'text-emerald-400' : 'text-slate-300'}">${s.revGrowth.toFixed(1)}%</td>
-            <td class="py-3 px-2 text-center font-num font-bold text-white">${sc.total}</td>
-            <td class="py-3 px-2 text-center"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-${sc.color}-500/20 text-${sc.color}-400">${sc.signal}</span></td>
-            <td class="py-3 px-2 text-center">
-              <button onclick="selectStockFromTable('${s.ticker}')" class="px-2.5 py-1 rounded bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white text-xs font-medium transition">İncele</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function selectStockFromTable(ticker) {
-      currentTicker = ticker;
-      document.getElementById("stock-selector").value = ticker;
-      loadDCFSlidersForCurrent();
-      renderAll();
-      switchTab("overview");
-    }
-
-    function toggleFavorite(ticker) {
-      if (favorites.includes(ticker)) favorites = favorites.filter(t => t !== ticker);
-      else favorites.push(ticker);
-      localStorage.setItem("atlas_favs_v1", JSON.stringify(favorites));
-      renderAll();
-    }
-
-    function toggleFavoriteCurrent() {
-      toggleFavorite(currentTicker);
-      showToast(`${currentTicker} favori durumu güncellendi.`, "info");
-    }
-
-    // --- NOTLAR ---
-    function loadNotes() {
-      document.getElementById("notes-stock-label").textContent = currentTicker;
-      const n = notes[currentTicker] || { bull: "", bear: "" };
-      document.getElementById("note-bull").value = n.bull;
-      document.getElementById("note-bear").value = n.bear;
-    }
-
-    function saveNote() {
-      notes[currentTicker] = {
-        bull: document.getElementById("note-bull").value,
-        bear: document.getElementById("note-bear").value
-      };
-      localStorage.setItem("atlas_notes_v1", JSON.stringify(notes));
-      showToast(`${currentTicker} yatırım tezi notları kaydedildi.`, "success");
-    }
-
-    // --- VERİ İÇE AKTARMA / AYRIŞTIRMA ---
-    function loadSamplePaste() {
-      document.getElementById("import-textarea").value =
-`Fiyat: 142.80
-F/K: 49.2
-PD/DD: 52.0
-FD/FAVÖK: 42.1
-ROE: %118.5
-Net Kar Marjı: %56.2
-Brüt Marj: %75.8`;
-    }
-
-    function parseAndImportData() {
-      const raw = document.getElementById("import-textarea").value.trim();
-      if (!raw) return showToast("Lütfen önce veri yapıştırın.", "error");
-      const s = getStock();
-
+      status.textContent = `${symbol} için canlı veri getiriliyor...`;
       try {
-        if (raw.startsWith("{")) {
-          const obj = JSON.parse(raw);
-          Object.keys(obj).forEach(k => { if (k in s) s[k] = obj[k]; });
-          showToast("JSON verisi başarıyla içe aktarıldı!", "success");
-        } else {
-          // Metin / Midas satır ayrıştırma
-          const lines = raw.split(/\r?\n/);
-          let updated = 0;
-          const map = [
-            { keys: ["fiyat", "price"], prop: "price" },
-            { keys: ["f/k", "p/e", "pe"], prop: "pe" },
-            { keys: ["pd/dd", "p/b", "pb"], prop: "pb" },
-            { keys: ["fd/favök", "ev/ebitda"], prop: "evEbitda" },
-            { keys: ["peg"], prop: "peg" },
-            { keys: ["roe", "özsermaye"], prop: "roe" },
-            { keys: ["net kar marj", "net marj"], prop: "netMargin" },
-            { keys: ["brüt marj", "brüt kar"], prop: "grossMargin" },
-            { keys: ["favök marj"], prop: "ebitdaMargin" },
-            { keys: ["gelir büyüme", "satış büyüme"], prop: "revGrowth" },
-            { keys: ["borç/özsermaye", "debt/equity"], prop: "debtEquity" },
-            { keys: ["cari oran"], prop: "currentRatio" }
-          ];
-          lines.forEach(line => {
-            const lower = line.toLowerCase();
-            const match = line.match(/[-+]?\d+[.,]?\d*/);
-            if (!match) return;
-            const num = parseFloat(match[0].replace(",", "."));
-            if (isNaN(num)) return;
-            map.forEach(m => {
-              if (m.keys.some(k => lower.includes(k))) { s[m.prop] = num; updated++; }
-            });
-          });
-          if (updated === 0) return showToast("Metinden tanıdık finansal oran bulunamadı.", "error");
-          showToast(`${updated} adet finansal metrik güncellendi!`, "success");
-        }
-        saveStocks();
-        renderAll();
-        closeModal("import-modal");
-      } catch (e) {
-        showToast("Veri ayrıştırma hatası: " + e.message, "error");
+        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(symbol)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Hisse bulunamadı");
+
+        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
+        if (idx >= 0) stocks[idx] = data;
+        else stocks.unshift(data);
+
+        input.value = '';
+        status.textContent = `${data.yfSymbol} eklendi ve güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
+        render();
+      } catch (err) {
+        status.textContent = `Hata: ${err.message}`;
       }
     }
 
-    // --- MANUEL DÜZENLEME ---
-    const editableFields = [
-      { key: "price", label: "Güncel Fiyat" },
-      { key: "fcfPerShare", label: "FCF / Hisse" },
-      { key: "pe", label: "F/K (P/E)" },
-      { key: "pb", label: "PD/DD (P/B)" },
-      { key: "evEbitda", label: "FD/FAVÖK" },
-      { key: "peg", label: "PEG Oranı" },
-      { key: "fcfYield", label: "FCF Getirisi (%)" },
-      { key: "roe", label: "ROE (%)" },
-      { key: "debtEquity", label: "Borç / Özsermaye" },
-      { key: "grossMargin", label: "Brüt Marj (%)" },
-      { key: "ebitdaMargin", label: "FAVÖK Marjı (%)" },
-      { key: "netMargin", label: "Net Kâr Marjı (%)" },
-      { key: "revGrowth", label: "Gelir Büyümesi (%)" },
-      { key: "epsGrowth", label: "EPS Büyümesi (%)" },
-      { key: "currentRatio", label: "Cari Oran" }
-    ];
+    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
+    document.getElementById('liveTickerInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') fetchLiveStock();
+    });
 
-    function buildManualEditForm() {
-      const s = getStock();
-      document.getElementById("edit-ticker-title").textContent = s.ticker;
-      document.getElementById("manual-edit-form").innerHTML = editableFields.map(f => `
-        <div>
-          <label class="block text-[11px] text-slate-400 mb-1">${f.label}</label>
-          <input type="number" step="0.01" id="edit-field-${f.key}" value="${s[f.key]}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm font-num text-white focus:outline-none focus:border-sky-500">
-        </div>
-      `).join("");
-    }
-
-    function saveManualEdits() {
-      const s = getStock();
-      editableFields.forEach(f => {
-        const val = parseFloat(document.getElementById(`edit-field-${f.key}`).value);
-        if (!isNaN(val)) s[f.key] = val;
-      });
-      saveStocks();
-      renderAll();
-      closeModal("edit-modal");
-      showToast(`${s.ticker} metrikleri başarıyla güncellendi.`, "success");
-    }
-
-    // --- SEKME & MODAL YÖNETİMİ ---
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
-      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.className = "tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-slate-800 text-sky-400 border border-slate-700";
-        } else {
-          btn.className = "tab-btn px-3 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60";
+    (async function init() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (res.ok) {
+          const d = await res.json();
+          stocks = Array.isArray(d.stocks) ? d.stocks : [];
+          document.getElementById('metaInfo').textContent = `Otomatik liste yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
         }
-      });
-    }
-
-    function openModal(id) {
-      if (id === "edit-modal") buildManualEditForm();
-      const m = document.getElementById(id);
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
-
-    function showToast(msg, type = "info") {
-      const colors = { success: "bg-emerald-600", error: "bg-rose-600", info: "bg-sky-600" };
-      const el = document.createElement("div");
-      el.className = `${colors[type]} text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-xl pointer-events-auto transition-opacity duration-300`;
-      el.textContent = msg;
-      document.getElementById("toast-container").appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 2800);
-    }
-
-    // --- BAŞLATMA ---
-    window.onload = function () {
-      initStorage();
-      populateSelector();
-      loadDCFSlidersForCurrent();
-      renderAll();
-    };
+      } catch (_) {
+        document.getElementById('metaInfo').textContent = 'Canlı arama hazır';
+      }
+      render();
+    })();
   </script>
-<script>
-  (async function loadLiveAtlasData() {
-    try {
-      const res = await fetch('./data.json?t=' + Date.now());
-      if (!res.ok) return;
-      const liveData = await res.json();
-      if (!liveData || !Array.isArray(liveData.stocks)) return;
-
-      const updated = liveData.updatedAt
-        ? new Date(liveData.updatedAt).toLocaleString('tr-TR')
-        : 'Bilinmiyor';
-
-      // Üstte canlı veri durum çubuğu oluştur
-      const bar = document.createElement('div');
-      bar.style.cssText =
-        'position:fixed;bottom:14px;right:14px;z-index:9999;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px 16px;font-family:system-ui,sans-serif;font-size:12px;box-shadow:0 10px 25px rgba(0,0,0,0.5);max-width:360px;';
-
-      const rows = liveData.stocks
-        .map(s => {
-          const price = s.price != null ? `${s.price} ${s.currency}` : '-';
-          const color =
-            s.signal === 'AL' ? '#22c55e' :
-            s.signal === 'İZLE' ? '#f59e0b' :
-            s.signal === 'SAT' ? '#ef4444' : '#94a3b8';
-          return `<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid #1e293b;">
-            <strong>${s.symbol}</strong>
-            <span>${price}</span>
-            <span style="color:${color};font-weight:600;">${s.score} (${s.signal})</span>
-          </div>`;
-        })
-        .join('');
-
-      bar.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <strong style="color:#38bdf8;">● Canlı Veri (yfinance)</strong>
-          <button onclick="this.closest('div').parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px;">✕</button>
-        </div>
-        <div style="color:#94a3b8;margin-bottom:8px;">Son güncelleme: ${updated}</div>
-        ${rows}
-      `;
-      document.body.appendChild(bar);
-    } catch (err) {
-      console.warn('Canlı data.json okunamadı:', err);
-    }
-  })();
-</script>
 </body>
 </html>
