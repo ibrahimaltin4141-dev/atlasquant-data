@@ -1,0 +1,36 @@
+name: Otomatik Hisse Verisi Güncelleme
+
+on:
+  schedule:
+    # Her gün Türkiye saati ile 08:00 (UTC 05:00) ve 23:30 (UTC 20:30)
+    - cron: "0 5 * * *"
+    - cron: "30 20 * * *"
+  workflow_dispatch: # İstediğin an manuel tetiklemek için
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bağımlılıkları yükle
+        run: pip install yfinance
+
+      - name: Verileri çek ve data.json güncelle
+        run: python fetch_data.py
+
+      - name: Değişiklikleri kaydet ve push et
+        run: |
+          git config user.name "AtlasQuant Bot"
+          git config user.email "bot@atlasquant.local"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Otomatik veri güncellemesi" && git push)
