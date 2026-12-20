@@ -3,57 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AtlasQuant | Sınırsız Canlı Arama</title>
+  <title>AtlasQuant v3 | Canlı Görsel Karar Destek Terminali</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #0b1120; --panel: #111827; --border: #1f2937;
-      --text: #e5e7eb; --muted: #9ca3af; --accent: #38bdf8;
-      --buy: #22c55e; --watch: #f59e0b; --hold: #94a3b8; --sell: #ef4444;
+      --bg: #070d1a;
+      --panel: #0f172a;
+      --panel2: #111c33;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --buy: #22c55e;
+      --watch: #f59e0b;
+      --hold: #94a3b8;
+      --sell: #ef4444;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 1150px; margin: 0 auto; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    h1 { margin: 0; font-size: 22px; color: var(--accent); }
-    .meta { font-size: 13px; color: var(--muted); }
-    .search-box { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; background: var(--panel); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
-    input { flex: 1; min-width: 220px; background: #0b1120; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; font-size: 14px; outline: none; }
-    input:focus { border-color: var(--accent); }
-    button { background: var(--accent); color: #0b1120; border: none; border-radius: 8px; padding: 11px 18px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 21px; color: var(--accent); letter-spacing: 0.2px; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .search-box {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      background: var(--panel); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    input[type="text"], select {
+      background: #070d1a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 14px; outline: none;
+    }
+    input[type="text"] { flex: 1; min-width: 240px; }
+    input[type="text"]:focus { border-color: var(--accent); }
+    button {
+      background: var(--accent); color: #070d1a; border: none; border-radius: 8px;
+      padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
     button:hover { opacity: 0.9; }
-    .status { font-size: 13px; color: var(--muted); margin-bottom: 12px; min-height: 18px; }
-    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
+    .status { font-size: 12px; color: var(--muted); margin-bottom: 16px; min-height: 16px; }
+
+    /* KPI Kartları */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .card-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card-val { font-size: 22px; font-weight: 700; color: #fff; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Grafik ve Analiz Alanı */
+    .main-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+    .chart-box { height: 250px; position: relative; }
+
+    /* İlerleme Çubukları */
+    .metric-row { margin-bottom: 11px; }
+    .metric-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-bg { height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+
+    /* DCF Kaydırıcılar */
+    .slider-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    /* Tablo */
+    .table-wrap {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; overflow-x: auto; margin-top: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; background: var(--panel2); }
+    tbody tr { cursor: pointer; transition: background 0.15s; }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+    tbody tr.active-row { background: rgba(56, 189, 248, 0.14); }
     .symbol { font-weight: 700; color: #fff; }
     .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
     .pos { color: var(--buy); font-weight: 600; }
     .neg { color: var(--sell); font-weight: 600; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .AL { background: rgba(34,197,94,0.15); color: var(--buy); }
-    .İZLE { background: rgba(245,158,11,0.15); color: var(--watch); }
-    .TUT { background: rgba(148,163,184,0.15); color: var(--hold); }
-    .SAT { background: rgba(239,68,68,0.15); color: var(--sell); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .AL { background: rgba(34,197,94,0.16); color: var(--buy); }
+    .İZLE { background: rgba(245,158,11,0.16); color: var(--watch); }
+    .TUT { background: rgba(148,163,184,0.16); color: var(--hold); }
+    .SAT { background: rgba(239,68,68,0.16); color: var(--sell); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>AtlasQuant • Sınırsız Canlı Hisse Terminali</h1>
+        <h1>AtlasQuant v3 • Canlı Görsel Karar Destek Terminali</h1>
         <div class="meta" id="metaInfo">Başlatılıyor...</div>
       </div>
-      <div class="meta" id="countInfo">0 hisse</div>
+      <div class="meta" id="countInfo">0 hisse izleniyor</div>
     </header>
 
     <div class="search-box">
-      <input type="text" id="liveTickerInput" placeholder="İstediğin hisseyi yaz (ör: AAPL, PLTR, KO, EREGL.IS, SASA.IS)..." />
-      <button id="fetchBtn">Canlı Getir &amp; Listeye Ekle</button>
+      <input type="text" id="liveTickerInput" placeholder="İstediğin hisseyi yaz (ör: EREGL.IS, SASA.IS, PLTR, AAPL, NVDA)..." />
+      <button id="fetchBtn">Canlı Getir &amp; Analiz Et</button>
     </div>
-    <div class="status" id="statusMsg">BIST hisseleri için sonuna <strong>.IS</strong> ekle (ör: EREGL.IS).</div>
+    <div class="status" id="statusMsg">İpucu: Tablodan herhangi bir hisseye tıklayarak tüm grafik ve skorları o hisseye göre güncelleyebilirsin. BIST hisseleri için sonuna <strong>.IS</strong> ekle.</div>
 
+    <!-- Üst KPI Kartları -->
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="card-title">Seçili Hisse &amp; Fiyat</div>
+        <div class="card-val" id="kpiPrice">-</div>
+        <div class="card-sub" id="kpiName">Listeden bir hisse seçin</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Karar Destek Skoru</div>
+        <div class="card-val" id="kpiScore">-</div>
+        <div class="card-sub" id="kpiSignal">-</div>
+      </div>
+      <div class="card">
+        <div class="card-title">F/K &amp; FD/FAVÖK</div>
+        <div class="card-val" id="kpiMultiples">-</div>
+        <div class="card-sub" id="kpiGrowth">Büyüme: - | Faal. Marjı: -</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Borç/Özkaynak &amp; 52H Konum</div>
+        <div class="card-val" id="kpiHealth">-</div>
+        <div class="card-sub" id="kpiRange">52H Dip/Zirve: -</div>
+      </div>
+    </div>
+
+    <!-- Grafikler -->
+    <div class="main-grid">
+      <div class="card">
+        <div class="card-title">İzleme Listesi Skor Karşılaştırması (0–100)</div>
+        <div class="chart-box">
+          <canvas id="scoreChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Seçili Hisse Detaylı Kırılımı</div>
+        <div id="breakdownPanel">
+          <div class="metric-row">
+            <div class="metric-head"><span>Değerleme Çekiciliği (F/K)</span><span id="lblVal">-</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="barVal" style="width:0%;background:#38bdf8;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-head"><span>Gelir Büyümesi Gücü</span><span id="lblGro">-</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="barGro" style="width:0%;background:#22c55e;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-head"><span>Kârlılık (Faaliyet Marjı)</span><span id="lblProf">-</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="barProf" style="width:0%;background:#a855f7;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-head"><span>Bilanço Sağlığı (Borç/Özkaynak)</span><span id="lblDebt">-</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="barDebt" style="width:0%;background:#f59e0b;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-head"><span>52 Haftalık Zirve Konumu</span><span id="lblMom">-</span></div>
+            <div class="bar-bg"><div class="bar-fill" id="barMom" style="width:0%;background:#06b6d4;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İnteraktif DCF Simülatörü -->
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div class="card-title" style="margin:0;font-size:13px;color:#e2e8f0;font-weight:700;">İnteraktif İçsel Değer (DCF) Simülatörü — Seçili Hisse</div>
+        <div id="dcfResult" style="font-size:14px;font-weight:700;color:var(--accent);">İçsel Değer: -</div>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label><span>5 Yıllık Büyüme (%)</span><span id="vGrowth">15%</span></label>
+          <input type="range" id="sGrowth" min="0" max="50" step="1" value="15" />
+        </div>
+        <div class="slider-item">
+          <label><span>WACC / İskonto (%)</span><span id="vWacc">11%</span></label>
+          <input type="range" id="sWacc" min="5" max="25" step="0.5" value="11" />
+        </div>
+        <div class="slider-item">
+          <label><span>Terminal Büyüme (%)</span><span id="vTerm">3%</span></label>
+          <input type="range" id="sTerm" min="1" max="6" step="0.5" value="3" />
+        </div>
+        <div class="slider-item">
+          <label><span>Güvenlik Marjı (%)</span><span id="vMargin">20%</span></label>
+          <input type="range" id="sMargin" min="0" max="50" step="5" value="20" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Karşılaştırma Tablosu -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -62,7 +217,11 @@
             <th>Piyasa</th>
             <th>Fiyat</th>
             <th>Günlük %</th>
-            <th>52H Zirve / Dip</th>
+            <th>F/K</th>
+            <th>FD/FAVÖK</th>
+            <th>Büyüme %</th>
+            <th>Faal. Marjı %</th>
+            <th>Borç/Özkaynak</th>
             <th>Skor</th>
             <th>Sinyal</th>
           </tr>
@@ -77,32 +236,149 @@
     const API_BASE = "https://atlasquant-api.ibrahimaltin4141.workers.dev";
 
     let stocks = [];
-    const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(v)) ? '-' : `${v}${s}`;
+    let selectedSymbol = null;
+    let scoreChartInstance = null;
 
-    function render() {
-      document.getElementById('countInfo').textContent = `${stocks.length} hisse`;
-      const tbody = document.getElementById('tableBody');
-      if (!stocks.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:24px;">Henüz hisse yok. Yukarıdan herhangi bir hisse kodu arat.</td></tr>';
+    const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : `${v}${s}`;
+    const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
+
+    function updateDCF() {
+      const s = stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol);
+      const g = Number(document.getElementById('sGrowth').value) / 100;
+      const w = Number(document.getElementById('sWacc').value) / 100;
+      const t = Number(document.getElementById('sTerm').value) / 100;
+      const m = Number(document.getElementById('sMargin').value) / 100;
+
+      document.getElementById('vGrowth').textContent = `${(g * 100).toFixed(0)}%`;
+      document.getElementById('vWacc').textContent = `${(w * 100).toFixed(1)}%`;
+      document.getElementById('vTerm').textContent = `${(t * 100).toFixed(1)}%`;
+      document.getElementById('vMargin').textContent = `${(m * 100).toFixed(0)}%`;
+
+      const out = document.getElementById('dcfResult');
+      if (!s || s.price == null || w <= t) {
+        out.textContent = 'İçsel Değer: -';
         return;
       }
+      // Fiyat ve makul baz getiri oranından hızlı DCF projeksiyonu
+      const baseCash = s.pe && s.pe > 0 ? s.price / s.pe : s.price * 0.05;
+      let pv = 0;
+      let cf = baseCash;
+      for (let y = 1; y <= 5; y++) {
+        cf *= (1 + g);
+        pv += cf / Math.pow(1 + w, y);
+      }
+      const termVal = (cf * (1 + t)) / (w - t);
+      const intrinsic = pv + termVal / Math.pow(1 + w, 5);
+      const targetBuy = intrinsic * (1 - m);
+      const diffPct = ((targetBuy - s.price) / s.price) * 100;
+      const color = diffPct >= 0 ? '#22c55e' : '#ef4444';
+      out.innerHTML = `İçsel Değer: <span style="color:#fff">${intrinsic.toFixed(2)} ${s.currency || ''}</span> • Hedef Alım: <span style="color:${color}">${targetBuy.toFixed(2)} (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)</span>`;
+    }
+
+    function renderSelected() {
+      const s = stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol) || stocks[0];
+      if (!s) return;
+      selectedSymbol = s.yfSymbol || s.symbol;
+
+      document.getElementById('kpiPrice').textContent = s.price != null ? `${s.price} ${s.currency || ''}` : '-';
+      document.getElementById('kpiName').textContent = `${s.symbol} • ${s.name || ''}`;
+      document.getElementById('kpiScore').textContent = `${fmt(s.score)} / 100`;
+      document.getElementById('kpiSignal').innerHTML = `<span class="badge ${s.signal}">${s.signal}</span> • ${s.market || ''}`;
+      document.getElementById('kpiMultiples').textContent = `${fmt(s.pe)} / ${fmt(s.evEbitda)}`;
+      document.getElementById('kpiGrowth').textContent = `Büyüme: ${fmt(s.revenueGrowthPct, '%')} | Marj: ${fmt(s.operatingMarginPct, '%')}`;
+
+      const pos52 = (s.price != null && s.fiftyTwoWeekHigh && s.fiftyTwoWeekLow && s.fiftyTwoWeekHigh > s.fiftyTwoWeekLow)
+        ? Math.round(((s.price - s.fiftyTwoWeekLow) / (s.fiftyTwoWeekHigh - s.fiftyTwoWeekLow)) * 100)
+        : null;
+
+      document.getElementById('kpiHealth').textContent = s.debtToEquity != null ? `${s.debtToEquity}` : (pos52 != null ? `%${pos52} (52H)` : '-');
+      document.getElementById('kpiRange').textContent = `52H: ${fmt(s.fiftyTwoWeekLow)} – ${fmt(s.fiftyTwoWeekHigh)}`;
+
+      // Bar kırılımları
+      const valScore = s.pe && s.pe > 0 ? clamp(100 - (s.pe * 1.6), 10, 95) : 50;
+      const groScore = s.revenueGrowthPct != null ? clamp(s.revenueGrowthPct * 2.5 + 30, 5, 100) : 50;
+      const profScore = s.operatingMarginPct != null ? clamp(s.operatingMarginPct * 2.5 + 25, 5, 100) : 50;
+      const debtScore = s.debtToEquity != null ? clamp(100 - s.debtToEquity * 0.45, 10, 95) : 50;
+      const momScore = pos52 != null ? pos52 : (s.score || 50);
+
+      document.getElementById('lblVal').textContent = s.pe != null ? `F/K: ${s.pe}` : 'Veri yok';
+      document.getElementById('barVal').style.width = `${valScore}%`;
+      document.getElementById('lblGro').textContent = s.revenueGrowthPct != null ? `${s.revenueGrowthPct}%` : 'Veri yok';
+      document.getElementById('barGro').style.width = `${groScore}%`;
+      document.getElementById('lblProf').textContent = s.operatingMarginPct != null ? `${s.operatingMarginPct}%` : 'Veri yok';
+      document.getElementById('barProf').style.width = `${profScore}%`;
+      document.getElementById('lblDebt').textContent = s.debtToEquity != null ? `${s.debtToEquity}` : 'Veri yok';
+      document.getElementById('barDebt').style.width = `${debtScore}%`;
+      document.getElementById('lblMom').textContent = pos52 != null ? `%${pos52}` : `${s.score || 50}/100`;
+      document.getElementById('barMom').style.width = `${momScore}%`;
+
+      updateDCF();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('scoreChart').getContext('2d');
+      const labels = stocks.slice(0, 12).map(s => s.symbol);
+      const values = stocks.slice(0, 12).map(s => s.score || 0);
+      const colors = stocks.slice(0, 12).map(s =>
+        s.signal === 'AL' ? '#22c55e' : s.signal === 'İZLE' ? '#f59e0b' : s.signal === 'SAT' ? '#ef4444' : '#64748b'
+      );
+
+      if (scoreChartInstance) scoreChartInstance.destroy();
+      scoreChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: 'Skor', data: values, backgroundColor: colors, borderRadius: 6 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+          }
+        }
+      });
+    }
+
+    function render() {
+      document.getElementById('countInfo').textContent = `${stocks.length} hisse izleniyor`;
+      const tbody = document.getElementById('tableBody');
+      if (!stocks.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:24px;">Henüz hisse yok. Yukarıdan bir hisse kodu arat.</td></tr>';
+        return;
+      }
+
       tbody.innerHTML = stocks.map(s => {
+        const key = s.yfSymbol || s.symbol;
         const chg = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
-        const range52 = (s.fiftyTwoWeekHigh != null || s.fiftyTwoWeekLow != null)
-          ? `${fmt(s.fiftyTwoWeekHigh)} / ${fmt(s.fiftyTwoWeekLow)}`
-          : '-';
         return `
-          <tr>
-            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''} • ${s.sector || ''}</span></td>
+          <tr class="${key === selectedSymbol ? 'active-row' : ''}" data-key="${key}">
+            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''}</span></td>
             <td>${s.market || '-'}</td>
             <td>${s.price != null ? `${s.price} ${s.currency || ''}` : '-'}</td>
             <td>${chg}</td>
-            <td>${range52}</td>
+            <td>${fmt(s.pe)}</td>
+            <td>${fmt(s.evEbitda)}</td>
+            <td>${fmt(s.revenueGrowthPct, '%')}</td>
+            <td>${fmt(s.operatingMarginPct, '%')}</td>
+            <td>${fmt(s.debtToEquity)}</td>
             <td><strong>${fmt(s.score)}</strong></td>
             <td><span class="badge ${s.signal}">${s.signal}</span></td>
           </tr>
         `;
       }).join('');
+
+      tbody.querySelectorAll('tr[data-key]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          selectedSymbol = tr.dataset.key;
+          render();
+        });
+      });
+
+      renderSelected();
+      renderChart();
     }
 
     async function fetchLiveStock() {
@@ -112,7 +388,7 @@
       if (!symbol) return;
 
       if (API_BASE.includes("BURAYA_")) {
-        status.textContent = "Önce index.html içindeki API_BASE satırına Cloudflare Worker adresini yapıştırmalısın.";
+        status.textContent = "Önce index.html içindeki API_BASE satırına Cloudflare Worker adresini yapıştır.";
         return;
       }
 
@@ -123,11 +399,12 @@
         if (!res.ok || data.error) throw new Error(data.error || "Hisse bulunamadı");
 
         const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
-        if (idx >= 0) stocks[idx] = data;
+        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data };
         else stocks.unshift(data);
 
+        selectedSymbol = data.yfSymbol;
         input.value = '';
-        status.textContent = `${data.yfSymbol} eklendi ve güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
+        status.textContent = `${data.yfSymbol} canlı güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
         render();
       } catch (err) {
         status.textContent = `Hata: ${err.message}`;
@@ -138,6 +415,9 @@
     document.getElementById('liveTickerInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') fetchLiveStock();
     });
+    ['sGrowth', 'sWacc', 'sTerm', 'sMargin'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDCF);
+    });
 
     (async function init() {
       try {
@@ -145,10 +425,11 @@
         if (res.ok) {
           const d = await res.json();
           stocks = Array.isArray(d.stocks) ? d.stocks : [];
+          if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
           document.getElementById('metaInfo').textContent = `Otomatik liste yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
         }
       } catch (_) {
-        document.getElementById('metaInfo').textContent = 'Canlı arama hazır';
+        document.getElementById('metaInfo').textContent = 'Canlı görsel terminal hazır';
       }
       render();
     })();
