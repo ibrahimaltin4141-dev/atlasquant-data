@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AtlasQuant v3 | Canlı Görsel Karar Destek Terminali</title>
+  <title>AtlasQuant v4 | Temel Analiz & Outlook DCF Terminali</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -27,63 +27,68 @@
       color: var(--text);
       padding: 18px;
     }
-    .container { max-width: 1320px; margin: 0 auto; }
+    .container { max-width: 1360px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    h1 { margin: 0; font-size: 21px; color: var(--accent); letter-spacing: 0.2px; }
+    h1 { margin: 0; font-size: 21px; color: var(--accent); }
     .meta { font-size: 12px; color: var(--muted); }
     .search-box {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
       background: var(--panel); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
     }
-    input[type="text"], select {
+    input[type="text"], input[type="number"] {
       background: #070d1a; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; font-size: 14px; outline: none;
+      border-radius: 8px; padding: 9px 12px; font-size: 13px; outline: none;
     }
     input[type="text"] { flex: 1; min-width: 240px; }
-    input[type="text"]:focus { border-color: var(--accent); }
+    input[type="text"]:focus, input[type="number"]:focus { border-color: var(--accent); }
     button {
       background: var(--accent); color: #070d1a; border: none; border-radius: 8px;
-      padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     button:hover { opacity: 0.9; }
-    .status { font-size: 12px; color: var(--muted); margin-bottom: 16px; min-height: 16px; }
+    .status { font-size: 12px; color: var(--muted); margin-bottom: 14px; min-height: 16px; }
 
     /* KPI Kartları */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px; margin-bottom: 16px;
     }
     .card {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px 16px;
     }
-    .card-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .card-val { font-size: 22px; font-weight: 700; color: #fff; }
+    .card-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .card-val { font-size: 21px; font-weight: 700; color: #fff; }
     .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    /* Grafik ve Analiz Alanı */
-    .main-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 16px;
+    /* 2x2 Grafik Alanı */
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
     }
-    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
-    .chart-box { height: 250px; position: relative; }
+    @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box { height: 245px; position: relative; }
 
-    /* İlerleme Çubukları */
-    .metric-row { margin-bottom: 11px; }
-    .metric-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-    .bar-bg { height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
-
-    /* DCF Kaydırıcılar */
-    .slider-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-top: 10px;
+    /* DCF & Outlook */
+    .outlook-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-top: 12px;
     }
-    .slider-item label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .slider-item label {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px;
+    }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .dcf-summary {
+      display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .dcf-pill {
+      background: #070d1a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    }
+    .dcf-pill span { color: var(--muted); display: block; font-size: 11px; margin-bottom: 2px; }
+    .dcf-pill strong { font-size: 15px; color: #fff; }
 
     /* Tablo */
     .table-wrap {
@@ -111,87 +116,61 @@
   <div class="container">
     <header>
       <div>
-        <h1>AtlasQuant v3 • Canlı Görsel Karar Destek Terminali</h1>
+        <h1>AtlasQuant v4 • Temel Analiz &amp; Outlook DCF Terminali</h1>
         <div class="meta" id="metaInfo">Başlatılıyor...</div>
       </div>
-      <div class="meta" id="countInfo">0 hisse izleniyor</div>
+      <div class="meta" id="countInfo">0 hisse</div>
     </header>
 
     <div class="search-box">
       <input type="text" id="liveTickerInput" placeholder="İstediğin hisseyi yaz (ör: EREGL.IS, SASA.IS, PLTR, AAPL, NVDA)..." />
       <button id="fetchBtn">Canlı Getir &amp; Analiz Et</button>
     </div>
-    <div class="status" id="statusMsg">İpucu: Tablodan herhangi bir hisseye tıklayarak tüm grafik ve skorları o hisseye göre güncelleyebilirsin. BIST hisseleri için sonuna <strong>.IS</strong> ekle.</div>
+    <div class="status" id="statusMsg">Tablodan herhangi bir hisseye tıkla; tüm temel rasyo grafikleri ve Outlook DCF simülatörü o hisseye göre güncellenir. BIST hisseleri için sonuna <strong>.IS</strong> ekle.</div>
 
     <!-- Üst KPI Kartları -->
     <div class="kpi-grid">
       <div class="card">
         <div class="card-title">Seçili Hisse &amp; Fiyat</div>
         <div class="card-val" id="kpiPrice">-</div>
-        <div class="card-sub" id="kpiName">Listeden bir hisse seçin</div>
+        <div class="card-sub" id="kpiName">Listeden hisse seçin</div>
       </div>
       <div class="card">
-        <div class="card-title">Karar Destek Skoru</div>
-        <div class="card-val" id="kpiScore">-</div>
-        <div class="card-sub" id="kpiSignal">-</div>
+        <div class="card-title">Forward F/K (Outlook)</div>
+        <div class="card-val" id="kpiFwdPe" style="color:var(--accent);">-</div>
+        <div class="card-sub" id="kpiPeg">İleri PEG: -</div>
       </div>
       <div class="card">
-        <div class="card-title">F/K &amp; FD/FAVÖK</div>
+        <div class="card-title">Mevcut F/K &amp; FD/FAVÖK</div>
         <div class="card-val" id="kpiMultiples">-</div>
         <div class="card-sub" id="kpiGrowth">Büyüme: - | Faal. Marjı: -</div>
       </div>
       <div class="card">
-        <div class="card-title">Borç/Özkaynak &amp; 52H Konum</div>
-        <div class="card-val" id="kpiHealth">-</div>
-        <div class="card-sub" id="kpiRange">52H Dip/Zirve: -</div>
+        <div class="card-title">Karar Skoru &amp; Sinyal</div>
+        <div class="card-val" id="kpiScore">-</div>
+        <div class="card-sub" id="kpiDebt">Borç/Özkaynak: -</div>
       </div>
     </div>
 
-    <!-- Grafikler -->
-    <div class="main-grid">
-      <div class="card">
-        <div class="card-title">İzleme Listesi Skor Karşılaştırması (0–100)</div>
-        <div class="chart-box">
-          <canvas id="scoreChart"></canvas>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">Seçili Hisse Detaylı Kırılımı</div>
-        <div id="breakdownPanel">
-          <div class="metric-row">
-            <div class="metric-head"><span>Değerleme Çekiciliği (F/K)</span><span id="lblVal">-</span></div>
-            <div class="bar-bg"><div class="bar-fill" id="barVal" style="width:0%;background:#38bdf8;"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Gelir Büyümesi Gücü</span><span id="lblGro">-</span></div>
-            <div class="bar-bg"><div class="bar-fill" id="barGro" style="width:0%;background:#22c55e;"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Kârlılık (Faaliyet Marjı)</span><span id="lblProf">-</span></div>
-            <div class="bar-bg"><div class="bar-fill" id="barProf" style="width:0%;background:#a855f7;"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>Bilanço Sağlığı (Borç/Özkaynak)</span><span id="lblDebt">-</span></div>
-            <div class="bar-bg"><div class="bar-fill" id="barDebt" style="width:0%;background:#f59e0b;"></div></div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-head"><span>52 Haftalık Zirve Konumu</span><span id="lblMom">-</span></div>
-            <div class="bar-bg"><div class="bar-fill" id="barMom" style="width:0%;background:#06b6d4;"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- İnteraktif DCF Simülatörü -->
-    <div class="card">
+    <!-- DCF & Şirket Outlook Paneli -->
+    <div class="card" style="margin-bottom:16px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-        <div class="card-title" style="margin:0;font-size:13px;color:#e2e8f0;font-weight:700;">İnteraktif İçsel Değer (DCF) Simülatörü — Seçili Hisse</div>
-        <div id="dcfResult" style="font-size:14px;font-weight:700;color:var(--accent);">İçsel Değer: -</div>
+        <div class="card-title" style="margin:0;font-size:14px;color:#fff;">DCF Simülatörü &amp; Şirket Outlook Verileri (Forward F/K Hesabı)</div>
+        <div class="meta">Şirketin bilanço sunumundaki veya beklentindeki rakamları girerek anlık Forward F/K ve içsel değer gör.</div>
       </div>
-      <div class="slider-grid">
+
+      <div class="outlook-grid">
         <div class="slider-item">
-          <label><span>5 Yıllık Büyüme (%)</span><span id="vGrowth">15%</span></label>
-          <input type="range" id="sGrowth" min="0" max="50" step="1" value="15" />
+          <label><span>Outlook EPS (İsteğe Bağlı)</span></label>
+          <input type="number" id="inOutlookEps" step="0.01" placeholder="Otomatik hesaplanır" style="width:100%;" />
+        </div>
+        <div class="slider-item">
+          <label><span>5 Yıllık Büyüme (%)</span><span id="vGrowth">20%</span></label>
+          <input type="range" id="sGrowth" min="0" max="60" step="1" value="20" />
+        </div>
+        <div class="slider-item">
+          <label><span>Outlook Net Marjı (%)</span><span id="vNetMargin">18%</span></label>
+          <input type="range" id="sNetMargin" min="1" max="55" step="1" value="18" />
         </div>
         <div class="slider-item">
           <label><span>WACC / İskonto (%)</span><span id="vWacc">11%</span></label>
@@ -206,9 +185,38 @@
           <input type="range" id="sMargin" min="0" max="50" step="5" value="20" />
         </div>
       </div>
+
+      <div class="dcf-summary">
+        <div class="dcf-pill"><span>Baz EPS (Tahmini)</span><strong id="outBaseEps">-</strong></div>
+        <div class="dcf-pill"><span>Outlook İleri EPS</span><strong id="outFwdEps">-</strong></div>
+        <div class="dcf-pill"><span>Forward F/K</span><strong id="outFwdPe" style="color:var(--accent);">-</strong></div>
+        <div class="dcf-pill"><span>İleri PEG Oranı</span><strong id="outPeg">-</strong></div>
+        <div class="dcf-pill"><span>DCF İçsel Değer</span><strong id="outIntrinsic">-</strong></div>
+        <div class="dcf-pill"><span>Hedef Alım Fiyatı</span><strong id="outTarget">-</strong></div>
+      </div>
     </div>
 
-    <!-- Karşılaştırma Tablosu -->
+    <!-- 2x2 Temel Analiz Grafikleri -->
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-title">Temel Rasyolar Radar Grafiği (0–100 Güç Skoru)</div>
+        <div class="chart-box"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Çarpan Karşılaştırması (F/K • Forward F/K • FD/FAVÖK)</div>
+        <div class="chart-box"><canvas id="multiplesChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">5 Yıllık DCF Nakit Akışı (EPS) Projeksiyonu</div>
+        <div class="chart-box"><canvas id="dcfChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kârlılık &amp; Büyüme Oranları (%)</div>
+        <div class="chart-box"><canvas id="marginsChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Hisse Tablosu -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -237,202 +245,189 @@
 
     let stocks = [];
     let selectedSymbol = null;
-    let scoreChartInstance = null;
+    let radarChart, multiplesChart, dcfChart, marginsChart;
 
-    const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : `${v}${s}`;
+    const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : `${Number(v).toFixed(2)}${s}`;
     const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
 
+    function getSelected() {
+      return stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol) || stocks[0] || null;
+    }
+
+    function updateCharts(s, fwdPe, baseEps, fwdEps, projYears, projValues) {
+      if (!s) return;
+
+      // 1. Radar Grafiği
+      const pos52 = (s.price != null && s.fiftyTwoWeekHigh && s.fiftyTwoWeekLow && s.fiftyTwoWeekHigh > s.fiftyTwoWeekLow)
+        ? clamp(((s.price - s.fiftyTwoWeekLow) / (s.fiftyTwoWeekHigh - s.fiftyTwoWeekLow)) * 100)
+        : 55;
+      const valScore = s.pe && s.pe > 0 ? clamp(100 - s.pe * 1.5, 10, 95) : 50;
+      const groScore = s.revenueGrowthPct != null ? clamp(s.revenueGrowthPct * 2.5 + 30, 10, 100) : 50;
+      const profScore = s.operatingMarginPct != null ? clamp(s.operatingMarginPct * 2.5 + 25, 10, 100) : 50;
+      const debtScore = s.debtToEquity != null ? clamp(100 - s.debtToEquity * 0.45, 10, 95) : 50;
+
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+          labels: ['Değerleme (F/K)', 'Büyüme', 'Kârlılık (Marj)', 'Bilanço Sağlığı', '52H Konum'],
+          datasets: [{
+            label: s.symbol,
+            data: [valScore, groScore, profScore, debtScore, pos52],
+            backgroundColor: 'rgba(56,189,248,0.2)',
+            borderColor: '#38bdf8',
+            pointBackgroundColor: '#38bdf8'
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0, max: 100,
+              grid: { color: '#1e293b' },
+              angleLines: { color: '#1e293b' },
+              pointLabels: { color: '#e2e8f0', font: { size: 11 } },
+              ticks: { display: false }
+            }
+          }
+        }
+      });
+
+      // 2. Çarpan Karşılaştırması Grafiği
+      const multLabels = ['Mevcut F/K', 'Forward F/K', 'FD/FAVÖK'];
+      const multVals = [s.pe || 0, fwdPe || 0, s.evEbitda || 0];
+      if (multiplesChart) multiplesChart.destroy();
+      multiplesChart = new Chart(document.getElementById('multiplesChart'), {
+        type: 'bar',
+        data: {
+          labels: multLabels,
+          datasets: [{
+            label: 'Çarpan',
+            data: multVals,
+            backgroundColor: ['#64748b', '#38bdf8', '#a855f7'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+          }
+        }
+      });
+
+      // 3. 5 Yıllık DCF Nakit Akışı (EPS) Projeksiyonu
+      if (dcfChart) dcfChart.destroy();
+      dcfChart = new Chart(document.getElementById('dcfChart'), {
+        type: 'bar',
+        data: {
+          labels: projYears,
+          datasets: [{
+            label: `Tahmini EPS (${s.currency || ''})`,
+            data: projValues.map(v => Number(v.toFixed(2))),
+            backgroundColor: '#22c55e',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+          }
+        }
+      });
+
+      // 4. Kârlılık & Büyüme Oranları
+      const gSlider = Number(document.getElementById('sGrowth').value);
+      const netMarginSlider = Number(document.getElementById('sNetMargin').value);
+      if (marginsChart) marginsChart.destroy();
+      marginsChart = new Chart(document.getElementById('marginsChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Gelir Büyümesi %', 'Outlook Büyüme %', 'Faal. Marjı %', 'Outlook Net Marj %'],
+          datasets: [{
+            label: '%',
+            data: [s.revenueGrowthPct || 0, gSlider, s.operatingMarginPct || 0, netMarginSlider],
+            backgroundColor: ['#38bdf8', '#0ea5e9', '#f59e0b', '#22c55e'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
     function updateDCF() {
-      const s = stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol);
+      const s = getSelected();
       const g = Number(document.getElementById('sGrowth').value) / 100;
+      const netM = Number(document.getElementById('sNetMargin').value);
       const w = Number(document.getElementById('sWacc').value) / 100;
       const t = Number(document.getElementById('sTerm').value) / 100;
       const m = Number(document.getElementById('sMargin').value) / 100;
+      const manualEpsVal = parseFloat(document.getElementById('inOutlookEps').value);
 
       document.getElementById('vGrowth').textContent = `${(g * 100).toFixed(0)}%`;
+      document.getElementById('vNetMargin').textContent = `${netM}%`;
       document.getElementById('vWacc').textContent = `${(w * 100).toFixed(1)}%`;
       document.getElementById('vTerm').textContent = `${(t * 100).toFixed(1)}%`;
       document.getElementById('vMargin').textContent = `${(m * 100).toFixed(0)}%`;
 
-      const out = document.getElementById('dcfResult');
-      if (!s || s.price == null || w <= t) {
-        out.textContent = 'İçsel Değer: -';
-        return;
-      }
-      // Fiyat ve makul baz getiri oranından hızlı DCF projeksiyonu
-      const baseCash = s.pe && s.pe > 0 ? s.price / s.pe : s.price * 0.05;
+      if (!s || s.price == null || w <= t) return;
+
+      const baseEps = (s.pe && s.pe > 0) ? (s.price / s.pe) : (s.price * 0.045);
+      const fwdEps = (!Number.isNaN(manualEpsVal) && manualEpsVal > 0) ? manualEpsVal : (baseEps * (1 + g));
+      const fwdPe = fwdEps > 0 ? (s.price / fwdEps) : null;
+      const peg = (fwdPe && g > 0) ? (fwdPe / (g * 100)) : null;
+
       let pv = 0;
-      let cf = baseCash;
+      let cf = fwdEps;
+      const projYears = [];
+      const projValues = [];
       for (let y = 1; y <= 5; y++) {
-        cf *= (1 + g);
+        if (y > 1) cf *= (1 + g);
+        projYears.push(`Yıl ${y}`);
+        projValues.push(cf);
         pv += cf / Math.pow(1 + w, y);
       }
       const termVal = (cf * (1 + t)) / (w - t);
       const intrinsic = pv + termVal / Math.pow(1 + w, 5);
       const targetBuy = intrinsic * (1 - m);
       const diffPct = ((targetBuy - s.price) / s.price) * 100;
-      const color = diffPct >= 0 ? '#22c55e' : '#ef4444';
-      out.innerHTML = `İçsel Değer: <span style="color:#fff">${intrinsic.toFixed(2)} ${s.currency || ''}</span> • Hedef Alım: <span style="color:${color}">${targetBuy.toFixed(2)} (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)</span>`;
+
+      document.getElementById('outBaseEps').textContent = `${baseEps.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('outFwdEps').textContent = `${fwdEps.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('outFwdPe').textContent = fwdPe ? fwdPe.toFixed(2) : '-';
+      document.getElementById('outPeg').textContent = peg ? peg.toFixed(2) : '-';
+      document.getElementById('outIntrinsic').textContent = `${intrinsic.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('outTarget').innerHTML = `<span style="color:${diffPct >= 0 ? '#22c55e' : '#ef4444'}">${targetBuy.toFixed(2)} (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)</span>`;
+
+      document.getElementById('kpiFwdPe').textContent = fwdPe ? `${fwdPe.toFixed(2)}x` : '-';
+      document.getElementById('kpiPeg').textContent = `İleri PEG: ${peg ? peg.toFixed(2) : '-'}`;
+
+      updateCharts(s, fwdPe, baseEps, fwdEps, projYears, projValues);
     }
 
     function renderSelected() {
-      const s = stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol) || stocks[0];
+      const s = getSelected();
       if (!s) return;
       selectedSymbol = s.yfSymbol || s.symbol;
 
       document.getElementById('kpiPrice').textContent = s.price != null ? `${s.price} ${s.currency || ''}` : '-';
       document.getElementById('kpiName').textContent = `${s.symbol} • ${s.name || ''}`;
-      document.getElementById('kpiScore').textContent = `${fmt(s.score)} / 100`;
-      document.getElementById('kpiSignal').innerHTML = `<span class="badge ${s.signal}">${s.signal}</span> • ${s.market || ''}`;
       document.getElementById('kpiMultiples').textContent = `${fmt(s.pe)} / ${fmt(s.evEbitda)}`;
       document.getElementById('kpiGrowth').textContent = `Büyüme: ${fmt(s.revenueGrowthPct, '%')} | Marj: ${fmt(s.operatingMarginPct, '%')}`;
+      document.getElementById('kpiScore').innerHTML = `${s.score != null ? s.score : '-'} / 100 <span class="badge ${s.signal}" style="vertical-align:middle;">${s.signal}</span>`;
+      document.getElementById('kpiDebt').textContent = `Borç/Özkaynak: ${fmt(s.debtToEquity)}`;
 
-      const pos52 = (s.price != null && s.fiftyTwoWeekHigh && s.fiftyTwoWeekLow && s.fiftyTwoWeekHigh > s.fiftyTwoWeekLow)
-        ? Math.round(((s.price - s.fiftyTwoWeekLow) / (s.fiftyTwoWeekHigh - s.fiftyTwoWeekLow)) * 100)
-        : null;
-
-      document.getElementById('kpiHealth').textContent = s.debtToEquity != null ? `${s.debtToEquity}` : (pos52 != null ? `%${pos52} (52H)` : '-');
-      document.getElementById('kpiRange').textContent = `52H: ${fmt(s.fiftyTwoWeekLow)} – ${fmt(s.fiftyTwoWeekHigh)}`;
-
-      // Bar kırılımları
-      const valScore = s.pe && s.pe > 0 ? clamp(100 - (s.pe * 1.6), 10, 95) : 50;
-      const groScore = s.revenueGrowthPct != null ? clamp(s.revenueGrowthPct * 2.5 + 30, 5, 100) : 50;
-      const profScore = s.operatingMarginPct != null ? clamp(s.operatingMarginPct * 2.5 + 25, 5, 100) : 50;
-      const debtScore = s.debtToEquity != null ? clamp(100 - s.debtToEquity * 0.45, 10, 95) : 50;
-      const momScore = pos52 != null ? pos52 : (s.score || 50);
-
-      document.getElementById('lblVal').textContent = s.pe != null ? `F/K: ${s.pe}` : 'Veri yok';
-      document.getElementById('barVal').style.width = `${valScore}%`;
-      document.getElementById('lblGro').textContent = s.revenueGrowthPct != null ? `${s.revenueGrowthPct}%` : 'Veri yok';
-      document.getElementById('barGro').style.width = `${groScore}%`;
-      document.getElementById('lblProf').textContent = s.operatingMarginPct != null ? `${s.operatingMarginPct}%` : 'Veri yok';
-      document.getElementById('barProf').style.width = `${profScore}%`;
-      document.getElementById('lblDebt').textContent = s.debtToEquity != null ? `${s.debtToEquity}` : 'Veri yok';
-      document.getElementById('barDebt').style.width = `${debtScore}%`;
-      document.getElementById('lblMom').textContent = pos52 != null ? `%${pos52}` : `${s.score || 50}/100`;
-      document.getElementById('barMom').style.width = `${momScore}%`;
-
-      updateDCF();
-    }
-
-    function renderChart() {
-      const ctx = document.getElementById('scoreChart').getContext('2d');
-      const labels = stocks.slice(0, 12).map(s => s.symbol);
-      const values = stocks.slice(0, 12).map(s => s.score || 0);
-      const colors = stocks.slice(0, 12).map(s =>
-        s.signal === 'AL' ? '#22c55e' : s.signal === 'İZLE' ? '#f59e0b' : s.signal === 'SAT' ? '#ef4444' : '#64748b'
-      );
-
-      if (scoreChartInstance) scoreChartInstance.destroy();
-      scoreChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [{ label: 'Skor', data: values, backgroundColor: colors, borderRadius: 6 }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
-            x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
-          }
-        }
-      });
-    }
-
-    function render() {
-      document.getElementById('countInfo').textContent = `${stocks.length} hisse izleniyor`;
-      const tbody = document.getElementById('tableBody');
-      if (!stocks.length) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:24px;">Henüz hisse yok. Yukarıdan bir hisse kodu arat.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = stocks.map(s => {
-        const key = s.yfSymbol || s.symbol;
-        const chg = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
-        return `
-          <tr class="${key === selectedSymbol ? 'active-row' : ''}" data-key="${key}">
-            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''}</span></td>
-            <td>${s.market || '-'}</td>
-            <td>${s.price != null ? `${s.price} ${s.currency || ''}` : '-'}</td>
-            <td>${chg}</td>
-            <td>${fmt(s.pe)}</td>
-            <td>${fmt(s.evEbitda)}</td>
-            <td>${fmt(s.revenueGrowthPct, '%')}</td>
-            <td>${fmt(s.operatingMarginPct, '%')}</td>
-            <td>${fmt(s.debtToEquity)}</td>
-            <td><strong>${fmt(s.score)}</strong></td>
-            <td><span class="badge ${s.signal}">${s.signal}</span></td>
-          </tr>
-        `;
-      }).join('');
-
-      tbody.querySelectorAll('tr[data-key]').forEach(tr => {
-        tr.addEventListener('click', () => {
-          selectedSymbol = tr.dataset.key;
-          render();
-        });
-      });
-
-      renderSelected();
-      renderChart();
-    }
-
-    async function fetchLiveStock() {
-      const input = document.getElementById('liveTickerInput');
-      const status = document.getElementById('statusMsg');
-      const symbol = input.value.trim().toUpperCase();
-      if (!symbol) return;
-
-      if (API_BASE.includes("BURAYA_")) {
-        status.textContent = "Önce index.html içindeki API_BASE satırına Cloudflare Worker adresini yapıştır.";
-        return;
-      }
-
-      status.textContent = `${symbol} için canlı veri getiriliyor...`;
-      try {
-        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(symbol)}`);
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "Hisse bulunamadı");
-
-        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
-        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data };
-        else stocks.unshift(data);
-
-        selectedSymbol = data.yfSymbol;
-        input.value = '';
-        status.textContent = `${data.yfSymbol} canlı güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
-        render();
-      } catch (err) {
-        status.textContent = `Hata: ${err.message}`;
-      }
-    }
-
-    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
-    document.getElementById('liveTickerInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') fetchLiveStock();
-    });
-    ['sGrowth', 'sWacc', 'sTerm', 'sMargin'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateDCF);
-    });
-
-    (async function init() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now());
-        if (res.ok) {
-          const d = await res.json();
-          stocks = Array.isArray(d.stocks) ? d.stocks : [];
-          if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
-          document.getElementById('metaInfo').textContent = `Otomatik liste yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
-        }
-      } catch (_) {
-        document.getElementById('metaInfo').textContent = 'Canlı görsel terminal hazır';
-      }
-      render();
-    })();
-  </script>
-</body>
-</html>
+      if (s.revenueGrowthPct != null && s.revenueGrowthPct > 0 && s.revenue
