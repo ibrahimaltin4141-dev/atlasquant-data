@@ -92,7 +92,7 @@
 
     <div class="toolbar">
       <select id="stockSelect"></select>
-      <input type="text" id="liveTickerInput" placeholder="Hisse ara (NVDA, CRWV, EREGL.IS)..." />
+      <input type="text" id="liveTickerInput" placeholder="Hisse ara (NVDA, CRWV, THYAO, EREGL.IS)..." />
       <button class="btn" id="fetchBtn">Canlı Getir</button>
       <div class="toggle-group" id="periodGroup">
         <button class="toggle-btn active" data-period="annual">Yıllık</button>
@@ -803,6 +803,41 @@
 
     function populateSelect() { const sel = document.getElementById('stockSelect'); sel.innerHTML = stocks.map(s => `<option value="${s.yfSymbol || s.symbol}">${s.symbol} (${s.market || '-'})</option>`).join(''); if (selectedSymbol) sel.value = selectedSymbol; }
 
+    // Akıllı Arama: Önce data.json yerelde bul, yoksa Cloudflare Worker üzerinden canlı çek + Enter desteği
+    async function smartSearchAndFetch() {
+      let sym = document.getElementById('liveTickerInput').value.trim().toUpperCase();
+      if (!sym) return;
+
+      const localMatch = stocks.find(x =>
+        (x.symbol || '').toUpperCase() === sym ||
+        (x.yfSymbol || '').toUpperCase() === sym ||
+        (x.yfSymbol || '').toUpperCase() === `${sym}.IS`
+      );
+      if (localMatch) {
+        selectedSymbol = localMatch.yfSymbol || localMatch.symbol;
+        document.getElementById('stockSelect').value = selectedSymbol;
+        renderAll();
+        document.getElementById('statusMsg').textContent = `${selectedSymbol} yerel veriden açıldı.`;
+        return;
+      }
+
+      document.getElementById('statusMsg').textContent = `${sym} canlı aranıyor...`;
+      try {
+        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(sym)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Hisse bulunamadı');
+        const i = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
+        if (i >= 0) stocks[i] = { ...stocks[i], ...data };
+        else stocks.unshift(data);
+        selectedSymbol = data.yfSymbol;
+        populateSelect();
+        renderAll();
+        document.getElementById('statusMsg').textContent = `${data.yfSymbol} canlı yüklendi.`;
+      } catch (err) {
+        document.getElementById('statusMsg').textContent = `Bulunamadı: ${err.message} (BIST için sonuna .IS eklemeyi dene)`;
+      }
+    }
+
     // Event Listeners
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active')); btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active'); }));
     document.querySelectorAll('#periodGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#periodGroup .toggle-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); periodMode = btn.dataset.period; renderAll(); }));
@@ -825,7 +860,8 @@
     document.getElementById('notifCloseBtn').addEventListener('click', () => document.getElementById('notifModal').classList.remove('open'));
     document.getElementById('notifMarkReadBtn').addEventListener('click', () => { localStorage.setItem(LAST_SEEN_KEY, new Date().toISOString()); renderNotifications(window.__lastPayload); });
     document.getElementById('notifModal').addEventListener('click', e => { if (e.target.id === 'notifModal') e.target.classList.remove('open'); });
-    document.getElementById('fetchBtn').addEventListener('click', async () => { const sym = document.getElementById('liveTickerInput').value.trim().toUpperCase(); if (!sym) return; document.getElementById('statusMsg').textContent = `${sym} aranıyor...`; try { const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(sym)}`), data = await res.json(); if (!res.ok || data.error) throw new Error(data.error || 'Hata'); const i = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol); if (i >= 0) stocks[i] = { ...stocks[i], ...data }; else stocks.unshift(data); selectedSymbol = data.yfSymbol; populateSelect(); renderAll(); document.getElementById('statusMsg').textContent = `${data.yfSymbol} yüklendi.`; } catch (err) { document.getElementById('statusMsg').textContent = `Hata: ${err.message}`; } });
+    document.getElementById('fetchBtn').addEventListener('click', smartSearchAndFetch);
+    document.getElementById('liveTickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') smartSearchAndFetch(); });
 
     (async function init() {
       try {
