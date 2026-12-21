@@ -101,7 +101,6 @@
       const stocks = Array.isArray(d.stocks) ? d.stocks : [];
       const benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
 
-      // 1. Güncellik Denetimi
       if (!d.updatedAt) {
         addIssue('warn', 'Güncelleme Zamanı Eksik', 'data.json içinde updatedAt alanı yok.', 'fetch_data.py dosyasının güncel sürümünü kullanın.', 10);
       } else {
@@ -115,7 +114,6 @@
         }
       }
 
-      // 2. Benchmark & Kur Denetimi
       const requiredBench = ['^GSPC', '^IXIC', 'GC=F', '^TNX', 'USDTRY=X'];
       const missingBench = requiredBench.filter(sym => !benchmarks.find(b => b.symbol === sym));
       if (missingBench.length) {
@@ -124,10 +122,12 @@
         addIssue('ok', 'Canlı Benchmark & USD/TRY Tamam', 'Tüm kıyaslama enstrümanları ve kur verisi data.json içinde mevcut.', 'İşlem gerekmiyor.', 0);
       }
 
-      // 3. Statik Makro Uyarısı
-      addIssue('warn', 'Makro Sekmesi Statik Referans Kullanıyor', 'ABD TÜFE, ÜFE, FED politika faizi ve Dot Plot değerleri index.html içinde sabit yazılıdır.', 'Yeni veri açıklandığında otomatik güncellenmesi için fetch_data.py içine FRED API entegrasyonu ekleyin.', 8);
+      if (d.macro && d.macro.fedFundsRate != null) {
+        addIssue('ok', 'FRED Makro Verisi Canlı', `FED: %${d.macro.fedFundsRate} • TÜFE: %${d.macro.cpiYoY ?? '-'} • ÜFE: %${d.macro.ppiYoY ?? '-'} (${d.macro.source || 'FRED'})`, 'İşlem gerekmiyor.', 0);
+      } else {
+        addIssue('warn', 'Makro Sekmesi Statik Referans Kullanıyor', 'data.json içinde canlı FRED makro verisi bulunamadı.', 'fetch_data.py dosyasının güncel sürümünü çalıştırın.', 8);
+      }
 
-      // 4. Hisse Bazlı Derin Denetim
       const tbody = document.getElementById('stockAuditBody');
       tbody.innerHTML = stocks.map(s => {
         const fcf = lastValid(s.annual && s.annual.cashflow ? s.annual.cashflow.freeCF : []);
