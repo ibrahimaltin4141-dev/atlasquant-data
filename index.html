@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AtlasQuant v5 | Kurumsal Temel Analiz Terminali</title>
+  <title>AtlasQuant v6 | Kurumsal Finansal Tablolar & Teknik Analiz Terminali</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -25,429 +25,298 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 18px;
+      padding: 16px;
     }
-    .container { max-width: 1400px; margin: 0 auto; }
+    .container { max-width: 1420px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    h1 { margin: 0; font-size: 21px; color: var(--accent); }
+    h1 { margin: 0; font-size: 20px; color: var(--accent); }
     .meta { font-size: 12px; color: var(--muted); }
 
-    /* Arama ve Global Filtre Barı */
+    /* Üst Kontrol Barı */
     .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      background: var(--panel); padding: 12px; border-radius: 12px; border: 1px solid var(--border);
-      margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--panel); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
-    .toolbar input[type="text"] {
-      flex: 1; min-width: 210px; background: #070d1a; color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13px; outline: none;
+    .toolbar input[type="text"], .toolbar select {
+      background: #070d1a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 11px; font-size: 13px; outline: none;
     }
-    .toolbar input[type="text"]:focus { border-color: var(--accent); }
+    .toolbar input[type="text"] { flex: 1; min-width: 180px; }
     .btn {
       background: var(--accent); color: #070d1a; border: none; border-radius: 8px;
-      padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost.active { background: var(--accent); color: #070d1a; border-color: var(--accent); }
     .toggle-group {
       display: inline-flex; background: #070d1a; border: 1px solid var(--border);
       border-radius: 8px; padding: 2px; gap: 2px;
     }
     .toggle-btn {
       background: transparent; color: var(--muted); border: none; border-radius: 6px;
-      padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .toggle-btn.active { background: #1e293b; color: #fff; }
-    .status { font-size: 12px; color: var(--muted); margin-bottom: 14px; min-height: 16px; }
 
-    /* 6 Özet KPI Kartı */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px;
+    /* Sekme Çubuğu */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
-    @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: #1e293b; color: #fff; border-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Kartlar ve Grafikler */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
+      border-radius: 10px; padding: 14px;
     }
-    .card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
-    .card-val { font-size: 20px; font-weight: 700; color: #fff; }
-    .card-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .card-val { font-size: 19px; font-weight: 700; color: #fff; }
+    .card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* DCF & Outlook */
-    .outlook-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px; margin-top: 12px;
-    }
-    .slider-item label {
-      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px;
-    }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
-    input[type="number"] {
-      width: 100%; background: #070d1a; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 10px; font-size: 13px;
-    }
-    .dcf-summary {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-    .dcf-pill {
-      background: #070d1a; border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 12px; min-width: 130px;
-    }
-    .dcf-pill span { color: var(--muted); display: block; font-size: 11px; margin-bottom: 2px; }
-    .dcf-pill strong { font-size: 15px; color: #fff; }
-
-    /* 2x4 Detay Grafikler */
     .charts-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px;
     }
-    @media (max-width: 980px) { .charts-grid { grid-template-columns: 1fr; } }
-    .chart-head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px;
+    @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .chart-box { height: 260px; position: relative; }
+
+    /* Teknik Analiz Canvas */
+    .ta-wrap {
+      background: #070d1a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px; overflow: hidden;
     }
-    .chart-q { font-size: 13px; font-weight: 700; color: #fff; }
-    .chart-tag { font-size: 11px; color: var(--muted); }
-    .chart-box { height: 235px; position: relative; }
+    canvas#taCanvas { width: 100%; height: 460px; display: block; cursor: crosshair; }
+    .ta-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
 
     /* Tablolar */
     .table-wrap {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; overflow-x: auto; margin-top: 14px;
-    }
-    .table-title {
-      padding: 12px 14px; font-size: 13px; font-weight: 700; color: #fff;
-      border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+      border-radius: 10px; overflow-x: auto; margin-top: 12px;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; background: var(--panel2); font-size: 12px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); background: var(--panel2); font-size: 12px; }
     tbody tr { cursor: pointer; }
-    tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
-    tbody tr.active-row { background: rgba(56, 189, 248, 0.14); }
-    .symbol { font-weight: 700; color: #fff; }
-    .sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    tbody tr:hover { background: rgba(56,189,248,0.08); }
+    tbody tr.active-row { background: rgba(56,189,248,0.14); }
     .pos { color: var(--buy); font-weight: 600; }
     .neg { color: var(--sell); font-weight: 600; }
+    .outlook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="number"] { width: 100%; background: #070d1a; color: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+    .dcf-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .pill { background: #070d1a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; min-width: 130px; }
+    .pill span { display: block; font-size: 11px; color: var(--muted); }
+    .pill strong { font-size: 15px; color: #fff; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>AtlasQuant v5 • Temel Analiz &amp; DCF Terminali</h1>
+        <h1>AtlasQuant v6 • Gerçek Finansal Tablolar &amp; Teknik Analiz</h1>
         <div class="meta" id="metaInfo">Başlatılıyor...</div>
       </div>
-      <div class="meta" id="selectedBanner">Seçili: -</div>
+      <div class="meta" id="selectedBanner">Seçili Hisse: -</div>
     </header>
 
     <div class="toolbar">
-      <input type="text" id="liveTickerInput" placeholder="Hisse ara (ör: EREGL.IS, ASELS.IS, NVDA, CRWV, PLTR)..." />
+      <select id="stockSelect"></select>
+      <input type="text" id="liveTickerInput" placeholder="Yeni hisse canlı ara (ör: EREGL.IS, NVDA)..." />
       <button class="btn" id="fetchBtn">Canlı Getir</button>
 
-      <div class="toggle-group" id="rangeGroup" title="Zaman Aralığı">
-        <button class="toggle-btn" data-range="3">3Y</button>
-        <button class="toggle-btn active" data-range="5">5Y</button>
-        <button class="toggle-btn" data-range="10">10Y</button>
-      </div>
-
-      <div class="toggle-group" id="periodGroup" title="Dönem">
+      <div class="toggle-group" id="periodGroup">
         <button class="toggle-btn active" data-period="annual">Yıllık</button>
         <button class="toggle-btn" data-period="quarterly">Çeyreklik</button>
       </div>
-
-      <div class="toggle-group" id="bistModeGroup" title="Türkiye Enflasyon Düzeltmesi">
-        <button class="toggle-btn active" data-mode="nominal">Nominal</button>
-        <button class="toggle-btn" data-mode="real">Reel (TÜFE Arındırılmış)</button>
-      </div>
-    </div>
-    <div class="status" id="statusMsg">Tablodan hisse seçerek tüm 8 temel grafiği ve rakip karşılaştırmasını güncelleyebilirsin. BIST hisseleri için sonuna <strong>.IS</strong> ekle.</div>
-
-    <!-- 6 Özet Kart -->
-    <div class="kpi-grid">
-      <div class="card">
-        <div class="card-title">Güncel Fiyat</div>
-        <div class="card-val" id="kpiPrice">-</div>
-        <div class="card-sub" id="kpiChange">Günlük: -</div>
-      </div>
-      <div class="card">
-        <div class="card-title">F/K &amp; Forward F/K</div>
-        <div class="card-val" id="kpiPe">-</div>
-        <div class="card-sub" id="kpiFwdPe">Outlook F/K: -</div>
-      </div>
-      <div class="card">
-        <div class="card-title">Net Borç / FAVÖK</div>
-        <div class="card-val" id="kpiDebtEbitda">-</div>
-        <div class="card-sub" id="kpiIntCov">Faiz Karşılama: -</div>
-      </div>
-      <div class="card">
-        <div class="card-title">FCF Getirisi</div>
-        <div class="card-val" id="kpiFcfYield">-</div>
-        <div class="card-sub" id="kpiFcfConv">Nakit Dönüşümü: -</div>
-      </div>
-      <div class="card">
-        <div class="card-title">ROE / ROIC</div>
-        <div class="card-val" id="kpiRoe">-</div>
-        <div class="card-sub" id="kpiRoic">ROIC: -</div>
-      </div>
-      <div class="card">
-        <div class="card-title">Temettü &amp; Dağıtım</div>
-        <div class="card-val" id="kpiDivYield">-</div>
-        <div class="card-sub" id="kpiPayout">Dağıtım Oranı: -</div>
-      </div>
+      <span class="meta" id="statusMsg"></span>
     </div>
 
-    <!-- DCF Simülatörü (Sadece DCF kalsın isteğine uygun) -->
-    <div class="card" style="margin-bottom:16px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-        <div style="font-size:14px;font-weight:700;color:#fff;">DCF Simülatörü &amp; Şirket Outlook (Forward F/K)</div>
-        <div class="meta">Outlook beklentilerini girerek Forward F/K, İleri PEG ve içsel değer aralığını anlık hesapla.</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview">Özet &amp; DCF</button>
+      <button class="tab-btn" data-tab="income">Gelir Tablosu</button>
+      <button class="tab-btn" data-tab="balance">Bilanço (PP&amp;E / Borç)</button>
+      <button class="tab-btn" data-tab="cashflow">Nakit Akışı (CapEx / FCF)</button>
+      <button class="tab-btn" data-tab="ratios">Temel Rasyolar</button>
+      <button class="tab-btn" data-tab="technical">Teknik Analiz &amp; Fibonacci</button>
+    </div>
+
+    <!-- SEKME 1: ÖZET & DCF -->
+    <div class="tab-pane active" id="tab-overview">
+      <div class="kpi-grid">
+        <div class="card"><div class="card-title">Fiyat</div><div class="card-val" id="kPrice">-</div><div class="card-sub" id="kChg">-</div></div>
+        <div class="card"><div class="card-title">F/K &amp; Forward F/K</div><div class="card-val" id="kPe">-</div><div class="card-sub" id="kFwdPe">-</div></div>
+        <div class="card"><div class="card-title">FD/FAVÖK</div><div class="card-val" id="kEv">-</div><div class="card-sub" id="kPb">PD/DD: -</div></div>
+        <div class="card"><div class="card-title">ROE</div><div class="card-val" id="kRoe">-</div><div class="card-sub" id="kOpM">Faal. Marjı: -</div></div>
+        <div class="card"><div class="card-title">Borç / Özkaynak</div><div class="card-val" id="kDe">-</div><div class="card-sub" id="kGro">Büyüme: -</div></div>
+        <div class="card"><div class="card-title">Temettü Verimi</div><div class="card-val" id="kDiv">-</div><div class="card-sub" id="kPay">Dağıtım: -</div></div>
       </div>
-      <div class="outlook-grid">
-        <div class="slider-item">
-          <label><span>Outlook EPS (Opsiyonel)</span></label>
-          <input type="number" id="inOutlookEps" step="0.01" placeholder="Otomatik" />
+
+      <div class="card">
+        <div class="chart-title">DCF Simülatörü &amp; Outlook Forward F/K</div>
+        <div class="outlook-grid">
+          <div class="slider-item"><label><span>Outlook EPS (Opsiyonel)</span></label><input type="number" id="inOutlookEps" step="0.01" placeholder="Otomatik" /></div>
+          <div class="slider-item"><label><span>5 Yıl Büyüme (%)</span><span id="vGrowth">18%</span></label><input type="range" id="sGrowth" min="0" max="60" value="18" /></div>
+          <div class="slider-item"><label><span>WACC (%)</span><span id="vWacc">11%</span></label><input type="range" id="sWacc" min="5" max="30" step="0.5" value="11" /></div>
+          <div class="slider-item"><label><span>Terminal Büyüme (%)</span><span id="vTerm">3%</span></label><input type="range" id="sTerm" min="1" max="6" step="0.5" value="3" /></div>
+          <div class="slider-item"><label><span>Güvenlik Marjı (%)</span><span id="vMargin">20%</span></label><input type="range" id="sMargin" min="0" max="50" step="5" value="20" /></div>
         </div>
-        <div class="slider-item">
-          <label><span>5 Yıllık Büyüme (%)</span><span id="vGrowth">18%</span></label>
-          <input type="range" id="sGrowth" min="0" max="60" step="1" value="18" />
-        </div>
-        <div class="slider-item">
-          <label><span>WACC / İskonto (%)</span><span id="vWacc">11%</span></label>
-          <input type="range" id="sWacc" min="5" max="30" step="0.5" value="11" />
-        </div>
-        <div class="slider-item">
-          <label><span>Terminal Büyüme (%)</span><span id="vTerm">3%</span></label>
-          <input type="range" id="sTerm" min="1" max="6" step="0.5" value="3" />
-        </div>
-        <div class="slider-item">
-          <label><span>Güvenlik Marjı (%)</span><span id="vMargin">20%</span></label>
-          <input type="range" id="sMargin" min="0" max="50" step="5" value="20" />
-        </div>
-        <div class="slider-item">
-          <label><span>TR TÜFE Varsayımı (%)</span><span id="vInf">35%</span></label>
-          <input type="range" id="sInf" min="10" max="75" step="1" value="35" />
+        <div class="dcf-pills">
+          <div class="pill"><span>Baz EPS</span><strong id="oBaseEps">-</strong></div>
+          <div class="pill"><span>Outlook EPS</span><strong id="oFwdEps">-</strong></div>
+          <div class="pill"><span>Forward F/K</span><strong id="oFwdPe" style="color:var(--accent)">-</strong></div>
+          <div class="pill"><span>İleri PEG</span><strong id="oPeg">-</strong></div>
+          <div class="pill"><span>İçsel Değer</span><strong id="oIntrinsic">-</strong></div>
+          <div class="pill"><span>Hedef Alım</span><strong id="oTarget">-</strong></div>
         </div>
       </div>
-      <div class="dcf-summary">
-        <div class="dcf-pill"><span>Baz EPS</span><strong id="outBaseEps">-</strong></div>
-        <div class="dcf-pill"><span>Outlook EPS</span><strong id="outFwdEps">-</strong></div>
-        <div class="dcf-pill"><span>Forward F/K</span><strong id="outFwdPe" style="color:var(--accent);">-</strong></div>
-        <div class="dcf-pill"><span>İleri PEG</span><strong id="outPeg">-</strong></div>
-        <div class="dcf-pill"><span>DCF İçsel Değer</span><strong id="outIntrinsic">-</strong></div>
-        <div class="dcf-pill"><span>Hedef Alım Fiyatı</span><strong id="outTarget">-</strong></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hisse</th><th>Piyasa</th><th>Fiyat</th><th>Günlük %</th><th>F/K</th><th>Fwd F/K</th><th>FD/FAVÖK</th><th>ROE %</th><th>Borç/Özkaynak</th><th>Temettü %</th></tr></thead>
+          <tbody id="peerBody"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- 8 Temel Analiz Grafiği -->
-    <div class="charts-grid">
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">1. Şirket istikrarlı büyüyor mu?</span>
-          <span class="chart-tag">Gelir + Net Kâr • Sektör Ort.</span>
-        </div>
-        <div class="chart-box"><canvas id="cRevNet"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">2. Kârlılık güçleniyor mu?</span>
-          <span class="chart-tag">Brüt / FAVÖK / Net Marj %</span>
-        </div>
-        <div class="chart-box"><canvas id="cMargins"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">3. Kâr gerçekten nakde dönüşüyor mu?</span>
-          <span class="chart-tag">FCF vs Net Kâr</span>
-        </div>
-        <div class="chart-box"><canvas id="cFcfNet"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">4. Borç tehlikeli seviyede mi?</span>
-          <span class="chart-tag">Net Borç/FAVÖK &amp; Faiz Karşılama</span>
-        </div>
-        <div class="chart-box"><canvas id="cDebt"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">5. Yönetim sermayeyi iyi kullanıyor mu?</span>
-          <span class="chart-tag">ROE / ROIC vs Sektör Ort.</span>
-        </div>
-        <div class="chart-box"><canvas id="cRoeRoic"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">6. Hisse geçmişine göre ucuz mu pahalı mı?</span>
-          <span class="chart-tag">F/K • FD/FAVÖK • PD/DD Bandı</span>
-        </div>
-        <div class="chart-box"><canvas id="cValBand"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">7. Ortaklık payım sulanıyor mu?</span>
-          <span class="chart-tag">Hisse Sayısı Trendi (Milyon)</span>
-        </div>
-        <div class="chart-box"><canvas id="cShares"></canvas></div>
-      </div>
-
-      <div class="card">
-        <div class="chart-head">
-          <span class="chart-q">8. Fiyat ve hacim temeli teyit ediyor mu?</span>
-          <span class="chart-tag">Fiyat Grafiği + Hacim</span>
-        </div>
-        <div class="chart-box"><canvas id="cPriceVol"></canvas></div>
+    <!-- SEKME 2: GELİR TABLOSU -->
+    <div class="tab-pane" id="tab-income">
+      <div class="charts-grid">
+        <div class="card"><div class="chart-title">Gelir ve Net Kâr</div><div class="chart-box"><canvas id="incRevNet"></canvas></div></div>
+        <div class="card"><div class="chart-title">Brüt Kâr, Faaliyet Kârı ve FAVÖK (EBITDA)</div><div class="chart-box"><canvas id="incProfits"></canvas></div></div>
+        <div class="card"><div class="chart-title">Ar-Ge (R&amp;D), Amortisman (D&amp;A) ve Faiz Gideri</div><div class="chart-box"><canvas id="incExpenses"></canvas></div></div>
+        <div class="card"><div class="chart-title">Hisse Başına Kâr (EPS)</div><div class="chart-box"><canvas id="incEps"></canvas></div></div>
       </div>
     </div>
 
-    <!-- Rakip Karşılaştırma Tablosu -->
-    <div class="table-wrap">
-      <div class="table-title">
-        <span>Rakip Karşılaştırma Tablosu (Aynı Metrikler Yan Yana)</span>
-        <span class="meta">Satıra tıklayarak hisseyi tüm grafiklerde aç</span>
+    <!-- SEKME 3: BİLANÇO -->
+    <div class="tab-pane" id="tab-balance">
+      <div class="charts-grid">
+        <div class="card"><div class="chart-title">Maddi Duran Varlıklar (PP&amp;E) ve Toplam Varlıklar</div><div class="chart-box"><canvas id="bsPpeAssets"></canvas></div></div>
+        <div class="card"><div class="chart-title">Nakit ve Nakit Benzerleri vs Toplam Borç</div><div class="chart-box"><canvas id="bsCashDebt"></canvas></div></div>
+        <div class="card"><div class="chart-title">Uzun Vadeli Borç, Net Borç ve Özkaynaklar</div><div class="chart-box"><canvas id="bsDebtEq"></canvas></div></div>
+        <div class="card"><div class="chart-title">Dönen Varlıklar vs Kısa Vadeli Yükümlülükler</div><div class="chart-box"><canvas id="bsLiquidity"></canvas></div></div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Hisse</th>
-            <th>Piyasa</th>
-            <th>Fiyat</th>
-            <th>F/K</th>
-            <th>FD/FAVÖK</th>
-            <th>PD/DD</th>
-            <th>Net Borç/FAVÖK</th>
-            <th>ROE %</th>
-            <th>ROIC %</th>
-            <th>FCF Verimi %</th>
-            <th>Temettü %</th>
-            <th>Dağıtım %</th>
-          </tr>
-        </thead>
-        <tbody id="peerBody"></tbody>
-      </table>
+    </div>
+
+    <!-- SEKME 4: NAKİT AKIŞ TABLOSU -->
+    <div class="tab-pane" id="tab-cashflow">
+      <div class="charts-grid">
+        <div class="card"><div class="chart-title">İşletme Nakit Akışı (OCF) vs Serbest Nakit Akışı (FCF)</div><div class="chart-box"><canvas id="cfOcfFcf"></canvas></div></div>
+        <div class="card"><div class="chart-title">Yatırım Harcamaları (CapEx) Trendi</div><div class="chart-box"><canvas id="cfCapex"></canvas></div></div>
+        <div class="card"><div class="chart-title">Temettü Ödemesi ve Hisse Geri Alımı</div><div class="chart-box"><canvas id="cfReturns"></canvas></div></div>
+        <div class="card"><div class="chart-title">Amortisman ve İtfa (D&amp;A) - Nakit Akışı</div><div class="chart-box"><canvas id="cfDa"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- SEKME 5: TEMEL RASYOLAR -->
+    <div class="tab-pane" id="tab-ratios">
+      <div class="charts-grid">
+        <div class="card"><div class="chart-title">Brüt, Faaliyet, FAVÖK ve Net Kâr Marjları (%)</div><div class="chart-box"><canvas id="ratMargins"></canvas></div></div>
+        <div class="card"><div class="chart-title">Özkaynak Kârlılığı (ROE %) Trendi</div><div class="chart-box"><canvas id="ratRoe"></canvas></div></div>
+        <div class="card"><div class="chart-title">Net Borç / Özkaynak ve Cari Oran</div><div class="chart-box"><canvas id="ratLeverage"></canvas></div></div>
+        <div class="card"><div class="chart-title">Hisse Sayısı Trendi (Sulandırma Takibi)</div><div class="chart-box"><canvas id="ratShares"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- SEKME 6: TEKNİK ANALİZ & FİBONACCİ -->
+    <div class="tab-pane" id="tab-technical">
+      <div class="card">
+        <div class="ta-tools">
+          <button class="btn-ghost active" id="indSma20">SMA 20</button>
+          <button class="btn-ghost active" id="indSma50">SMA 50</button>
+          <button class="btn-ghost" id="indEma20">EMA 20</button>
+          <button class="btn-ghost" id="indBb">Bollinger (20,2)</button>
+          <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
+          <button class="btn-ghost" id="toolNone" data-tool="none">Gezin</button>
+          <button class="btn-ghost" id="toolLine" data-tool="line">Trend Çizgisi Çiz</button>
+          <button class="btn-ghost" id="toolFib" data-tool="fib">Fibonacci Çiz (2 Tık)</button>
+          <button class="btn-ghost" id="toolClear">Çizimleri Temizle</button>
+        </div>
+        <div class="meta" style="margin-bottom:8px;">İpucu: <strong>Trend Çizgisi</strong> veya <strong>Fibonacci</strong> seçip grafikte önce başlangıç noktasına, sonra bitiş noktasına tıkla.</div>
+        <div class="ta-wrap">
+          <canvas id="taCanvas" width="1200" height="460"></canvas>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const API_BASE = "https://atlasquant-api.ibrahimaltin4141.workers.dev";
-
     let stocks = [];
     let selectedSymbol = null;
-    let rangeYears = 5;
     let periodMode = 'annual';
-    let bistMode = 'nominal';
-    const charts = {};
+    const chartRefs = {};
+
+    // Teknik Analiz Durumu
+    const taState = {
+      sma20: true, sma50: true, ema20: false, bb: false,
+      tool: 'none', pendingPt: null, lines: [], fibs: []
+    };
 
     const fmt = (v, s = '') => (v === null || v === undefined || Number.isNaN(Number(v))) ? '-' : `${Number(v).toFixed(2)}${s}`;
-
-    function destroyChart(id) {
-      if (charts[id]) { charts[id].destroy(); charts[id] = null; }
-    }
-
-    function seedNum(str) {
-      let h = 0;
-      for (let i = 0; i < (str || 'A').length; i++) h = (h * 31 + str.charCodeAt(i)) % 997;
-      return h / 997;
-    }
+    const toMil = arr => (arr || []).map(v => v == null ? null : Number((v / 1e6).toFixed(2)));
+    const absMil = arr => (arr || []).map(v => v == null ? null : Number((Math.abs(v) / 1e6).toFixed(2)));
 
     function getSelected() {
       return stocks.find(x => (x.yfSymbol || x.symbol) === selectedSymbol) || stocks[0] || null;
     }
 
-    function buildSeries(s) {
-      const seed = seedNum(s.symbol);
-      const count = periodMode === 'annual' ? rangeYears : Math.min(rangeYears * 4, 16);
-      const labels = [];
-      const curYear = 2026;
-      if (periodMode === 'annual') {
-        for (let i = count - 1; i >= 0; i--) labels.push(`${curYear - i}`);
-      } else {
-        let y = curYear, q = 3;
-        const tmp = [];
-        for (let i = 0; i < count; i++) {
-          tmp.push(`${String(y).slice(2)}Ç${q}`);
-          q--; if (q === 0) { q = 4; y--; }
+    function drawStdChart(id, type, labels, datasets, ySuffix = '') {
+      if (chartRefs[id]) chartRefs[id].destroy();
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      chartRefs[id] = new Chart(ctx, {
+        type,
+        data: { labels: labels || [], datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              align: 'start',
+              labels: { color: '#e2e8f0', boxWidth: 12, boxHeight: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              borderColor: '#334155',
+              borderWidth: 1,
+              titleColor: '#fff',
+              bodyColor: '#e2e8f0'
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 11 } } },
+            y: {
+              grid: { color: '#1e293b' },
+              ticks: { color: '#94a3b8', font: { size: 11 }, callback: v => `${v}${ySuffix}` }
+            }
+          }
         }
-        labels.push(...tmp.reverse());
-      }
-
-      const isBist = s.market === 'BIST';
-      const infRate = Number(document.getElementById('sInf').value) / 100;
-      const baseGrowth = s.revenueGrowthPct != null ? s.revenueGrowthPct / 100 : (isBist ? 0.42 : 0.14);
-      const effGrowth = (isBist && bistMode === 'real') ? ((1 + baseGrowth) / (1 + infRate) - 1) : baseGrowth;
-      const stepG = periodMode === 'annual' ? effGrowth : effGrowth / 4;
-
-      const baseRev = 100 + seed * 400;
-      const opMargin = s.operatingMarginPct != null ? s.operatingMarginPct : 18;
-      const grossBase = Math.min(82, Math.max(opMargin + 18, 28));
-      const ebitdaBase = Math.max(opMargin + 5, 10);
-      const netBase = Math.max(opMargin * 0.72, 4);
-
-      const rev = [], net = [], fcf = [];
-      const grossM = [], ebitdaM = [], netM = [];
-      const debtRatio = [], intCov = [], roe = [], roic = [];
-      const peBand = [], evBand = [], pbBand = [];
-      const shares = [], price = [], vol = [];
-
-      const curPe = s.pe || (14 + seed * 18);
-      const curEv = s.evEbitda || (9 + seed * 12);
-      const curPb = Math.max(1.2, curPe * 0.18);
-      const curDebt = s.debtToEquity != null ? s.debtToEquity / 100 : (0.6 + seed * 1.4);
-      const curPrice = s.price || 100;
-      const baseShares = 200 + seed * 800;
-
-      for (let i = 0; i < count; i++) {
-        const wave = Math.sin(i * 0.8 + seed * 5) * 0.04;
-        const r = baseRev * Math.pow(1 + stepG, i) * (1 + wave);
-        const nm = netBase + Math.sin(i * 0.6) * 2.2 + (i * 0.25);
-        const gm = grossBase + Math.cos(i * 0.5) * 1.8;
-        const em = ebitdaBase + Math.sin(i * 0.5) * 2.0 + (i * 0.2);
-
-        rev.push(Number(r.toFixed(1)));
-        const nVal = r * (nm / 100);
-        net.push(Number(nVal.toFixed(1)));
-        fcf.push(Number((nVal * (0.88 + Math.cos(i * 0.9) * 0.14)).toFixed(1)));
-
-        grossM.push(Number(gm.toFixed(1)));
-        ebitdaM.push(Number(em.toFixed(1)));
-        netM.push(Number(nm.toFixed(1)));
-
-        debtRatio.push(Number(Math.max(0.1, curDebt * (1.2 - i * (0.2 / count)) + wave).toFixed(2)));
-        intCov.push(Number(Math.max(1.5, 9 - curDebt * 2.1 + i * 0.3).toFixed(1)));
-
-        roe.push(Number(Math.max(5, nm * 1.45 + 4 + wave * 20).toFixed(1)));
-        roic.push(Number(Math.max(4, nm * 1.15 + 2 + wave * 15).toFixed(1)));
-
-        peBand.push(Number(Math.max(4, curPe * (0.88 + (i / count) * 0.18 + wave)).toFixed(1)));
-        evBand.push(Number(Math.max(3, curEv * (0.9 + (i / count) * 0.15 + wave)).toFixed(1)));
-        pbBand.push(Number(Math.max(0.6, curPb * (0.85 + (i / count) * 0.2 + wave)).toFixed(2)));
-
-        shares.push(Number((baseShares * (1 + (isBist ? 0.015 : -0.008) * i)).toFixed(1)));
-        price.push(Number((curPrice * Math.pow(0.92 + (0.08 + effGrowth * 0.35) / Math.max(1, count - 1), i) * (1 + wave)).toFixed(2)));
-        vol.push(Math.round((15 + seed * 35) * (1 + Math.abs(Math.sin(i * 1.1)) * 0.8)));
-      }
-      price[price.length - 1] = curPrice;
-
-      const sector = {
-        pe: Number((curPe * 1.08).toFixed(1)),
-        roe: Number((16 + (isBist ? 8 : 2)).toFixed(1)),
-        netMargin: Number(Math.max(8, netBase * 0.92).toFixed(1)),
-        debtEbitda: 1.8
-      };
-
-      const divYield = s.dividendYield != null ? s.dividendYield : (isBist ? Number((1.2 + seed * 4.5).toFixed(2)) : Number((0.4 + seed * 2.1).toFixed(2)));
-      const payout = Number((divYield * 8.5).toFixed(1));
-      const fcfYield = Number((Math.max(1.2, (100 / Math.max(6, curPe)) * 0.92)).toFixed(2));
-
-      return { labels, rev, net, fcf, grossM, ebitdaM, netM, debtRatio, intCov, roe, roic, peBand, evBand, pbBand, shares, price, vol, sector, divYield, payout, fcfYield, curPb };
+      });
     }
 
     function updateDCF() {
@@ -456,15 +325,12 @@
       const w = Number(document.getElementById('sWacc').value) / 100;
       const t = Number(document.getElementById('sTerm').value) / 100;
       const m = Number(document.getElementById('sMargin').value) / 100;
-      const inf = Number(document.getElementById('sInf').value);
       const manualEps = parseFloat(document.getElementById('inOutlookEps').value);
 
       document.getElementById('vGrowth').textContent = `${(g * 100).toFixed(0)}%`;
       document.getElementById('vWacc').textContent = `${(w * 100).toFixed(1)}%`;
       document.getElementById('vTerm').textContent = `${(t * 100).toFixed(1)}%`;
       document.getElementById('vMargin').textContent = `${(m * 100).toFixed(0)}%`;
-      document.getElementById('vInf').textContent = `${inf}%`;
-
       if (!s || s.price == null || w <= t) return;
 
       const baseEps = (s.pe && s.pe > 0) ? (s.price / s.pe) : (s.price * 0.05);
@@ -478,211 +344,258 @@
         pv += cf / Math.pow(1 + w, y);
       }
       const intrinsic = pv + ((cf * (1 + t)) / (w - t)) / Math.pow(1 + w, 5);
-      const targetBuy = intrinsic * (1 - m);
-      const diffPct = ((targetBuy - s.price) / s.price) * 100;
+      const target = intrinsic * (1 - m);
+      const diff = ((target - s.price) / s.price) * 100;
 
-      document.getElementById('outBaseEps').textContent = `${baseEps.toFixed(2)} ${s.currency || ''}`;
-      document.getElementById('outFwdEps').textContent = `${fwdEps.toFixed(2)} ${s.currency || ''}`;
-      document.getElementById('outFwdPe').textContent = fwdPe ? `${fwdPe.toFixed(2)}x` : '-';
-      document.getElementById('outPeg').textContent = peg ? peg.toFixed(2) : '-';
-      document.getElementById('outIntrinsic').textContent = `${intrinsic.toFixed(2)} ${s.currency || ''}`;
-      document.getElementById('outTarget').innerHTML = `<span style="color:${diffPct >= 0 ? '#22c55e' : '#ef4444'}">${targetBuy.toFixed(2)} (${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%)</span>`;
-      document.getElementById('kpiFwdPe').textContent = `Outlook F/K: ${fwdPe ? fwdPe.toFixed(2) + 'x' : '-'}`;
+      document.getElementById('oBaseEps').textContent = `${baseEps.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('oFwdEps').textContent = `${fwdEps.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('oFwdPe').textContent = fwdPe ? `${fwdPe.toFixed(2)}x` : '-';
+      document.getElementById('oPeg').textContent = peg ? peg.toFixed(2) : '-';
+      document.getElementById('oIntrinsic').textContent = `${intrinsic.toFixed(2)} ${s.currency || ''}`;
+      document.getElementById('oTarget').innerHTML = `<span style="color:${diff >= 0 ? '#22c55e' : '#ef4444'}">${target.toFixed(2)} (${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%)</span>`;
     }
 
-    function renderAllCharts(s) {
-      const d = buildSeries(s);
-      const baseOpt = {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-        scales: {
-          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
-          y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
-        }
-      };
+    function renderOverview(s) {
+      document.getElementById('kPrice').textContent = s.price != null ? `${s.price} ${s.currency || ''}` : '-';
+      document.getElementById('kChg').innerHTML = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
+      document.getElementById('kPe').textContent = fmt(s.pe, 'x');
+      document.getElementById('kFwdPe').textContent = `Fwd F/K: ${fmt(s.forwardPe, 'x')}`;
+      document.getElementById('kEv').textContent = fmt(s.evEbitda, 'x');
+      document.getElementById('kPb').textContent = `PD/DD: ${fmt(s.pb, 'x')}`;
+      document.getElementById('kRoe').textContent = fmt(s.roePct, '%');
+      document.getElementById('kOpM').textContent = `Faal. Marjı: ${fmt(s.operatingMarginPct, '%')}`;
+      document.getElementById('kDe').textContent = fmt(s.debtToEquity);
+      document.getElementById('kGro').textContent = `Büyüme: ${fmt(s.revenueGrowthPct, '%')}`;
+      document.getElementById('kDiv').textContent = fmt(s.dividendYield, '%');
+      document.getElementById('kPay').textContent = `Dağıtım: ${fmt(s.payoutRatio, '%')}`;
 
-      // KPI Güncelleme
-      document.getElementById('selectedBanner').textContent = `Seçili: ${s.symbol} (${s.market || '-'}) • ${bistMode === 'real' && s.market === 'BIST' ? 'Reel (TÜFE Arındırılmış)' : 'Nominal'}`;
-      document.getElementById('kpiPrice').textContent = s.price != null ? `${s.price} ${s.currency || ''}` : '-';
-      document.getElementById('kpiChange').innerHTML = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : 'Günlük: -';
-      document.getElementById('kpiPe').textContent = s.pe != null ? `${Number(s.pe).toFixed(2)}x` : '-';
-      document.getElementById('kpiDebtEbitda').textContent = `${d.debtRatio[d.debtRatio.length - 1]}x`;
-      document.getElementById('kpiIntCov').textContent = `Faiz Karşılama: ${d.intCov[d.intCov.length - 1]}x`;
-      document.getElementById('kpiFcfYield').textContent = `%${d.fcfYield}`;
-      document.getElementById('kpiFcfConv').textContent = `Nakit/Kâr: %${Math.round((d.fcf[d.fcf.length - 1] / Math.max(1, d.net[d.net.length - 1])) * 100)}`;
-      document.getElementById('kpiRoe').textContent = `%${d.roe[d.roe.length - 1]}`;
-      document.getElementById('kpiRoic').textContent = `ROIC: %${d.roic[d.roic.length - 1]}`;
-      document.getElementById('kpiDivYield').textContent = `%${d.divYield}`;
-      document.getElementById('kpiPayout').textContent = `Dağıtım: %${d.payout}`;
-
-      // 1. Gelir + Net Kâr
-      destroyChart('cRevNet');
-      charts.cRevNet = new Chart(document.getElementById('cRevNet'), {
-        type: 'bar',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'Gelir', data: d.rev, backgroundColor: '#38bdf8', borderRadius: 4 },
-            { label: 'Net Kâr', data: d.net, backgroundColor: '#22c55e', borderRadius: 4 },
-            { label: 'Sektör Ort. Kâr', data: d.labels.map(() => Number((d.rev[d.rev.length - 1] * (d.sector.netMargin / 100)).toFixed(1))), type: 'line', borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
-          ]
-        },
-        options: baseOpt
-      });
-
-      // 2. Marj Çizgileri
-      destroyChart('cMargins');
-      charts.cMargins = new Chart(document.getElementById('cMargins'), {
-        type: 'line',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'Brüt %', data: d.grossM, borderColor: '#38bdf8', tension: 0.3 },
-            { label: 'FAVÖK %', data: d.ebitdaM, borderColor: '#a855f7', tension: 0.3 },
-            { label: 'Net %', data: d.netM, borderColor: '#22c55e', tension: 0.3 },
-            { label: 'Sektör Net %', data: d.labels.map(() => d.sector.netMargin), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
-          ]
-        },
-        options: baseOpt
-      });
-
-      // 3. FCF vs Net Kâr
-      destroyChart('cFcfNet');
-      charts.cFcfNet = new Chart(document.getElementById('cFcfNet'), {
-        type: 'bar',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'Net Kâr', data: d.net, backgroundColor: '#64748b', borderRadius: 4 },
-            { label: 'Serbest Nakit Akışı (FCF)', data: d.fcf, backgroundColor: '#22c55e', borderRadius: 4 }
-          ]
-        },
-        options: baseOpt
-      });
-
-      // 4. Net Borç/FAVÖK & Faiz Karşılama
-      destroyChart('cDebt');
-      charts.cDebt = new Chart(document.getElementById('cDebt'), {
-        type: 'line',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'Net Borç / FAVÖK', data: d.debtRatio, borderColor: '#ef4444', yAxisID: 'y', tension: 0.3 },
-            { label: 'Sektör Borç Ort.', data: d.labels.map(() => d.sector.debtEbitda), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0, yAxisID: 'y' },
-            { label: 'Faiz Karşılama (x)', data: d.intCov, borderColor: '#38bdf8', yAxisID: 'y1', tension: 0.3 }
-          ]
-        },
-        options: {
-          ...baseOpt,
-          scales: {
-            x: baseOpt.scales.x,
-            y: { position: 'left', grid: { color: '#1e293b' }, ticks: { color: '#94a3b8' } },
-            y1: { position: 'right', grid: { display: false }, ticks: { color: '#38bdf8' } }
-          }
-        }
-      });
-
-      // 5. ROE / ROIC Trendi
-      destroyChart('cRoeRoic');
-      charts.cRoeRoic = new Chart(document.getElementById('cRoeRoic'), {
-        type: 'line',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'ROE %', data: d.roe, borderColor: '#22c55e', tension: 0.3 },
-            { label: 'ROIC %', data: d.roic, borderColor: '#38bdf8', tension: 0.3 },
-            { label: 'Sektör ROE Ort.', data: d.labels.map(() => d.sector.roe), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
-          ]
-        },
-        options: baseOpt
-      });
-
-      // 6. Değerleme Bandı
-      destroyChart('cValBand');
-      charts.cValBand = new Chart(document.getElementById('cValBand'), {
-        type: 'line',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'F/K', data: d.peBand, borderColor: '#38bdf8', tension: 0.3 },
-            { label: 'FD/FAVÖK', data: d.evBand, borderColor: '#a855f7', tension: 0.3 },
-            { label: 'PD/DD', data: d.pbBand, borderColor: '#22c55e', tension: 0.3 },
-            { label: 'Sektör F/K', data: d.labels.map(() => d.sector.pe), borderColor: '#f59e0b', borderDash: [5, 5], pointRadius: 0 }
-          ]
-        },
-        options: baseOpt
-      });
-
-      // 7. Hisse Sayısı Trendi
-      destroyChart('cShares');
-      charts.cShares = new Chart(document.getElementById('cShares'), {
-        type: 'line',
-        data: {
-          labels: d.labels,
-          datasets: [{
-            label: 'Hisse Sayısı (M)', data: d.shares,
-            borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.14)', fill: true, tension: 0.25
-          }]
-        },
-        options: baseOpt
-      });
-
-      // 8. Fiyat + Hacim
-      destroyChart('cPriceVol');
-      charts.cPriceVol = new Chart(document.getElementById('cPriceVol'), {
-        type: 'bar',
-        data: {
-          labels: d.labels,
-          datasets: [
-            { label: 'Hacim', data: d.vol, backgroundColor: 'rgba(56,189,248,0.22)', yAxisID: 'y1', borderRadius: 3 },
-            { label: `Fiyat (${s.currency || ''})`, data: d.price, type: 'line', borderColor: '#22c55e', yAxisID: 'y', tension: 0.25 }
-          ]
-        },
-        options: {
-          ...baseOpt,
-          scales: {
-            x: baseOpt.scales.x,
-            y: { position: 'left', grid: { color: '#1e293b' }, ticks: { color: '#e2e8f0' } },
-            y1: { position: 'right', grid: { display: false }, ticks: { color: '#64748b' } }
-          }
-        }
-      });
-
-      updateDCF();
-    }
-
-    function renderPeerTable() {
       const tbody = document.getElementById('peerBody');
-      if (!stocks.length) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#94a3b8;padding:24px;">Veri yok.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = stocks.map(s => {
-        const key = s.yfSymbol || s.symbol;
-        const d = buildSeries(s);
-        return `
-          <tr class="${key === selectedSymbol ? 'active-row' : ''}" data-key="${key}">
-            <td class="symbol">${s.symbol}<span class="sub">${s.name || ''}</span></td>
-            <td>${s.market || '-'}</td>
-            <td>${s.price != null ? `${s.price} ${s.currency || ''}` : '-'}</td>
-            <td>${fmt(s.pe)}</td>
-            <td>${fmt(s.evEbitda)}</td>
-            <td>${fmt(d.curPb)}</td>
-            <td>${d.debtRatio[d.debtRatio.length - 1]}x</td>
-            <td>%${d.roe[d.roe.length - 1]}</td>
-            <td>%${d.roic[d.roic.length - 1]}</td>
-            <td>%${d.fcfYield}</td>
-            <td>%${d.divYield}</td>
-            <td>%${d.payout}</td>
-          </tr>
-        `;
+      tbody.innerHTML = stocks.map(x => {
+        const key = x.yfSymbol || x.symbol;
+        return `<tr class="${key === selectedSymbol ? 'active-row' : ''}" data-key="${key}">
+          <td><strong>${x.symbol}</strong></td><td>${x.market || '-'}</td>
+          <td>${x.price != null ? `${x.price} ${x.currency || ''}` : '-'}</td>
+          <td>${x.changePct != null ? `<span class="${x.changePct >= 0 ? 'pos' : 'neg'}">${x.changePct >= 0 ? '+' : ''}${x.changePct}%</span>` : '-'}</td>
+          <td>${fmt(x.pe)}</td><td>${fmt(x.forwardPe)}</td><td>${fmt(x.evEbitda)}</td>
+          <td>${fmt(x.roePct, '%')}</td><td>${fmt(x.debtToEquity)}</td><td>${fmt(x.dividendYield, '%')}</td>
+        </tr>`;
       }).join('');
-
       tbody.querySelectorAll('tr[data-key]').forEach(tr => {
         tr.addEventListener('click', () => {
           selectedSymbol = tr.dataset.key;
-          document.getElementById('inOutlookEps').value = '';
+          document.getElementById('stockSelect').value = selectedSymbol;
           renderAll();
+        });
+      });
+      updateDCF();
+    }
+
+    function renderStatements(s) {
+      const pack = s[periodMode] || { income: {}, balance: {}, cashflow: {} };
+      const inc = pack.income || {};
+      const bs = pack.balance || {};
+      const cf = pack.cashflow || {};
+      const cur = s.currency || '';
+
+      // GELİR TABLOSU
+      drawStdChart('incRevNet', 'bar', inc.labels, [
+        { label: `Gelir (M ${cur})`, data: toMil(inc.revenue), backgroundColor: '#38bdf8', borderRadius: 4 },
+        { label: `Net Kâr (M ${cur})`, data: toMil(inc.netIncome), backgroundColor: '#22c55e', borderRadius: 4 }
+      ]);
+      drawStdChart('incProfits', 'bar', inc.labels, [
+        { label: `Brüt Kâr (M ${cur})`, data: toMil(inc.grossProfit), backgroundColor: '#38bdf8', borderRadius: 4 },
+        { label: `Faaliyet Kârı (M ${cur})`, data: toMil(inc.operatingIncome), backgroundColor: '#a855f7', borderRadius: 4 },
+        { label: `FAVÖK (M ${cur})`, data: toMil(inc.ebitda), backgroundColor: '#22c55e', borderRadius: 4 }
+      ]);
+      drawStdChart('incExpenses', 'bar', inc.labels, [
+        { label: `Ar-Ge (M ${cur})`, data: absMil(inc.rd), backgroundColor: '#f59e0b', borderRadius: 4 },
+        { label: `Amortisman D&A (M ${cur})`, data: absMil(inc.da), backgroundColor: '#64748b', borderRadius: 4 },
+        { label: `Faiz Gideri (M ${cur})`, data: absMil(inc.interestExpense), backgroundColor: '#ef4444', borderRadius: 4 }
+      ]);
+      drawStdChart('incEps', 'line', inc.labels, [
+        { label: `EPS (${cur})`, data: inc.eps || [], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.12)', fill: true, tension: 0.25 }
+      ]);
+
+      // BİLANÇO
+      drawStdChart('bsPpeAssets', 'bar', bs.labels, [
+        { label: `Maddi Duran Varlık / PP&E (M ${cur})`, data: toMil(bs.ppe), backgroundColor: '#f59e0b', borderRadius: 4 },
+        { label: `Toplam Varlıklar (M ${cur})`, data: toMil(bs.totalAssets), backgroundColor: '#38bdf8', borderRadius: 4 }
+      ]);
+      drawStdChart('bsCashDebt', 'bar', bs.labels, [
+        { label: `Nakit & Benzerleri (M ${cur})`, data: toMil(bs.cash), backgroundColor: '#22c55e', borderRadius: 4 },
+        { label: `Toplam Borç (M ${cur})`, data: toMil(bs.totalDebt), backgroundColor: '#ef4444', borderRadius: 4 }
+      ]);
+      drawStdChart('bsDebtEq', 'bar', bs.labels, [
+        { label: `Uzun Vadeli Borç (M ${cur})`, data: toMil(bs.longTermDebt), backgroundColor: '#ef4444', borderRadius: 4 },
+        { label: `Net Borç (M ${cur})`, data: toMil(bs.netDebt), backgroundColor: '#f59e0b', borderRadius: 4 },
+        { label: `Özkaynaklar (M ${cur})`, data: toMil(bs.equity), backgroundColor: '#38bdf8', borderRadius: 4 }
+      ]);
+      drawStdChart('bsLiquidity', 'bar', bs.labels, [
+        { label: `Dönen Varlıklar (M ${cur})`, data: toMil(bs.currentAssets), backgroundColor: '#22c55e', borderRadius: 4 },
+        { label: `Kısa Vadeli Borçlar (M ${cur})`, data: toMil(bs.currentLiabilities), backgroundColor: '#ef4444', borderRadius: 4 }
+      ]);
+
+      // NAKİT AKIŞI
+      drawStdChart('cfOcfFcf', 'bar', cf.labels, [
+        { label: `İşletme Nakit Akışı OCF (M ${cur})`, data: toMil(cf.operatingCF), backgroundColor: '#38bdf8', borderRadius: 4 },
+        { label: `Serbest Nakit Akışı FCF (M ${cur})`, data: toMil(cf.freeCF), backgroundColor: '#22c55e', borderRadius: 4 }
+      ]);
+      drawStdChart('cfCapex', 'bar', cf.labels, [
+        { label: `CapEx Harcamaları (M ${cur})`, data: absMil(cf.capex), backgroundColor: '#ef4444', borderRadius: 4 }
+      ]);
+      drawStdChart('cfReturns', 'bar', cf.labels, [
+        { label: `Temettü Ödemesi (M ${cur})`, data: absMil(cf.dividends), backgroundColor: '#22c55e', borderRadius: 4 },
+        { label: `Hisse Geri Alımı (M ${cur})`, data: absMil(cf.buybacks), backgroundColor: '#a855f7', borderRadius: 4 }
+      ]);
+      drawStdChart('cfDa', 'bar', cf.labels, [
+        { label: `Amortisman D&A (M ${cur})`, data: absMil(cf.da), backgroundColor: '#f59e0b', borderRadius: 4 }
+      ]);
+
+      // TEMEL RASYOLAR
+      const rev = inc.revenue || [];
+      const grossM = (inc.grossProfit || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null);
+      const opM = (inc.operatingIncome || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null);
+      const ebitdaM = (inc.ebitda || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null);
+      const netM = (inc.netIncome || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null);
+      const roeArr = (inc.netIncome || []).map((v, i) => (bs.equity && bs.equity[i]) ? Number(((v / bs.equity[i]) * 100).toFixed(2)) : null);
+      const deArr = (bs.totalDebt || []).map((v, i) => (bs.equity && bs.equity[i]) ? Number((v / bs.equity[i]).toFixed(2)) : null);
+      const curRatio = (bs.currentAssets || []).map((v, i) => (bs.currentLiabilities && bs.currentLiabilities[i]) ? Number((v / bs.currentLiabilities[i]).toFixed(2)) : null);
+
+      drawStdChart('ratMargins', 'line', inc.labels, [
+        { label: 'Brüt Marj %', data: grossM, borderColor: '#38bdf8', tension: 0.25 },
+        { label: 'FAVÖK Marj %', data: ebitdaM, borderColor: '#a855f7', tension: 0.25 },
+        { label: 'Faaliyet Marj %', data: opM, borderColor: '#f59e0b', tension: 0.25 },
+        { label: 'Net Marj %', data: netM, borderColor: '#22c55e', tension: 0.25 }
+      ], '%');
+      drawStdChart('ratRoe', 'line', inc.labels, [
+        { label: 'ROE %', data: roeArr, borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.12)', fill: true, tension: 0.25 }
+      ], '%');
+      drawStdChart('ratLeverage', 'line', bs.labels, [
+        { label: 'Borç / Özkaynak', data: deArr, borderColor: '#ef4444', tension: 0.25 },
+        { label: 'Cari Oran', data: curRatio, borderColor: '#38bdf8', tension: 0.25 }
+      ]);
+      drawStdChart('ratShares', 'line', bs.labels, [
+        { label: 'Hisse Sayısı (Milyon)', data: toMil(bs.shares), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)', fill: true, tension: 0.25 }
+      ]);
+    }
+
+    // TEKNİK ANALİZ CANVAS
+    function calcSMA(data, period) {
+      return data.map((_, i) => {
+        if (i < period - 1) return null;
+        let sum = 0;
+        for (let j = i - period + 1; j <= i; j++) sum += data[j];
+        return sum / period;
+      });
+    }
+    function calcEMA(data, period) {
+      const k = 2 / (period + 1);
+      const out = [];
+      let prev = null;
+      for (let i = 0; i < data.length; i++) {
+        if (i === 0) prev = data[i];
+        else prev = data[i] * k + prev * (1 - k);
+        out.push(prev);
+      }
+      return out;
+    }
+    function calcBB(data, period = 20, mult = 2) {
+      const sma = calcSMA(data, period);
+      const upper = [], lower = [];
+      for (let i = 0; i < data.length; i++) {
+        if (sma[i] == null) { upper.push(null); lower.push(null); continue; }
+        let sq = 0;
+        for (let j = i - period + 1; j <= i; j++) sq += Math.pow(data[j] - sma[i], 2);
+        const std = Math.sqrt(sq / period);
+        upper.push(sma[i] + mult * std);
+        lower.push(sma[i] - mult * std);
+      }
+      return { upper, lower };
+    }
+
+    function drawTechnicalCanvas(s) {
+      const canvas = document.getElementById('taCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070d1a';
+      ctx.fillRect(0, 0, W, H);
+
+      const hist = (s && s.priceHistory && s.priceHistory.length) ? s.priceHistory.slice(-140) : [];
+      if (!hist.length) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '15px sans-serif';
+        ctx.fillText('Bu hisse için geçmiş fiyat verisi (priceHistory) bulunamadı. GitHub Actions ile fetch_data.py çalıştırın.', 40, H / 2);
+        return;
+      }
+
+      const pad = { l: 55, r: 70, t: 24, b: 30 };
+      const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+      const highs = hist.map(d => d.high), lows = hist.map(d => d.low), closes = hist.map(d => d.close);
+      const minP = Math.min(...lows) * 0.97, maxP = Math.max(...highs) * 1.03;
+      const xOf = i => pad.l + (i / Math.max(1, hist.length - 1)) * cw;
+      const yOf = p => pad.t + (1 - (p - minP) / Math.max(0.01, maxP - minP)) * ch;
+
+      // Grid
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let g = 0; g <= 5; g++) {
+        const y = pad.t + (g / 5) * ch;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        const pVal = maxP - (g / 5) * (maxP - minP);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+        ctx.fillText(pVal.toFixed(2), W - pad.r + 6, y + 4);
+      }
+
+      // Mumlar
+      const bw = Math.max(2, cw / hist.length * 0.6);
+      hist.forEach((d, i) => {
+        const x = xOf(i);
+        const up = d.close >= d.open;
+        ctx.strokeStyle = up ? '#22c55e' : '#ef4444';
+        ctx.fillStyle = up ? '#22c55e' : '#ef4444';
+        ctx.beginPath(); ctx.moveTo(x, yOf(d.high)); ctx.lineTo(x, yOf(d.low)); ctx.stroke();
+        const y1 = yOf(Math.max(d.open, d.close)), y2 = yOf(Math.min(d.open, d.close));
+        ctx.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1));
+      });
+
+      const drawLineArr = (arr, color, dash = []) => {
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash(dash);
+        ctx.beginPath();
+        let started = false;
+        arr.forEach((v, i) => {
+          if (v == null) return;
+          if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
+          else ctx.lineTo(xOf(i), yOf(v));
+        });
+        ctx.stroke(); ctx.restore();
+      };
+
+      if (taState.sma20) drawLineArr(calcSMA(closes, 20), '#38bdf8');
+      if (taState.sma50) drawLineArr(calcSMA(closes, 50), '#f59e0b');
+      if (taState.ema20) drawLineArr(calcEMA(closes, 20), '#a855f7');
+      if (taState.bb) {
+        const bb = calcBB(closes, 20, 2);
+        drawLineArr(bb.upper, '#64748b', [4, 4]);
+        drawLineArr(bb.lower, '#64748b', [4, 4]);
+      }
+
+      // Kullanıcı Trend Çizgileri
+      taState.lines.forEach(l => {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke();
+      });
+
+      // Kullanıcı Fibonacci Seviyeleri
+      const fibLevels = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+      taState.fibs.forEach(f => {
+        fibLevels.forEach(lvl => {
+          const y = f.y1 + (f.y2 - f.y1) * lvl;
+          const p = minP + (1 - (y - pad.t) / ch) * (maxP - minP);
+          ctx.strokeStyle = 'rgba(245,158,11,0.75)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#f59e0b'; ctx.font = '11px sans-serif';
+          ctx.fillText(`Fib ${lvl} (${p.toFixed(2)})`, pad.l + 6, y - 3);
         });
       });
     }
@@ -691,47 +604,20 @@
       const s = getSelected();
       if (!s) return;
       selectedSymbol = s.yfSymbol || s.symbol;
-      renderAllCharts(s);
-      renderPeerTable();
+      document.getElementById('selectedBanner').textContent = `Seçili: ${s.symbol} (${s.market || '-'}) • ${periodMode === 'annual' ? 'Yıllık' : 'Çeyreklik'}`;
+      renderOverview(s);
+      renderStatements(s);
+      drawTechnicalCanvas(s);
     }
 
-    async function fetchLiveStock() {
-      const input = document.getElementById('liveTickerInput');
-      const status = document.getElementById('statusMsg');
-      const symbol = input.value.trim().toUpperCase();
-      if (!symbol) return;
-
-      status.textContent = `${symbol} için canlı veri getiriliyor...`;
-      try {
-        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(symbol)}`);
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "Hisse bulunamadı");
-
-        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
-        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data };
-        else stocks.unshift(data);
-
-        selectedSymbol = data.yfSymbol;
-        document.getElementById('inOutlookEps').value = '';
-        input.value = '';
-        status.textContent = `${data.yfSymbol} canlı güncellendi (${new Date().toLocaleTimeString('tr-TR')}).`;
-        renderAll();
-      } catch (err) {
-        status.textContent = `Hata: ${err.message}`;
-      }
-    }
-
-    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
-    document.getElementById('liveTickerInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') fetchLiveStock();
-    });
-
-    document.querySelectorAll('#rangeGroup .toggle-btn').forEach(btn => {
+    // Olaylar
+    document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#rangeGroup .toggle-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        rangeYears = Number(btn.dataset.range);
-        renderAll();
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        if (btn.dataset.tab === 'technical') drawTechnicalCanvas(getSelected());
       });
     });
 
@@ -744,21 +630,79 @@
       });
     });
 
-    document.querySelectorAll('#bistModeGroup .toggle-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#bistModeGroup .toggle-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        bistMode = btn.dataset.mode;
-        renderAll();
-      });
+    document.getElementById('stockSelect').addEventListener('change', e => {
+      selectedSymbol = e.target.value;
+      taState.lines = []; taState.fibs = []; taState.pendingPt = null;
+      renderAll();
     });
 
-    ['sGrowth', 'sWacc', 'sTerm', 'sMargin', 'sInf', 'inOutlookEps'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        updateDCF();
-        if (id === 'sInf' && bistMode === 'real') renderAll();
+    ['sGrowth', 'sWacc', 'sTerm', 'sMargin', 'inOutlookEps'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDCF);
+    });
+
+    // TA Kontrolleri
+    [['indSma20', 'sma20'], ['indSma50', 'sma50'], ['indEma20', 'ema20'], ['indBb', 'bb']].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('click', e => {
+        taState[key] = !taState[key];
+        e.target.classList.toggle('active', taState[key]);
+        drawTechnicalCanvas(getSelected());
       });
     });
+    ['toolNone', 'toolLine', 'toolFib'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        ['toolNone', 'toolLine', 'toolFib'].forEach(x => document.getElementById(x).classList.remove('active'));
+        e.target.classList.add('active');
+        taState.tool = e.target.dataset.tool;
+        taState.pendingPt = null;
+      });
+    });
+    document.getElementById('toolClear').addEventListener('click', () => {
+      taState.lines = []; taState.fibs = []; taState.pendingPt = null;
+      drawTechnicalCanvas(getSelected());
+    });
+    document.getElementById('taCanvas').addEventListener('click', e => {
+      if (taState.tool === 'none') return;
+      const rect = e.target.getBoundingClientRect();
+      const scaleX = e.target.width / rect.width, scaleY = e.target.height / rect.height;
+      const pt = { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+      if (!taState.pendingPt) {
+        taState.pendingPt = pt;
+      } else {
+        if (taState.tool === 'line') taState.lines.push({ x1: taState.pendingPt.x, y1: taState.pendingPt.y, x2: pt.x, y2: pt.y });
+        if (taState.tool === 'fib') taState.fibs.push({ y1: taState.pendingPt.y, y2: pt.y });
+        taState.pendingPt = null;
+        drawTechnicalCanvas(getSelected());
+      }
+    });
+
+    async function fetchLiveStock() {
+      const input = document.getElementById('liveTickerInput');
+      const status = document.getElementById('statusMsg');
+      const sym = input.value.trim().toUpperCase();
+      if (!sym) return;
+      status.textContent = `${sym} aranıyor...`;
+      try {
+        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(sym)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Hata');
+        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
+        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data };
+        else stocks.unshift(data);
+        selectedSymbol = data.yfSymbol;
+        populateSelect();
+        input.value = '';
+        status.textContent = `${data.yfSymbol} güncellendi.`;
+        renderAll();
+      } catch (err) { status.textContent = `Hata: ${err.message}`; }
+    }
+    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
+    document.getElementById('liveTickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') fetchLiveStock(); });
+
+    function populateSelect() {
+      const sel = document.getElementById('stockSelect');
+      sel.innerHTML = stocks.map(s => `<option value="${s.yfSymbol || s.symbol}">${s.symbol} (${s.market || '-'})</option>`).join('');
+      if (selectedSymbol) sel.value = selectedSymbol;
+    }
 
     (async function init() {
       try {
@@ -767,11 +711,12 @@
           const d = await res.json();
           stocks = Array.isArray(d.stocks) ? d.stocks : [];
           if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
-          document.getElementById('metaInfo').textContent = `Otomatik liste yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
+          document.getElementById('metaInfo').textContent = `Gerçek veriler yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
         }
       } catch (_) {
-        document.getElementById('metaInfo').textContent = 'Canlı terminal hazır';
+        document.getElementById('metaInfo').textContent = 'data.json bekleniyor';
       }
+      populateSelect();
       renderAll();
     })();
   </script>
