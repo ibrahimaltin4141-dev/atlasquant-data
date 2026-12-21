@@ -54,7 +54,6 @@ def http_get_json(url, headers=None, timeout=25):
         return json.loads(resp.read().decode("utf-8"))
 
 def period_key(date_str):
-    """Farklı gün bitişlerini (örn. 2026-09-28 vs 2026-09-30) aynı ay/dönem anahtarına hizalar."""
     if not date_str or len(date_str) < 7:
         return date_str
     return date_str[:7]  # YYYY-MM
@@ -142,7 +141,7 @@ def fetch_benchmarks():
     return out
 
 # ==========================================
-# 3. SEC EDGAR API (STANDARTLAŞTIRILMIŞ)
+# 3. SEC EDGAR API (STANDARTLAŞTIRILMIŞ - BREAK YOK)
 # ==========================================
 def load_sec_ticker_map():
     try:
@@ -168,14 +167,13 @@ def _parse_days(start, end):
 
 def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"):
     """
-    SEC companyfacts JSON içinden öncelik sıralı etiketleri okur.
-    YTD (6M, 9M) kümülatif verilerden eksik Q2/Q3/Q4 çeyreklerini türetir.
-    Dönüş: {period_key ('YYYY-MM'): value}
+    Tüm alternatif XBRL etiketlerini tarayıp birleştirir (eski break kaldırıldı).
+    Aynı dönem için daha güncel 'filed' tarihli değer her zaman önceliklidir.
     """
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
-    merged = {}
+    merged = {}  # pk -> (val, filed, priority)
 
-    for tag in tags:
+    for prio, tag in enumerate(tags):
         node = us_gaap.get(tag)
         if not node:
             continue
@@ -183,8 +181,8 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
         if not items:
             continue
 
-        direct = {}   # (end, filed) -> val (3M veya 12M veya instant)
-        ytd_by_start = {}  # start -> list of (end, days, val, filed)
+        direct = {}  # pk -> (val, filed)
+        ytd_by_start = {}
 
         for it in items:
             form = it.get("form", "")
@@ -226,39 +224,34 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
                     elif 155 <= days <= 380:
                         ytd_by_start.setdefault(start, []).append((end, days, val, filed))
 
-        # Eksik çeyrekleri YTD (kümülatif) verilerden ayrıştır: Q2=6M-Q1, Q3=9M-6M, Q4=12M-9M
+        # Eksik çeyrekleri YTD (kümülatif) verilerden ayrıştır
         if mode == "duration" and period == "quarterly":
             for start, rows in ytd_by_start.items():
-                # Her end tarihi için en güncel filed kaydını tut
                 by_end = {}
                 for end, days, val, filed in rows:
                     pk = period_key(end)
                     if pk not in by_end or filed >= by_end[pk][2]:
                         by_end[pk] = (days, val, filed)
-                # En kısa süreden uzuna sırala
                 ordered = sorted(by_end.items(), key=lambda kv: kv[1][0])
-                prev_val = None
-                prev_days = 0
+                prev_val, prev_days = None, 0
                 for pk, (days, val, filed) in ordered:
                     if pk in direct:
-                        prev_val = val
-                        prev_days = days
+                        prev_val, prev_days = val, days
                         continue
                     if prev_val is not None and 70 <= (days - prev_days) <= 115:
                         direct[pk] = (val - prev_val, filed)
-                    prev_val = val
-                    prev_days = days
+                    prev_val, prev_days = val, days
 
-        # Mevcut etiket verilerini merged sözlüğüne eksik dönemleri dolduracak şekilde ekle
-        for pk, (val, _) in direct.items():
+        # Birleştirme: eksik dönemleri doldur veya daha yeni 'filed' tarihli ise güncelle
+        for pk, (val, filed) in direct.items():
             if pk not in merged:
-                merged[pk] = val
+                merged[pk] = (val, filed, prio)
+            else:
+                _, old_filed, old_prio = merged[pk]
+                if filed > old_filed or (filed == old_filed and prio < old_prio):
+                    merged[pk] = (val, filed, prio)
 
-        # Ana etiket yeterince veri verdiyse devam etme
-        if len(merged) >= 5:
-            break
-
-    return merged
+    return {pk: v[0] for pk, v in merged.items()}
 
 def build_sec_statements(cik, period="annual"):
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
@@ -266,7 +259,13 @@ def build_sec_statements(cik, period="annual"):
     max_p = 5 if period == "annual" else 6
 
     # --- GELİR TABLOSU ---
-    rev = sec_extract_series(facts, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "TotalRevenuesAndOtherIncome"], "USD", "duration", period)
+    rev = sec_extract_series(facts, [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "RevenueFromContractWithCustomerIncludingAssessedTax",
+        "SalesRevenueNet",
+        "TotalRevenuesAndOtherIncome",
+    ], "USD", "duration", period)
     cor = sec_extract_series(facts, ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], "USD", "duration", period)
     gp = sec_extract_series(facts, ["GrossProfit"], "USD", "duration", period)
     opex = sec_extract_series(facts, ["OperatingExpenses"], "USD", "duration", period)
@@ -274,7 +273,7 @@ def build_sec_statements(cik, period="annual"):
     ni = sec_extract_series(facts, ["NetIncomeLoss", "ProfitLoss"], "USD", "duration", period)
     rd = sec_extract_series(facts, ["ResearchAndDevelopmentExpense"], "USD", "duration", period)
     da_inc = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization"], "USD", "duration", period)
-    int_exp = sec_extract_series(facts, ["InterestExpense", "InterestExpenseDebt"], "USD", "duration", period)
+    int_exp = sec_extract_series(facts, ["InterestExpense", "InterestExpenseDebt", "InterestExpenseNonoperating"], "USD", "duration", period)
     eps = sec_extract_series(facts, ["EarningsPerShareDiluted", "EarningsPerShareBasic"], "USD/shares", "duration", period)
 
     # --- BİLANÇO ---
@@ -296,11 +295,9 @@ def build_sec_statements(cik, period="annual"):
     buys = sec_extract_series(facts, ["PaymentsForRepurchaseOfCommonStock"], "USD", "duration", period)
     da_cf = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"], "USD", "duration", period)
 
-    # Ortak tarih anahtarlarını belirle (tüm tablolarda aynı eksen)
     common_keys = sorted(set(rev.keys()) | set(ni.keys()) | set(assets.keys()))
     labels = common_keys[-max_p:]
 
-    # Türetilmiş (Derived) Kalemler & İşaret Normalizasyonu
     gp_out, op_out, da_out, ebitda_out, fcf_out = [], [], [], [], []
     total_debt_out, net_debt_out, cash_total_out = [], [], []
     capex_out, div_out, buy_out, int_out, rd_out = [], [], [], [], []
@@ -337,7 +334,6 @@ def build_sec_statements(cik, period="annual"):
         int_out.append(abs(int_exp[k]) if k in int_exp and int_exp[k] is not None else None)
         rd_out.append(abs(rd[k]) if k in rd and rd[k] is not None else None)
 
-        # Toplam Nakit & Borç
         c_main = cash.get(k)
         c_sti = sti.get(k) or 0.0
         c_tot = (c_main + c_sti) if c_main is not None else None
