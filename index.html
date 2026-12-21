@@ -96,7 +96,7 @@
     <div class="notif-drawer" id="notifDrawer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
         <strong style="color:#fff;font-size:14px;">Aktif Uyarılar &amp; Makro İkazlar</strong>
-        <span class="meta">Makro veriler kaynak etiketiyle gösterilir (sabit/canlı).</span>
+        <span class="meta">Makro veriler kaynak etiketiyle gösterilir (canlı/statik).</span>
       </div>
       <div id="notifList"></div>
     </div>
@@ -171,15 +171,15 @@
 
     <!-- MAKRO -->
     <div class="tab-pane" id="tab-macro">
-      <div class="card" style="margin-bottom:12px;border-color:#f59e0b;">
-        <span class="warn-badge">ÖNEMLİ NOT</span>
-        <span class="meta" style="margin-left:8px;">Bu sekmedeki TÜFE, ÜFE, FED faizi ve Dot Plot verileri <strong>Aralık 2026 bazlı statik referanstır</strong>. Yeni açıklama geldiğinde otomatik güncellenmesi için ileride <code>FRED API</code> bağlanmalıdır.</span>
+      <div class="card" id="macroStatusCard" style="margin-bottom:12px;border-color:#f59e0b;">
+        <span id="macroSourceBadge" class="warn-badge">REFERANS</span>
+        <span class="meta" id="macroStatusText" style="margin-left:8px;">FRED canlı makro verisi kontrol ediliyor...</span>
       </div>
       <div class="kpi-grid">
         <div class="card"><div class="card-title">FED Politika Faizi</div><div class="card-val">4.00% – 4.25%</div><div class="card-sub">9 Ara 2026: +25 bp artış</div></div>
         <div class="card"><div class="card-title">FED 2027 Medyan (Dot Plot)</div><div class="card-val">4.50% – 4.75%</div><div class="card-sub">En az 2 artış beklentisi</div></div>
-        <div class="card"><div class="card-title">ABD TÜFE (CPI) — Kasım</div><div class="card-val">3.7%</div><div class="card-sub">Bekl. 3.7% • Çekirdek: 2.9%</div></div>
-        <div class="card"><div class="card-title">ABD ÜFE (PPI) — Kasım</div><div class="card-val">5.7%</div><div class="card-sub">Bekl. 5.9% • Çekirdek: 4.9%</div></div>
+        <div class="card"><div class="card-title">ABD TÜFE (CPI)</div><div class="card-val">3.7%</div><div class="card-sub">Bekl. 3.7% • Çekirdek: 2.9%</div></div>
+        <div class="card"><div class="card-title">ABD ÜFE (PPI)</div><div class="card-val">5.7%</div><div class="card-sub">Bekl. 5.9% • Çekirdek: 4.9%</div></div>
       </div>
       <div class="charts-grid">
         <div class="card"><div class="chart-title">FED Dot Plot (Politika Faizi Yolu)</div><div class="chart-box"><canvas id="macroDotPlot"></canvas></div></div>
@@ -290,6 +290,7 @@
 
     let stocks = [];
     let benchmarks = [];
+    let macroData = null;
     let selectedSymbol = null;
     let periodMode = 'annual';
     let pfBaseCur = 'USD';
@@ -304,7 +305,7 @@
 
     function getUsdTry() {
       const fx = benchmarks.find(b => b.symbol === 'USDTRY=X');
-      return (fx && fx.price && fx.price > 0) ? fx.price : 35.0; // fallback
+      return (fx && fx.price && fx.price > 0) ? fx.price : 35.0;
     }
     function convertCur(val, fromCur, toCur) {
       if (fromCur === toCur) return val;
@@ -331,9 +332,13 @@
     }
 
     function buildNotifications() {
-      const alerts = [
-        { level: 'warn', title: 'Makro Veri Durumu (Statik)', desc: 'FED %4.00–%4.25, TÜFE %3.7, ÜFE %5.7 (Aralık 2026 referans). Otomatik güncelleme için FRED API henüz bağlı değil.', tag: 'STATİK' }
-      ];
+      const alerts = [];
+      if (macroData && macroData.fedFundsRate != null) {
+        alerts.push({ level: 'ok', title: 'Makro Veri Canlı (FRED)', desc: `FED: %${macroData.fedFundsRate} • TÜFE: %${macroData.cpiYoY ?? '-'} • ÜFE: %${macroData.ppiYoY ?? '-'}`, tag: 'CANLI' });
+      } else {
+        alerts.push({ level: 'warn', title: 'Makro Veri Durumu (Statik)', desc: 'FED %4.00–%4.25, TÜFE %3.7, ÜFE %5.7 (Aralık 2026 referans). FRED verisi bulunamadı.', tag: 'STATİK' });
+      }
+
       portfolio.forEach(p => {
         const s = stocks.find(x => x.symbol === p.symbol || x.yfSymbol === p.symbol);
         if (!s) return;
@@ -449,7 +454,6 @@
       reader.readAsText(file);
     });
 
-    /* GERÇEK FCF-DCF + NET BORÇ KÖPRÜSÜ */
     function updateDCF() {
       const s = getSelected();
       const g = Number(document.getElementById('sGrowth').value) / 100;
@@ -500,13 +504,35 @@
     }
 
     function renderMacro() {
+      const mCard = document.getElementById('macroStatusCard');
+      const mBadge = document.getElementById('macroSourceBadge');
+      const mText = document.getElementById('macroStatusText');
+      if (macroData && macroData.fedFundsRate != null) {
+        mCard.style.borderColor = '#22c55e';
+        mBadge.className = 'ok-badge';
+        mBadge.textContent = 'FRED CANLI';
+        mText.textContent = `FED Faizi, TÜFE ve ÜFE verileri GitHub Actions üzerinden FRED (Federal Reserve Economic Data) kaynağından otomatik güncellenmektedir.`;
+        const cards = document.querySelectorAll('#tab-macro .kpi-grid .card');
+        if (cards[0]) { cards[0].querySelector('.card-val').textContent = `${macroData.fedFundsRate}%`; cards[0].querySelector('.card-sub').textContent = `FRED Canlı (${macroData.fedDate || '-'})`; }
+        if (cards[2] && macroData.cpiYoY != null) { cards[2].querySelector('.card-val').textContent = `${macroData.cpiYoY}%`; cards[2].querySelector('.card-sub').textContent = `Çekirdek: ${macroData.coreCpiYoY ?? '-'}% (${macroData.cpiDate || '-'})`; }
+        if (cards[3] && macroData.ppiYoY != null) { cards[3].querySelector('.card-val').textContent = `${macroData.ppiYoY}%`; cards[3].querySelector('.card-sub').textContent = `FRED Canlı (${macroData.ppiDate || '-'})`; }
+      } else {
+        mCard.style.borderColor = '#f59e0b';
+        mBadge.className = 'warn-badge';
+        mBadge.textContent = 'STATİK REFERANS';
+        mText.innerHTML = `FRED canlı verisi henüz <code>data.json</code> içinde yok; Aralık 2026 referans değerleri gösteriliyor.`;
+      }
+
       drawStdChart('macroDotPlot', 'line', ['Ara 2026', '2027', '2028', '2029', 'Uzun Vade'], [
         { label: 'FED Medyan Dot Plot (%)', data: [4.125, 4.625, 4.125, 3.6, 3.4], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', fill: true, tension: 0.25 },
         { label: 'Eylül SEP', data: [3.875, 3.875, 3.6, 3.6, 3.2], borderColor: '#f59e0b', borderDash: [5, 5], tension: 0.25 }
       ], '%');
+      const cpiVal = (macroData && macroData.cpiYoY != null) ? macroData.cpiYoY : 3.7;
+      const coreCpiVal = (macroData && macroData.coreCpiYoY != null) ? macroData.coreCpiYoY : 2.9;
+      const ppiVal = (macroData && macroData.ppiYoY != null) ? macroData.ppiYoY : 5.7;
       drawStdChart('macroCpiPpi', 'bar', ['TÜFE', 'Çekirdek TÜFE', 'ÜFE', 'Çekirdek ÜFE'], [
-        { label: 'Gerçekleşen %', data: [3.7, 2.9, 5.7, 4.9], backgroundColor: '#38bdf8', borderRadius: 6 },
-        { label: 'Beklenti %', data: [3.7, 2.9, 5.9, 5.1], backgroundColor: '#64748b', borderRadius: 6 }
+        { label: 'Gerçekleşen %', data: [cpiVal, coreCpiVal, ppiVal, 4.9], backgroundColor: '#38bdf8', borderRadius: 6 },
+        { label: 'Referans Beklenti %', data: [3.7, 2.9, 5.9, 5.1], backgroundColor: '#64748b', borderRadius: 6 }
       ], '%');
     }
 
@@ -637,6 +663,7 @@
           const d = await res.json();
           stocks = Array.isArray(d.stocks) ? d.stocks : [];
           benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
+          macroData = d.macro || null;
           if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
           document.getElementById('metaInfo').textContent = `Veriler yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
         }
