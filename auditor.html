@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtlasQuant Auditor | Sistem Denetçi &amp; Hata Raporlayıcı</title>
+  <style>
+    :root {
+      --bg: #070d1a; --panel: #0f172a; --panel2: #111c33; --border: #1e293b;
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --warn: #f59e0b; --crit: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); padding: 18px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 20px; color: var(--accent); }
+    .meta { font-size: 12px; color: var(--muted); }
+    .btn { background: var(--accent); color: #070d1a; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; text-decoration: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .card-title { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .card-val { font-size: 22px; font-weight: 700; }
+    .issue { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    .issue.crit { border-left-color: var(--crit); }
+    .issue.warn { border-left-color: var(--warn); }
+    .issue.ok { border-left-color: var(--ok); }
+    .issue-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 4px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+    .badge.crit { background: rgba(239,68,68,0.18); color: var(--crit); }
+    .badge.warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .badge.ok { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .fix { font-size: 12px; color: #cbd5e1; background: #070d1a; border-radius: 6px; padding: 7px 10px; margin-top: 6px; }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); background: var(--panel2); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AtlasQuant Auditor • Sistem Denetçi &amp; Hata Raporu</h1>
+        <div class="meta" id="auditMeta">Denetim başlatılıyor...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-ghost" href="./index.html">← Terminale Dön</a>
+        <button class="btn" id="rerunBtn">Denetimi Yenile</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card"><div class="card-title">Sağlık Skoru</div><div class="card-val" id="scoreVal">-</div></div>
+      <div class="card"><div class="card-title">Kritik Hata</div><div class="card-val" style="color:var(--crit)" id="critVal">0</div></div>
+      <div class="card"><div class="card-title">Uyarı / Eksik</div><div class="card-val" style="color:var(--warn)" id="warnVal">0</div></div>
+      <div class="card"><div class="card-title">Taranan Hisse / Benchmark</div><div class="card-val" id="countVal">-</div></div>
+    </div>
+
+    <div id="issuesList"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hisse</th><th>PB</th><th>Fiyat</th><th>F/K</th><th>FCF (DCF)</th><th>Hisse Sayısı</th><th>Tarihçe (Gün)</th><th>Durum</th></tr>
+        </thead>
+        <tbody id="stockAuditBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const lastValid = arr => {
+      if (!Array.isArray(arr)) return null;
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (arr[i] != null && !Number.isNaN(Number(arr[i]))) return Number(arr[i]);
+      }
+      return null;
+    };
+
+    async function runAudit() {
+      const issues = [];
+      let score = 100;
+      const addIssue = (level, title, desc, fix, penalty) => {
+        issues.push({ level, title, desc, fix });
+        score = Math.max(0, score - penalty);
+      };
+
+      let d = null;
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        d = await res.json();
+      } catch (err) {
+        addIssue('crit', 'data.json Okunamadı', `Hata: ${err.message}`, 'GitHub Actions sekmesinden fetch_data.py workflow dosyasını manuel çalıştırın.', 50);
+        render(issues, score, [], []);
+        return;
+      }
+
+      const stocks = Array.isArray(d.stocks) ? d.stocks : [];
+      const benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
+
+      // 1. Güncellik Denetimi
+      if (!d.updatedAt) {
+        addIssue('warn', 'Güncelleme Zamanı Eksik', 'data.json içinde updatedAt alanı yok.', 'fetch_data.py dosyasının güncel sürümünü kullanın.', 10);
+      } else {
+        const hoursOld = (Date.now() - new Date(d.updatedAt).getTime()) / 36e5;
+        if (hoursOld > 72) {
+          addIssue('crit', `Veriler Eski (${Math.round(hoursOld)} saat)`, 'Son güncellemeden bu yana 3 günden fazla geçmiş.', 'GitHub Actions cron zamanlamasını kontrol edip workflow\'u çalıştırın.', 25);
+        } else if (hoursOld > 24) {
+          addIssue('warn', `Veriler 24 Saatten Eski (${Math.round(hoursOld)} saat)`, 'Günlük otomatik güncelleme gecikmiş olabilir.', 'Actions sekmesinden son çalıştırma loglarını kontrol edin.', 10);
+        } else {
+          addIssue('ok', 'Veri Tazeliği İyi', `Son güncelleme ${new Date(d.updatedAt).toLocaleString('tr-TR')} (${hoursOld.toFixed(1)} saat önce).`, 'İşlem gerekmiyor.', 0);
+        }
+      }
+
+      // 2. Benchmark & Kur Denetimi
+      const requiredBench = ['^GSPC', '^IXIC', 'GC=F', '^TNX', 'USDTRY=X'];
+      const missingBench = requiredBench.filter(sym => !benchmarks.find(b => b.symbol === sym));
+      if (missingBench.length) {
+        addIssue('crit', `Eksik Benchmark / Kur Verisi (${missingBench.length})`, `Bulunamayanlar: ${missingBench.join(', ')}`, 'fetch_data.py içinde BENCHMARKS listesini kontrol edin; aksi halde portföy kur çevrimi ve kıyaslama yedek değere düşer.', missingBench.length * 8);
+      } else {
+        addIssue('ok', 'Canlı Benchmark & USD/TRY Tamam', 'Tüm kıyaslama enstrümanları ve kur verisi data.json içinde mevcut.', 'İşlem gerekmiyor.', 0);
+      }
+
+      // 3. Statik Makro Uyarısı
+      addIssue('warn', 'Makro Sekmesi Statik Referans Kullanıyor', 'ABD TÜFE, ÜFE, FED politika faizi ve Dot Plot değerleri index.html içinde sabit yazılıdır.', 'Yeni veri açıklandığında otomatik güncellenmesi için fetch_data.py içine FRED API entegrasyonu ekleyin.', 8);
+
+      // 4. Hisse Bazlı Derin Denetim
+      const tbody = document.getElementById('stockAuditBody');
+      tbody.innerHTML = stocks.map(s => {
+        const fcf = lastValid(s.annual && s.annual.cashflow ? s.annual.cashflow.freeCF : []);
+        const shares = lastValid(s.annual && s.annual.balance ? s.annual.balance.shares : []);
+        const histLen = Array.isArray(s.priceHistory) ? s.priceHistory.length : 0;
+
+        let status = '<span class="badge ok">SAĞLAM</span>';
+        const probs = [];
+        if (s.price == null) probs.push('Fiyat eksik');
+        if (!fcf || fcf <= 0) probs.push('FCF eksik/negatif (EPS yedeğine düşer)');
+        if (!shares || shares <= 0) probs.push('Hisse sayısı eksik');
+        if (histLen < 50) probs.push(`Tarihçe kısa (${histLen} gün, SMA50 çalışmaz)`);
+
+        if (probs.length) {
+          const isCrit = s.price == null || histLen < 20;
+          status = `<span class="badge ${isCrit ? 'crit' : 'warn'}">${isCrit ? 'KRİTİK' : 'EKSİK'}</span>`;
+          addIssue(
+            isCrit ? 'crit' : 'warn',
+            `${s.symbol} Veri Eksikliği`,
+            probs.join(' • '),
+            'BIST/büyüme hisselerinde yfinance bazı kalemleri boş döndürebilir. Cloudflare Worker veya farklı veri kaynağıyla doğrulayın.',
+            isCrit ? 8 : 3
+          );
+        }
+
+        return `<tr>
+          <td><strong>${s.symbol}</strong></td>
+          <td>${s.currency || '-'}</td>
+          <td>${s.price != null ? s.price : '-'}</td>
+          <td>${s.pe != null ? s.pe : '-'}</td>
+          <td>${fcf != null ? (fcf / 1e6).toFixed(1) + 'M' : '-'}</td>
+          <td>${shares != null ? (shares / 1e6).toFixed(1) + 'M' : '-'}</td>
+          <td>${histLen}</td>
+          <td>${status}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('auditMeta').textContent = `Son tarama: ${new Date().toLocaleString('tr-TR')}`;
+      render(issues, score, stocks, benchmarks);
+    }
+
+    function render(issues, score, stocks, benchmarks) {
+      const critCount = issues.filter(i => i.level === 'crit').length;
+      const warnCount = issues.filter(i => i.level === 'warn').length;
+      const scEl = document.getElementById('scoreVal');
+      scEl.textContent = `${score} / 100`;
+      scEl.style.color = score >= 80 ? 'var(--ok)' : (score >= 55 ? 'var(--warn)' : 'var(--crit)');
+      document.getElementById('critVal').textContent = critCount;
+      document.getElementById('warnVal').textContent = warnCount;
+      document.getElementById('countVal').textContent = `${stocks.length} / ${benchmarks.length}`;
+
+      document.getElementById('issuesList').innerHTML = issues.map(i => `
+        <div class="issue ${i.level}">
+          <div class="issue-head">
+            <strong>${i.title}</strong>
+            <span class="badge ${i.level}">${i.level === 'crit' ? 'KRİTİK' : i.level === 'warn' ? 'UYARI' : 'TAMAM'}</span>
+          </div>
+          <div class="meta">${i.desc}</div>
+          <div class="fix"><strong>Öneri:</strong> ${i.fix}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('rerunBtn').addEventListener('click', runAudit);
+    runAudit();
+  </script>
+</body>
+</html>
