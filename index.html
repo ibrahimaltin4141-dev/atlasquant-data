@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AtlasQuant v10 | Kurumsal Finansal Terminal (SEC &amp; KAP)</title>
+  <title>AtlasQuant v11 | Kurumsal Finansal Terminal (SEC &amp; KAP)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -79,7 +79,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>AtlasQuant v10 • Kurumsal Finansal Terminal (SEC &amp; KAP)</h1>
+        <h1>AtlasQuant v11 • Kurumsal Finansal Terminal (SEC &amp; KAP)</h1>
         <div class="meta" id="metaInfo">Başlatılıyor...</div>
       </div>
       <div class="header-right">
@@ -92,7 +92,7 @@
 
     <div class="toolbar">
       <select id="stockSelect"></select>
-      <input type="text" id="liveTickerInput" placeholder="Hisse ara (NVDA, CRWV, THYAO, EREGL.IS)..." />
+      <input type="text" id="liveTickerInput" placeholder="Hisse ara (NVDA, MU, CRWV, THYAO, EREGL.IS)..." />
       <button class="btn" id="fetchBtn">Canlı Getir</button>
       <div class="toggle-group" id="periodGroup">
         <button class="toggle-btn active" data-period="annual">Yıllık</button>
@@ -103,7 +103,6 @@
         <button class="toggle-btn active" data-view="abs">Tutar (M)</button>
         <button class="toggle-btn" data-view="pct">Dikey %</button>
       </div>
-      <button class="btn-ghost" id="tmsToggleBtn" style="display:none;" title="TMS 29 Enflasyon Muhasebesi">TMS 29: Sonrası</button>
       <button class="btn-ghost" id="exportCsvBtn">Excel/CSV İndir</button>
       <span class="meta" id="statusMsg"></span>
     </div>
@@ -112,9 +111,7 @@
       <button class="tab-btn active" data-tab="income">Gelir Tablosu</button>
       <button class="tab-btn" data-tab="balance">Bilanço</button>
       <button class="tab-btn" data-tab="cashflow">Nakit Akış</button>
-      <button class="tab-btn" data-tab="segments">Segment &amp; Coğrafi</button>
-      <button class="tab-btn" data-tab="footnotes">Dipnotlar</button>
-      <button class="tab-btn" data-tab="turkey">TR Özel (TMS 29)</button>
+      <button class="tab-btn" data-tab="macro">Makroekonomi</button>
       <button class="tab-btn" data-tab="quality">Kalite &amp; Verimlilik</button>
       <button class="tab-btn" data-tab="ratios">Rasyolar</button>
       <button class="tab-btn" data-tab="valuation">Değerleme (DCF)</button>
@@ -151,51 +148,37 @@
       <div class="table-wrap"><table id="tblCashflow"><thead></thead><tbody></tbody></table></div>
     </div>
 
-    <!-- SEGMENT & COĞRAFİ -->
-    <div class="tab-pane" id="tab-segments">
-      <div class="charts-grid">
-        <div class="card"><div class="chart-title"><span>Segment Bazında Gelir, Kâr &amp; Marj</span><span class="badge badge-warn" id="segBadge">Veri Bekleniyor</span></div><div class="chart-box"><canvas id="segChart"></canvas></div></div>
-        <div class="card"><div class="chart-title"><span>Yurt İçi / İhracat (Coğrafi Dağılım)</span><span class="badge badge-warn" id="geoBadge">Veri Bekleniyor</span></div><div class="chart-box"><canvas id="geoChart"></canvas></div></div>
+    <!-- MAKROEKONOMİ -->
+    <div class="tab-pane" id="tab-macro">
+      <div class="stmt-bar">
+        <div><strong>ABD Makroekonomik Göstergeler (FRED) &amp; Piyasa Benchmarkları</strong> <span class="badge badge-ok" id="macroSourceBadge">FRED</span></div>
+        <div class="meta" id="macroUpdatedLbl">Güncelleme: -</div>
       </div>
-      <div class="card">
-        <div class="chart-title"><span>Büyüme ve Kâr Taşıyıcı Özeti</span><a class="src-link" id="segSrcLink" href="#" target="_blank">Kaynağa Git ↗</a></div>
-        <div class="table-wrap" style="margin-top:0;"><table id="tblSegments"><thead><tr><th>Segment / Bölge</th><th>Gelir (M)</th><th>Kâr (M)</th><th>Marj %</th><th>Pay %</th><th>Yıllık Büyüme %</th><th>Rol</th></tr></thead><tbody></tbody></table></div>
-        <div class="note-box">SEC 10-K/10-Q Segment dipnotları ve KAP Faaliyet Raporu kırılımları <code>data.json</code> içinde <code>segments</code> / <code>geography</code> alanlarına eklendiğinde bu tablo ve grafikler otomatik dolar.</div>
-      </div>
-    </div>
-
-    <!-- DİPNOTLAR -->
-    <div class="tab-pane" id="tab-footnotes">
       <div class="kpi-grid">
-        <div class="card"><div class="card-title">Borç Vadeleri &amp; Para Birimi</div><div class="card-val">Bekleniyor</div><div class="card-sub">Kısa/Orta/Uzun vade &amp; USD/EUR/TRY</div></div>
-        <div class="card"><div class="card-title">Kiralama &amp; Koşullu Borçlar</div><div class="card-val">Dipnotta</div><div class="card-sub">IFRS 16 / ASC 842 &amp; Dava Karşılıkları</div></div>
-        <div class="card"><div class="card-title">Çalışan Opsiyon / Sulandırma</div><div class="card-val">Dipnotta</div><div class="card-sub">RSU / Stock-Based Comp &amp; Seyreltme %</div></div>
-        <div class="card"><div class="card-title">Bağlı Ortaklık &amp; İştirakler</div><div class="card-val">Dipnotta</div><div class="card-sub">Konsolide pay oranları</div></div>
+        <div class="card"><div class="card-title">Fed Politika Faizi (FEDFUNDS)</div><div class="card-val" id="mFedRate">-</div><div class="card-sub" id="mFedDate">-</div></div>
+        <div class="card"><div class="card-title">ABD TÜFE (CPI YoY)</div><div class="card-val" id="mCpiYoY">-</div><div class="card-sub" id="mCpiDate">-</div></div>
+        <div class="card"><div class="card-title">Çekirdek TÜFE (Core CPI YoY)</div><div class="card-val" id="mCoreCpiYoY">-</div><div class="card-sub">Gıda ve enerji hariç</div></div>
+        <div class="card"><div class="card-title">ABD ÜFE (PPI YoY)</div><div class="card-val" id="mPpiYoY">-</div><div class="card-sub" id="mPpiDate">-</div></div>
       </div>
-      <div class="card">
-        <div class="chart-title"><span>Dipnot Detay Tablosu</span><a class="src-link" id="fnSrcLink" href="#" target="_blank">Resmi Bildirim / SEC 10-K ↗</a></div>
-        <div class="table-wrap" style="margin-top:0;">
-          <table id="tblFootnotes"><thead><tr><th>Kategori</th><th>Alt Kalem</th><th>Tutar / Oran</th><th>Vade / Para Birimi</th><th>Risk Notu</th><th>Kaynak</th></tr></thead><tbody></tbody></table>
+      <div class="charts-grid">
+        <div class="card">
+          <div class="chart-title"><span>Benchmark Endeks &amp; Varlıklar (1 Yıllık Getiri %)</span></div>
+          <div class="chart-box"><canvas id="macroBenchChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="chart-title"><span>Piyasa Özeti Tablosu</span></div>
+          <div class="table-wrap" style="margin-top:0;">
+            <table><thead><tr><th>Gösterge</th><th>Sembol</th><th>Son Fiyat / Seviye</th><th>1Y Değişim / Getiri</th></tr></thead><tbody id="tblBenchmarks"></tbody></table>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- TÜRKİYE ÖZEL (TMS 29) -->
-    <div class="tab-pane" id="tab-turkey">
-      <div class="kpi-grid">
-        <div class="card"><div class="card-title">TMS 29 Durumu</div><div class="card-val" id="trTmsStatus">-</div><div class="card-sub">Üst araç çubuğundan geçiş yapılabilir</div></div>
-        <div class="card"><div class="card-title">Nominal vs Reel Büyüme</div><div class="card-val" id="trRealGrowth">-</div><div class="card-sub">TÜFE arındırılmış satış büyümesi</div></div>
-        <div class="card"><div class="card-title">Parasal Kazanç / (Kayıp)</div><div class="card-val" id="trMonetary">-</div><div class="card-sub">Net kâr kalitesi etkisi (TMS 29)</div></div>
-        <div class="card"><div class="card-title">Net Yabancı Para Pozisyonu</div><div class="card-val" id="trFxPos">-</div><div class="card-sub">Döviz Varlık − Döviz Borcu</div></div>
-      </div>
-      <div class="note-box">Bu sekme BIST (<code>.IS</code>) hisseleri için tasarlanmıştır. ABD hisselerinde TMS 29 uygulanmaz. <strong>KAP Dipnotlarından</strong> <code>monetaryGainLoss</code>, <code>fxNetPosition</code> ve <code>tms29Pre</code> verileri bağlandığında otomatik hesaplanır.</div>
     </div>
 
     <!-- KALİTE VE VERİMLİLİK -->
     <div class="tab-pane" id="tab-quality">
       <div class="stmt-bar">
         <div><strong>Kalite, Verimlilik &amp; Finansal Sağlık Skorları</strong> <span class="badge badge-info" id="qualSymbolBadge">-</span></div>
-        <div class="meta">Tüm skorlar mevcut <code>data.json</code> dönem verileriyle otomatik hesaplanır.</div>
+        <div class="meta">Tüm skorlar mevcut <code>data.json</code> ve canlı SEC verileriyle otomatik hesaplanır.</div>
       </div>
       <div class="kpi-grid">
         <div class="card"><div class="card-title">Piotroski F-Score (0–9)</div><div class="card-val" id="qPiotroski">-</div><div class="card-sub">7–9: Güçlü | 4–6: Orta | 0–3: Zayıf</div></div>
@@ -316,14 +299,18 @@
     <div class="tab-pane" id="tab-tools">
       <div class="card" style="margin-bottom:12px;">
         <div class="chart-title"><span>1. Hisse Tarayıcı (Screener)</span><button class="btn-ghost" id="exportJsonBtn">Tüm Veriyi JSON İndir</button></div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <input type="text" id="scrSearch" class="inline-input" placeholder="Sembol filtrele..." style="width:140px;" />
           <select id="scrMarket" class="inline-input"><option value="ALL">Tüm Piyasalar</option><option value="US">ABD (SEC)</option><option value="BIST">BIST</option></select>
-          <input type="number" id="scrMaxPe" class="inline-input" placeholder="Maks F/K" style="width:120px;" />
-          <input type="number" id="scrMinRoe" class="inline-input" placeholder="Min ROE %" style="width:120px;" />
-          <input type="number" id="scrMinMargin" class="inline-input" placeholder="Min Faal. Marj %" style="width:135px;" />
-          <input type="number" id="scrMaxDte" class="inline-input" placeholder="Maks Borç/Özk." style="width:135px;" />
+          <input type="number" id="scrMaxPe" class="inline-input" placeholder="Maks F/K" style="width:105px;" />
+          <input type="number" id="scrMinRoe" class="inline-input" placeholder="Min ROE %" style="width:105px;" />
+          <input type="number" id="scrMinMargin" class="inline-input" placeholder="Min Faal. Marj %" style="width:125px;" />
+          <input type="number" id="scrMaxDte" class="inline-input" placeholder="Maks Borç/Özk." style="width:125px;" />
+          <label class="meta" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="scrIncludeNull" checked /> Eksik verileri de göster</label>
           <button class="btn" id="scrRunBtn">Filtrele</button>
+          <button class="btn-ghost" id="scrResetBtn">Sıfırla</button>
         </div>
+        <div class="meta" id="scrCountLbl" style="margin-bottom:6px;"></div>
         <div class="table-wrap" style="margin-top:0;"><table><thead><tr><th>Hisse</th><th>Piyasa</th><th>Fiyat</th><th>F/K</th><th>EV/EBITDA</th><th>ROE %</th><th>Faal. Marj %</th><th>Borç/Özk.</th></tr></thead><tbody id="scrBody"></tbody></table></div>
       </div>
       <div class="charts-grid">
@@ -377,7 +364,7 @@
     </div>
   </div>
 
-  <!-- BİLDİRİMLER MODALI (Son Girişten Sonrakiler) -->
+  <!-- BİLDİRİMLER MODALI -->
   <div class="modal-bg" id="notifModal">
     <div class="modal" style="max-width:640px;">
       <div class="modal-head">
@@ -395,8 +382,8 @@
     const NOTES_KEY = "atlasquant_qual_notes_v1";
     const ALERTS_KEY = "atlasquant_alerts_v1";
 
-    let stocks = [], benchmarks = [], selectedSymbol = null;
-    let periodMode = 'annual', viewMode = 'abs', tms29Mode = 'post', pfBaseCur = 'USD';
+    let stocks = [], benchmarks = [], macroData = {}, selectedSymbol = null;
+    let periodMode = 'annual', viewMode = 'abs', pfBaseCur = 'USD';
     let portfolio = JSON.parse(localStorage.getItem(PF_KEY) || "[]");
     const chartRefs = {};
 
@@ -419,6 +406,33 @@
         type, data: { labels: labels || [], datasets },
         options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: '#e2e8f0', boxWidth: 12, font: { size: 11 } } } }, scales: { x: { grid: { display: false }, ticks: { color: '#94a3b8' } }, y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', callback: v => `${v}${ySuffix}` } } } }
       });
+    }
+
+    function renderMacro() {
+      const m = macroData || {};
+      document.getElementById('macroUpdatedLbl').textContent = `Güncelleme: ${m.updatedAt ? new Date(m.updatedAt).toLocaleString('tr-TR') : '-'}`;
+      document.getElementById('mFedRate').textContent = m.fedFundsRate != null ? `%${m.fedFundsRate}` : '-';
+      document.getElementById('mFedDate').textContent = m.fedDate ? `Veri tarihi: ${m.fedDate}` : '-';
+      document.getElementById('mCpiYoY').textContent = m.cpiYoY != null ? `%${m.cpiYoY}` : '-';
+      document.getElementById('mCpiDate').textContent = m.cpiDate ? `Veri tarihi: ${m.cpiDate}` : '-';
+      document.getElementById('mCoreCpiYoY').textContent = m.coreCpiYoY != null ? `%${m.coreCpiYoY}` : '-';
+      document.getElementById('mPpiYoY').textContent = m.ppiYoY != null ? `%${m.ppiYoY}` : '-';
+      document.getElementById('mPpiDate').textContent = m.ppiDate ? `Veri tarihi: ${m.ppiDate}` : '-';
+
+      const bList = Array.isArray(benchmarks) ? benchmarks : [];
+      document.getElementById('tblBenchmarks').innerHTML = bList.length ? bList.map(b => {
+        const ret = b.return1YPct;
+        const isYield = b.symbol === '^TNX';
+        return `<tr><td style="text-align:left;"><strong>${b.name}</strong></td><td>${b.symbol}</td><td>${b.price != null ? fmtNum(b.price) : '-'}</td><td class="${!isYield && ret != null ? (ret >= 0 ? 'pos' : 'neg') : ''}">${ret != null ? (isYield ? `%${ret}` : `${ret >= 0 ? '+' : ''}${ret}%`) : '-'}</td></tr>`;
+      }).join('') : '<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:12px;">Benchmark verisi bekleniyor.</td></tr>';
+
+      const chartItems = bList.filter(b => b.symbol !== '^TNX' && b.return1YPct != null);
+      drawChart('macroBenchChart', 'bar', chartItems.map(b => b.name), [{
+        label: '1 Yıllık Getiri %',
+        data: chartItems.map(b => b.return1YPct),
+        backgroundColor: chartItems.map(b => b.return1YPct >= 0 ? '#22c55e' : '#ef4444'),
+        borderRadius: 6
+      }], '%');
     }
 
     function renderFinancialTable(tableId, rowsDef, baseArr, s, sourceBadgeId) {
@@ -464,9 +478,6 @@
 
     function renderAllStatements(s) {
       const p = getPack(s), inc = p.income || {}, bs = p.balance || {}, cf = p.cashflow || {};
-      const isBist = s.market === 'BIST' || (s.yfSymbol || '').includes('.IS');
-      document.getElementById('tmsToggleBtn').style.display = isBist ? 'inline-flex' : 'none';
-
       renderFinancialTable('tblIncome', [
         { section: 'TEMEL FAALİYET KALEMLERİ' },
         { label: 'Satışlar (Hasılat)', orig: 'Revenues', arr: inc.revenue, calc: true },
@@ -487,7 +498,6 @@
         { label: 'Varlık Satış Kâr/(Zarar)', orig: 'GainLossOnSaleOfAssets', arr: inc.assetSale, warn: true },
         { label: 'Kur Farkı Gelir/(Gider)', orig: 'ForeignCurrencyTransactionGainLoss', arr: inc.fxGainLoss, warn: true },
         { label: 'Değer Düşüklüğü', orig: 'AssetImpairmentCharges', arr: inc.impairment, warn: true },
-        { label: 'Parasal Kazanç/(Kayıp)', orig: 'NetMonetaryGainLoss [TMS 29]', arr: inc.monetaryGainLoss, warn: true },
         { section: 'NET SONUÇ' },
         { label: 'Net Kâr', orig: 'NetIncomeLoss', arr: inc.netIncome, calc: true },
         { label: 'Hisse Başına Kâr (EPS)', orig: 'EarningsPerShareDiluted', arr: inc.eps, unit: 'raw', calc: true },
@@ -535,15 +545,6 @@
         { label: 'Sermaye Artırımı', orig: 'IssuanceOfCommonStock', arr: cf.equityIssuance },
       ], inc.revenue, s, 'cfSourceBadge');
 
-      document.getElementById('segSrcLink').href = getSourceUrl(s);
-      document.getElementById('fnSrcLink').href = getSourceUrl(s);
-      document.querySelector('#tblSegments tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:12px;">Segment/coğrafi dipnot verisi bekleniyor.</td></tr>';
-      document.querySelector('#tblFootnotes tbody').innerHTML = `<tr><td>Borç Vadeleri</td><td>Toplam Borç</td><td>${fmtNum(toMil(lastValid(bs.totalDebt)))} M</td><td>${s.currency}</td><td>Kur/vade kırılımı dipnottan bekleniyor</td><td><a class="src-link" href="${getSourceUrl(s)}" target="_blank">Kaynak ↗</a></td></tr><tr><td>Kiralama</td><td>IFRS 16 / ASC 842</td><td>${fmtNum(toMil(lastValid(bs.leaseLiability)))} M</td><td>${s.currency}</td><td>Kira yükümlülüğü</td><td><a class="src-link" href="${getSourceUrl(s)}" target="_blank">Kaynak ↗</a></td></tr>`;
-      document.getElementById('trTmsStatus').textContent = isBist ? (tms29Mode === 'post' ? 'TMS 29 Sonrası' : 'TMS 29 Öncesi') : 'Uygulanmaz (ABD)';
-      document.getElementById('trRealGrowth').textContent = isBist ? 'Dipnot Bekleniyor' : '-';
-      document.getElementById('trMonetary').textContent = lastValid(inc.monetaryGainLoss) != null ? `${fmtNum(toMil(lastValid(inc.monetaryGainLoss)))} M` : '-';
-      document.getElementById('trFxPos').textContent = isBist ? 'KAP Dipnotu Bekleniyor' : '-';
-
       const rev = inc.revenue || [], lbls = inc.labels || [];
       drawChart('ratMargins', 'line', lbls, [
         { label: 'Brüt %', data: (inc.grossProfit || []).map((v, i) => (rev[i] && v != null) ? Number(((v / rev[i]) * 100).toFixed(1)) : null), borderColor: '#38bdf8' },
@@ -568,7 +569,7 @@
       const da = atIdx(inc.da, i) ?? atIdx(cf.da, i), ocf = atIdx(cf.operatingCF, i), capex = atIdx(cf.capex, i);
       const assets = atIdx(bs.totalAssets, i), assetsP = atIdx(bs.totalAssets, prev), ca = atIdx(bs.currentAssets, i), caP = atIdx(bs.currentAssets, prev), cl = atIdx(bs.currentLiabilities, i), clP = atIdx(bs.currentLiabilities, prev);
       const cash = atIdx(bs.cash, i), ar = atIdx(bs.receivables, i), arP = atIdx(bs.receivables, prev), inv = atIdx(bs.inventory, i), ap = atIdx(bs.payables, i);
-      const ppe = atIdx(bs.ppe, i), ppeP = atIdx(bs.ppe, prev), ltd = atIdx(bs.longTermDebt, i), ltdP = atIdx(bs.longTermDebt, prev), totDebt = atIdx(bs.totalDebt, i) || 0, eq = atIdx(bs.equity, i), re = atIdx(bs.retainedEarnings, i) || 0;
+      const ltd = atIdx(bs.longTermDebt, i), ltdP = atIdx(bs.longTermDebt, prev), totDebt = atIdx(bs.totalDebt, i) || 0, eq = atIdx(bs.equity, i), re = atIdx(bs.retainedEarnings, i) || 0;
       const shares = atIdx(bs.shares, i), sharesP = atIdx(bs.shares, prev), mktCap = (s.price && shares) ? s.price * shares : eq, totLiab = (assets != null && eq != null) ? (assets - eq) : null;
 
       const roe = (ni != null && eq) ? (ni / eq) * 100 : null, roa = (ni != null && assets) ? (ni / assets) * 100 : null;
@@ -741,16 +742,47 @@
       setTimeout(() => document.getElementById('qlTransSavedMsg').textContent = '', 2000);
     }
 
-    function runScreener() {
-      const mkt = document.getElementById('scrMarket').value, maxPe = parseFloat(document.getElementById('scrMaxPe').value), minRoe = parseFloat(document.getElementById('scrMinRoe').value), minMar = parseFloat(document.getElementById('scrMinMargin').value), maxDte = parseFloat(document.getElementById('scrMaxDte').value);
-      const list = stocks.filter(x => (mkt === 'ALL' || x.market === mkt) && (Number.isNaN(maxPe) || (x.pe != null && x.pe <= maxPe)) && (Number.isNaN(minRoe) || (x.roePct != null && x.roePct >= minRoe)) && (Number.isNaN(minMar) || (x.operatingMarginPct != null && x.operatingMarginPct >= minMar)) && (Number.isNaN(maxDte) || (x.debtToEquity != null && x.debtToEquity <= maxDte)));
-      document.getElementById('scrBody').innerHTML = list.length ? list.map(x => `<tr class="data-row" onclick="selectedSymbol='${x.yfSymbol || x.symbol}';document.getElementById('stockSelect').value=selectedSymbol;renderAll();"><td style="text-align:left;"><strong>${x.symbol}</strong></td><td>${x.market || '-'}</td><td>${x.price ?? '-'}</td><td>${x.pe ?? '-'}</td><td>${x.evEbitda ?? '-'}</td><td>${x.roePct ?? '-'}</td><td>${x.operatingMarginPct ?? '-'}</td><td>${x.debtToEquity ?? '-'}</td></tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:10px;">Sonuç yok.</td></tr>';
+    // Gelişmiş Screener: Eksik metrikleri annual bilançodan türetir ve tüm şirketleri eksiksiz filtreler
+    function getDerivedMetrics(x) {
+      const inc = x.annual?.income || {}, bs = x.annual?.balance || {};
+      const rev = lastValid(inc.revenue), op = lastValid(inc.operatingIncome), ni = lastValid(inc.netIncome);
+      const eq = lastValid(bs.equity), debt = lastValid(bs.totalDebt), eps = lastValid(inc.eps);
+      const pe = x.pe ?? (x.price && eps && eps > 0 ? Number((x.price / eps).toFixed(2)) : null);
+      const roePct = x.roePct ?? (ni != null && eq && eq > 0 ? Number(((ni / eq) * 100).toFixed(1)) : null);
+      const operatingMarginPct = x.operatingMarginPct ?? (op != null && rev && rev > 0 ? Number(((op / rev) * 100).toFixed(1)) : null);
+      const debtToEquity = x.debtToEquity ?? (debt != null && eq && eq > 0 ? Number((debt / eq).toFixed(2)) : null);
+      return { ...x, pe, roePct, operatingMarginPct, debtToEquity };
     }
+
+    function runScreener() {
+      const q = (document.getElementById('scrSearch').value || '').trim().toUpperCase();
+      const mkt = document.getElementById('scrMarket').value;
+      const maxPe = parseFloat(document.getElementById('scrMaxPe').value);
+      const minRoe = parseFloat(document.getElementById('scrMinRoe').value);
+      const minMar = parseFloat(document.getElementById('scrMinMargin').value);
+      const maxDte = parseFloat(document.getElementById('scrMaxDte').value);
+      const incNull = document.getElementById('scrIncludeNull').checked;
+
+      const list = stocks.map(getDerivedMetrics).filter(x => {
+        if (q && !(x.symbol || '').toUpperCase().includes(q) && !(x.yfSymbol || '').toUpperCase().includes(q)) return false;
+        if (mkt !== 'ALL' && x.market !== mkt) return false;
+        if (!Number.isNaN(maxPe) && (x.pe == null ? !incNull : x.pe > maxPe)) return false;
+        if (!Number.isNaN(minRoe) && (x.roePct == null ? !incNull : x.roePct < minRoe)) return false;
+        if (!Number.isNaN(minMar) && (x.operatingMarginPct == null ? !incNull : x.operatingMarginPct < minMar)) return false;
+        if (!Number.isNaN(maxDte) && (x.debtToEquity == null ? !incNull : x.debtToEquity > maxDte)) return false;
+        return true;
+      });
+
+      document.getElementById('scrCountLbl').textContent = `Toplam ${stocks.length} şirket içinde ${list.length} şirket listeleniyor.`;
+      document.getElementById('scrBody').innerHTML = list.length ? list.map(x => `<tr class="data-row" onclick="selectedSymbol='${x.yfSymbol || x.symbol}';document.getElementById('stockSelect').value=selectedSymbol;renderAll();"><td style="text-align:left;"><strong>${x.symbol}</strong></td><td>${x.market || '-'}</td><td>${x.price ?? '-'}</td><td>${x.pe ?? '-'}</td><td>${x.evEbitda ?? '-'}</td><td>${x.roePct != null ? x.roePct + '%' : '-'}</td><td>${x.operatingMarginPct != null ? x.operatingMarginPct + '%' : '-'}</td><td>${x.debtToEquity ?? '-'}</td></tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:10px;">Sonuç yok.</td></tr>';
+    }
+
     function renderAlerts() {
       const alerts = loadAlerts();
       document.getElementById('alBody').innerHTML = alerts.length ? alerts.map((a, i) => { const st = stocks.find(x => x.symbol === a.symbol || x.yfSymbol === a.symbol); const curP = st?.price ?? null; const trig = curP != null && (a.cond === 'below' ? curP <= a.price : curP >= a.price); return `<tr><td style="text-align:left;"><strong>${a.symbol}</strong></td><td>${a.cond === 'below' ? '≤' : '≥'} ${a.price}</td><td>${curP ?? '-'}</td><td>${trig ? '<span class="badge badge-ok">TETİKLENDİ</span>' : '<span class="badge badge-info">Bekliyor</span>'}</td><td><button class="btn-del" onclick="removeAlert(${i})">Sil</button></td></tr>`; }).join('') : '<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:10px;">Uyarı yok.</td></tr>';
     }
     window.removeAlert = i => { const a = loadAlerts(); a.splice(i, 1); localStorage.setItem(ALERTS_KEY, JSON.stringify(a)); renderAlerts(); };
+
     function runBacktest() {
       const s = getSelected(); if (!s || !Array.isArray(s.priceHistory) || s.priceHistory.length < 60) { document.getElementById('btSummary').textContent = 'Yeterli fiyat geçmişi (min 60 gün) yok.'; return; }
       const cap = parseFloat(document.getElementById('btCapital').value) || 10000, ph = s.priceHistory, labels = [], bhEq = [], smaEq = [];
@@ -798,12 +830,11 @@
       selectedSymbol = s.yfSymbol || s.symbol;
       document.getElementById('selectedBanner').textContent = `Seçili: ${s.symbol} (${s.market || '-'})`;
       document.getElementById('fxBanner').textContent = `USD/TRY: ${getUsdTry().toFixed(2)}`;
-      renderAllStatements(s); renderQuality(s); renderValuation(s); renderExpectations(s); renderQualitative(s); runScreener(); renderAlerts(); renderPortfolio();
+      renderAllStatements(s); renderMacro(); renderQuality(s); renderValuation(s); renderExpectations(s); renderQualitative(s); runScreener(); renderAlerts(); renderPortfolio();
     }
 
     function populateSelect() { const sel = document.getElementById('stockSelect'); sel.innerHTML = stocks.map(s => `<option value="${s.yfSymbol || s.symbol}">${s.symbol} (${s.market || '-'})</option>`).join(''); if (selectedSymbol) sel.value = selectedSymbol; }
 
-    // Akıllı Arama: Önce data.json yerelde bul, yoksa Cloudflare Worker üzerinden canlı çek + Enter desteği
     async function smartSearchAndFetch() {
       let sym = document.getElementById('liveTickerInput').value.trim().toUpperCase();
       if (!sym) return;
@@ -842,17 +873,25 @@
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active')); btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active'); }));
     document.querySelectorAll('#periodGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#periodGroup .toggle-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); periodMode = btn.dataset.period; renderAll(); }));
     document.querySelectorAll('#viewModeGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#viewModeGroup .toggle-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); viewMode = btn.dataset.view; renderAll(); }));
-    document.getElementById('tmsToggleBtn').addEventListener('click', e => { tms29Mode = tms29Mode === 'post' ? 'pre' : 'post'; e.target.textContent = `TMS 29: ${tms29Mode === 'post' ? 'Sonrası' : 'Öncesi'}`; renderAll(); });
     document.querySelectorAll('#pfBaseCurGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#pfBaseCurGroup .toggle-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); pfBaseCur = btn.dataset.cur; renderPortfolio(); }));
     document.getElementById('pfAddBtn').addEventListener('click', () => { const sym = document.getElementById('pfSymbol').value.trim().toUpperCase().replace('.IS', ''), q = parseFloat(document.getElementById('pfQty').value), c = parseFloat(document.getElementById('pfAvgCost').value); if (!sym || !q || !c) return; const i = portfolio.findIndex(x => x.symbol === sym); if (i >= 0) portfolio[i] = { symbol: sym, qty: q, avgCost: c }; else portfolio.push({ symbol: sym, qty: q, avgCost: c }); localStorage.setItem(PF_KEY, JSON.stringify(portfolio)); renderPortfolio(); });
     document.getElementById('stockSelect').addEventListener('change', e => { selectedSymbol = e.target.value; renderAll(); });
     document.getElementById('qlSaveTransBtn').addEventListener('click', saveQualNotes);
     document.getElementById('qlSaveNotesBtn').addEventListener('click', saveQualNotes);
     document.getElementById('scrRunBtn').addEventListener('click', runScreener);
+    document.getElementById('scrSearch').addEventListener('input', runScreener);
+    document.getElementById('scrIncludeNull').addEventListener('change', runScreener);
+    document.getElementById('scrResetBtn').addEventListener('click', () => {
+      document.getElementById('scrSearch').value = '';
+      document.getElementById('scrMarket').value = 'ALL';
+      ['scrMaxPe','scrMinRoe','scrMinMargin','scrMaxDte'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('scrIncludeNull').checked = true;
+      runScreener();
+    });
     document.getElementById('btRunBtn').addEventListener('click', runBacktest);
     document.getElementById('alAddBtn').addEventListener('click', () => { const sym = document.getElementById('alSym').value.trim().toUpperCase().replace('.IS', ''), cond = document.getElementById('alCond').value, pr = parseFloat(document.getElementById('alPrice').value); if (!sym || Number.isNaN(pr)) return; const a = loadAlerts(); a.push({ symbol: sym, cond, price: pr }); localStorage.setItem(ALERTS_KEY, JSON.stringify(a)); renderAlerts(); });
     document.getElementById('exportCsvBtn').addEventListener('click', () => { const s = getSelected(), tbl = document.querySelector('.tab-pane.active table'); if (!s || !tbl) return; const rows = Array.from(tbl.querySelectorAll('tr')).map(tr => Array.from(tr.querySelectorAll('th,td')).map(td => `"${td.innerText.replace(/\n/g, ' ').replace(/"/g, '""')}"`).join(',')); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(["\uFEFF" + rows.join('\n')], { type: 'text/csv;charset=utf-8;' })); a.download = `AtlasQuant_${s.symbol}_${periodMode}.csv`; a.click(); });
-    document.getElementById('exportJsonBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ stocks, benchmarks }, null, 2)], { type: 'application/json' })); a.download = 'AtlasQuant_export.json'; a.click(); });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ macro: macroData, stocks, benchmarks }, null, 2)], { type: 'application/json' })); a.download = 'AtlasQuant_export.json'; a.click(); });
     ['waccRf','waccBeta','waccErp','waccKdPre','waccTax','dcfGrowth','dcfTerm','dcfExitMult','valRiskProfile'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', () => renderValuation(getSelected())); });
     document.getElementById('modalCloseBtn').addEventListener('click', () => document.getElementById('rowModal').classList.remove('open'));
     document.getElementById('rowModal').addEventListener('click', e => { if (e.target.id === 'rowModal') e.target.classList.remove('open'); });
@@ -868,7 +907,9 @@
         const res = await fetch('./data.json?t=' + Date.now());
         if (res.ok) {
           const d = await res.json(); window.__lastPayload = d;
-          stocks = Array.isArray(d.stocks) ? d.stocks : []; benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
+          macroData = d.macro || {};
+          stocks = Array.isArray(d.stocks) ? d.stocks : [];
+          benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
           if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
           document.getElementById('metaInfo').textContent = `Veriler yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
           renderNotifications(d);
