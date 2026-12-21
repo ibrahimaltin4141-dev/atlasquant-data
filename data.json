@@ -1,41 +1,39 @@
 {
-  "updatedAt": "2026-12-21T16:22:36.890973+00:00",
+  "updatedAt": "2026-12-21T16:47:04.081304+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-21T16:22:36.890983+00:00",
-    "cpiDate": "2026-11-01",
-    "cpiYoY": 3.73
+    "updatedAt": "2026-12-21T16:47:04.081312+00:00"
   },
   "benchmarks": [
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7338.5,
-      "return1YPct": 6.69
+      "price": 7328.59,
+      "return1YPct": 6.54
     },
     {
       "symbol": "^IXIC",
       "name": "NASDAQ",
-      "price": 24933.74,
-      "return1YPct": 6.42
+      "price": 24920.74,
+      "return1YPct": 6.37
     },
     {
       "symbol": "GC=F",
       "name": "Altın",
-      "price": 3648.1,
-      "return1YPct": -18.38
+      "price": 3643.9,
+      "return1YPct": -18.47
     },
     {
       "symbol": "^TNX",
       "name": "ABD 10Y",
-      "price": 5.02,
-      "return1YPct": 5.02
+      "price": 5.01,
+      "return1YPct": 5.01
     },
     {
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
       "price": 51.43,
-      "return1YPct": 20.15
+      "return1YPct": 20.16
     }
   ],
   "stocks": [
@@ -44,11 +42,11 @@
       "yfSymbol": "NVDA",
       "market": "US",
       "currency": "USD",
-      "price": 141.42,
-      "changePct": 0.14,
-      "pe": 14.82,
-      "forwardPe": 8.51,
-      "pb": 12.76,
+      "price": 141.55,
+      "changePct": 0.23,
+      "pe": 14.84,
+      "forwardPe": 8.52,
+      "pb": 12.77,
       "evEbitda": 13.78,
       "roePct": 117.36,
       "operatingMarginPct": 66.08,
@@ -1122,7 +1120,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.24,
+          "low": 171.23,
           "close": 173.51
         },
         {
@@ -2670,7 +2668,7 @@
           "open": 145.01,
           "high": 145.93,
           "low": 140.68,
-          "close": 141.42
+          "close": 141.55
         }
       ]
     },
@@ -2679,11 +2677,11 @@
       "yfSymbol": "ORCL",
       "market": "US",
       "currency": "USD",
-      "price": 120.87,
-      "changePct": 0.34,
-      "pe": 20.56,
-      "forwardPe": 11.14,
-      "pb": 4.97,
+      "price": 121.62,
+      "changePct": 0.96,
+      "pe": 20.68,
+      "forwardPe": 11.21,
+      "pb": 5.0,
       "evEbitda": 13.54,
       "roePct": 31.64,
       "operatingMarginPct": 35.27,
@@ -5305,7 +5303,7 @@
           "open": 124.51,
           "high": 126.0,
           "low": 120.7,
-          "close": 120.87
+          "close": 121.62
         }
       ]
     },
@@ -5314,11 +5312,11 @@
       "yfSymbol": "CRWV",
       "market": "US",
       "currency": "USD",
-      "price": 54.5,
-      "changePct": -1.82,
+      "price": 54.25,
+      "changePct": -2.27,
       "pe": null,
-      "forwardPe": -33.57,
-      "pb": 7.5,
+      "forwardPe": -33.42,
+      "pb": 7.47,
       "evEbitda": 17.85,
       "roePct": -63.95,
       "operatingMarginPct": -0.47,
@@ -7842,7 +7840,7 @@
           "open": 57.29,
           "high": 57.99,
           "low": 53.24,
-          "close": 54.5
+          "close": 54.25
         }
       ]
     },
@@ -7851,11 +7849,11 @@
       "yfSymbol": "ASTS",
       "market": "US",
       "currency": "USD",
-      "price": 33.94,
-      "changePct": 20.7,
+      "price": 33.12,
+      "changePct": 17.78,
       "pe": null,
-      "forwardPe": -22.36,
-      "pb": 5.91,
+      "forwardPe": -21.83,
+      "pb": 5.77,
       "evEbitda": -21.14,
       "roePct": -43.23,
       "operatingMarginPct": -393.35,
@@ -7936,6 +7934,11 @@
         "nextEarnings": "2027-03-01",
         "news": [
           {
+            "title": "AST SpaceMobile stock soars on deal with big 3 telecom giants",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/stocks/article/ast-spacemobile-stock-soars-on-deal-with-big-3-telecom-giants-163624682.html"
+          },
+          {
             "title": "AST SpaceMobile shares surge 21% after deal with three major American mobile operators",
             "publisher": "Proactive",
             "url": "https://www.proactiveinvestors.com/companies/news/1103913/ast-spacemobile-shares-surge-21-after-deal-with-three-major-american-mobile-operators-1103913.html"
@@ -7959,11 +7962,6 @@
             "title": "AST SpaceMobile Soars 21% as the Big Three Wireless Carriers’ Joint Venture Picks It as Its First Satellite Partner. The Stock Is Still Down 52% This Year",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/21/ast-spacemobile-soars-21-as-the-big-three-wireless-carriers-joint-venture-picks-it-as-its-first-satellite-partner-the-stock-is-still-down-52-this-year/"
-          },
-          {
-            "title": "Elon Musk Pushed Back Starship’s Double-Catch Flight, Citing Weather and Launchpad Glitches. SpaceX Stock Has Jumped 8% in a Week Anyway",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/elon-musk-pushed-back-starships-double-catch-flight-citing-weather-and-launchpad-glitches-spacex-stock-has-jumped-8-in-a-week-anyway/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ASTS"
@@ -10477,7 +10475,7 @@
           "open": 32.49,
           "high": 35.46,
           "low": 32.43,
-          "close": 33.94
+          "close": 33.12
         }
       ]
     },
@@ -10486,11 +10484,11 @@
       "yfSymbol": "AVGO",
       "market": "US",
       "currency": "USD",
-      "price": 392.06,
-      "changePct": 0.26,
-      "pe": 41.89,
-      "forwardPe": 12.78,
-      "pb": 16.66,
+      "price": 392.75,
+      "changePct": 0.43,
+      "pe": 41.96,
+      "forwardPe": 12.8,
+      "pb": 16.69,
       "evEbitda": 29.73,
       "roePct": 46.92,
       "operatingMarginPct": 51.74,
@@ -10587,6 +10585,11 @@
             "url": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html"
           },
           {
+            "title": "JPMorgan Names Top 7 Semiconductor Stocks for 2027",
+            "publisher": "GuruFocus.com",
+            "url": "https://finance.yahoo.com/technology/articles/jpmorgan-names-top-7-semiconductor-162414023.html"
+          },
+          {
             "title": "Is SPUS Worth Buying After A 10% Drop?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21"
@@ -10600,11 +10603,6 @@
             "title": "‘As NVIDIA Goes, Goes the Market,’ Says Suze Orman. NVDA Stock Surged 11% Last Week as Bernstein Touted Its Chip Rental Plan",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/21/as-nvidia-goes-goes-the-market-says-suze-orman-nvda-stock-surged-11-last-week-as-bernstein-touted-its-chip-rental-plan/"
-          },
-          {
-            "title": "Broadcom Is Reportedly Co-Signing OpenAI’s Chip Bill",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/broadcom-is-reportedly-co-signing-openais-chip-bill/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -13118,7 +13116,7 @@
           "open": 393.8,
           "high": 403.0,
           "low": 391.11,
-          "close": 392.06
+          "close": 392.75
         }
       ]
     },
@@ -13127,11 +13125,11 @@
       "yfSymbol": "MSFT",
       "market": "US",
       "currency": "USD",
-      "price": 464.57,
-      "changePct": 2.75,
-      "pe": 24.25,
-      "forwardPe": 19.18,
-      "pb": 7.33,
+      "price": 463.88,
+      "changePct": 2.59,
+      "pe": 24.21,
+      "forwardPe": 19.15,
+      "pb": 7.32,
       "evEbitda": 16.66,
       "roePct": 34.22,
       "operatingMarginPct": 47.1,
@@ -15753,7 +15751,7 @@
           "open": 460.44,
           "high": 465.74,
           "low": 459.45,
-          "close": 464.57
+          "close": 463.88
         }
       ]
     },
@@ -15762,11 +15760,11 @@
       "yfSymbol": "AAPL",
       "market": "US",
       "currency": "USD",
-      "price": 340.97,
-      "changePct": 0.95,
-      "pe": 36.94,
-      "forwardPe": 32.25,
-      "pb": 44.21,
+      "price": 339.42,
+      "changePct": 0.49,
+      "pe": 36.77,
+      "forwardPe": 32.1,
+      "pb": 44.01,
       "evEbitda": 28.84,
       "roePct": 142.26,
       "operatingMarginPct": 33.01,
@@ -15847,6 +15845,11 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
+            "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+            "publisher": "Investing.com",
+            "url": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html"
+          },
+          {
             "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
             "publisher": "Investing.com",
             "url": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html"
@@ -15870,11 +15873,6 @@
             "title": "Stock markets firmer on AI recovery",
             "publisher": "AFP",
             "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html"
-          },
-          {
-            "title": "MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?",
-            "publisher": "Zacks",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/mp-vs-uuuu-rare-earth-143000681.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18388,7 +18386,7 @@
           "open": 336.21,
           "high": 341.91,
           "low": 336.11,
-          "close": 340.97
+          "close": 339.42
         }
       ]
     },
@@ -18397,11 +18395,11 @@
       "yfSymbol": "TSLA",
       "market": "US",
       "currency": "USD",
-      "price": 394.51,
-      "changePct": 0.3,
-      "pe": 415.45,
-      "forwardPe": 183.21,
-      "pb": 17.47,
+      "price": 393.51,
+      "changePct": 0.05,
+      "pe": 414.22,
+      "forwardPe": 182.67,
+      "pb": 17.42,
       "evEbitda": 149.23,
       "roePct": 3.84,
       "operatingMarginPct": 3.4,
@@ -18482,6 +18480,11 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
+            "title": "Jeff Bezos takes on Elon Musk without making the same mistake",
+            "publisher": "TheStreet",
+            "url": "https://www.thestreet.com/technology/jeff-bezos-takes-on-elon-musk-without-making-the-same-mistake"
+          },
+          {
             "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
             "publisher": "Investing.com",
             "url": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html"
@@ -18505,11 +18508,6 @@
             "title": "Is SPUS Worth Buying After A 10% Drop?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21"
-          },
-          {
-            "title": "Why the AI rally is accelerating",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/why-the-ai-rally-is-accelerating-151211072.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -21023,7 +21021,7 @@
           "open": 401.52,
           "high": 406.2,
           "low": 393.05,
-          "close": 394.51
+          "close": 393.51
         }
       ]
     },
