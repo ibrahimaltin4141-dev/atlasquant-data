@@ -1,27 +1,29 @@
 {
-  "updatedAt": "2026-12-21T15:43:43.649659+00:00",
+  "updatedAt": "2026-12-21T16:22:36.890973+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-21T15:43:43.649669+00:00"
+    "updatedAt": "2026-12-21T16:22:36.890983+00:00",
+    "cpiDate": "2026-11-01",
+    "cpiYoY": 3.73
   },
   "benchmarks": [
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7346.99,
-      "return1YPct": 6.81
+      "price": 7338.5,
+      "return1YPct": 6.69
     },
     {
       "symbol": "^IXIC",
       "name": "NASDAQ",
-      "price": 24997.72,
-      "return1YPct": 6.7
+      "price": 24933.74,
+      "return1YPct": 6.42
     },
     {
       "symbol": "GC=F",
       "name": "Altın",
-      "price": 3637.7,
-      "return1YPct": -18.61
+      "price": 3648.1,
+      "return1YPct": -18.38
     },
     {
       "symbol": "^TNX",
@@ -32,8 +34,8 @@
     {
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
-      "price": 51.44,
-      "return1YPct": 20.16
+      "price": 51.43,
+      "return1YPct": 20.15
     }
   ],
   "stocks": [
@@ -42,11 +44,11 @@
       "yfSymbol": "NVDA",
       "market": "US",
       "currency": "USD",
-      "price": 143.29,
-      "changePct": 1.47,
-      "pe": 15.03,
-      "forwardPe": 8.63,
-      "pb": 12.94,
+      "price": 141.42,
+      "changePct": 0.14,
+      "pe": 14.82,
+      "forwardPe": 8.51,
+      "pb": 12.76,
       "evEbitda": 13.78,
       "roePct": 117.36,
       "operatingMarginPct": 66.08,
@@ -127,6 +129,11 @@
         "nextEarnings": "2027-02-24",
         "news": [
           {
+            "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html"
+          },
+          {
             "title": "Dan Niles is skipping Nvidia for 2027: 'I don't want headwinds'",
             "publisher": "Yahoo Finance Video",
             "url": "https://finance.yahoo.com/video/dan-niles-is-skipping-nvidia-for-2027-i-dont-want-headwinds-145758501.html"
@@ -137,6 +144,11 @@
             "url": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html"
           },
           {
+            "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html"
+          },
+          {
             "title": "Senate passes chip export control legislation, House vote set for Monday",
             "publisher": "Yahoo Finance",
             "url": "https://finance.yahoo.com/markets/article/senate-passes-chip-export-control-legislation-house-vote-set-for-monday-142919104.html"
@@ -145,16 +157,6 @@
             "title": "Senate passes bill tightening chip export controls: What to know",
             "publisher": "Yahoo Finance Video",
             "url": "https://finance.yahoo.com/video/senate-passes-bill-tightening-chip-export-controls-what-to-know-141744559.html"
-          },
-          {
-            "title": "Futures rise as Nvidia and Alphabet fuel Tech rally",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/futures-rise-as-nvidia-and-alphabet-fuel-tech-rally-135543929.html"
-          },
-          {
-            "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -1120,7 +1122,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.23,
+          "low": 171.24,
           "close": 173.51
         },
         {
@@ -2668,7 +2670,7 @@
           "open": 145.01,
           "high": 145.93,
           "low": 140.68,
-          "close": 143.29
+          "close": 141.42
         }
       ]
     },
@@ -2677,11 +2679,11 @@
       "yfSymbol": "ORCL",
       "market": "US",
       "currency": "USD",
-      "price": 122.03,
-      "changePct": 1.3,
-      "pe": 20.75,
-      "forwardPe": 11.24,
-      "pb": 5.02,
+      "price": 120.87,
+      "changePct": 0.34,
+      "pe": 20.56,
+      "forwardPe": 11.14,
+      "pb": 4.97,
       "evEbitda": 13.54,
       "roePct": 31.64,
       "operatingMarginPct": 35.27,
@@ -2767,6 +2769,11 @@
             "url": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html"
           },
           {
+            "title": "Michael Burry Says Oracle 'Could Fail.' Oracle Stock Rises 1.3% Anyway",
+            "publisher": "GuruFocus.com",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-says-oracle-could-155551000.html"
+          },
+          {
             "title": "Dell Is Up 181% This Year and Bloom Energy 143%. Only One Solves the Data Center Power Bottleneck",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/21/dell-is-up-181-this-year-and-bloom-energy-143-only-one-solves-the-data-center-power-bottleneck/"
@@ -2782,14 +2789,9 @@
             "url": "https://247wallst.com/investing/2026/12/21/ai-can-really-really-take-your-job-and-cripple-the-economy/"
           },
           {
-            "title": "What Was Quantinuum Telling You Before Its Stock Ran?",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/qnt/articles/637086/what-was-quantinuum-telling-you-before-its-stock-ran/2026-12-21"
-          },
-          {
-            "title": "Michael Burry Says He’s Getting Close to Shorting Anthropic After a 27% Weekly Surge. Here’s What It Means for a 65-Year-Old With $150,000 in ANT Stock",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/michael-burry-says-hes-getting-close-to-shorting-anthropic-after-a-27-weekly-surge-heres-what-it-means-for-a-65-year-old-with-150000-in-ant-stock/"
+            "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ORCL"
@@ -5302,8 +5304,8 @@
           "date": "2026-12-21",
           "open": 124.51,
           "high": 126.0,
-          "low": 120.9,
-          "close": 122.03
+          "low": 120.7,
+          "close": 120.87
         }
       ]
     },
@@ -5312,11 +5314,11 @@
       "yfSymbol": "CRWV",
       "market": "US",
       "currency": "USD",
-      "price": 53.94,
-      "changePct": -2.83,
+      "price": 54.5,
+      "changePct": -1.82,
       "pe": null,
-      "forwardPe": -33.23,
-      "pb": 7.43,
+      "forwardPe": -33.57,
+      "pb": 7.5,
       "evEbitda": 17.85,
       "roePct": -63.95,
       "operatingMarginPct": -0.47,
@@ -7840,7 +7842,7 @@
           "open": 57.29,
           "high": 57.99,
           "low": 53.24,
-          "close": 53.94
+          "close": 54.5
         }
       ]
     },
@@ -7849,11 +7851,11 @@
       "yfSymbol": "ASTS",
       "market": "US",
       "currency": "USD",
-      "price": 34.95,
-      "changePct": 24.29,
+      "price": 33.94,
+      "changePct": 20.7,
       "pe": null,
-      "forwardPe": -23.03,
-      "pb": 6.08,
+      "forwardPe": -22.36,
+      "pb": 5.91,
       "evEbitda": -21.14,
       "roePct": -43.23,
       "operatingMarginPct": -393.35,
@@ -7934,6 +7936,21 @@
         "nextEarnings": "2027-03-01",
         "news": [
           {
+            "title": "AST SpaceMobile shares surge 21% after deal with three major American mobile operators",
+            "publisher": "Proactive",
+            "url": "https://www.proactiveinvestors.com/companies/news/1103913/ast-spacemobile-shares-surge-21-after-deal-with-three-major-american-mobile-operators-1103913.html"
+          },
+          {
+            "title": "Jim Cramer Called This $26 AST SpaceMobile “Very Hard to Own”—Then It Dropped a FirstNet Breakthrough",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/21/jim-cramer-called-this-26-ast-spacemobile-very-hard-to-own-then-it-dropped-a-firstnet-breakthrough/"
+          },
+          {
+            "title": "Rocket Lab Just Closed a Transformative Deal 6 Months Early—Why I Can’t Stop Buying at $57",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/21/rocket-lab-just-closed-a-transformative-deal-6-months-early-why-i-cant-stop-buying-at-57/"
+          },
+          {
             "title": "AST SpaceMobile Soars 25% as AT&T, T-Mobile, Verizon Venture Picks It for Satellites: “A New Era”",
             "publisher": "TIKR",
             "url": "https://www.tikr.com/blog/ast-spacemobile-soars-25-as-att-t-mobile-verizon-venture-picks-it-for-satellites-a-new-era?ref=yahoofinance&tlnk=yf-261221-f6gvwh6j"
@@ -7947,21 +7964,6 @@
             "title": "Elon Musk Pushed Back Starship’s Double-Catch Flight, Citing Weather and Launchpad Glitches. SpaceX Stock Has Jumped 8% in a Week Anyway",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/21/elon-musk-pushed-back-starships-double-catch-flight-citing-weather-and-launchpad-glitches-spacex-stock-has-jumped-8-in-a-week-anyway/"
-          },
-          {
-            "title": "AST SpaceMobile shares leap on AT&T, T-Mobile, Verizon satellite partnership",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-shares-leap-t-144340455.html"
-          },
-          {
-            "title": "Musk Calls Starship’s Launch Push “Prudent” and Eyes Monday for the First Double Catch. SpaceX’s Reuse Math Rides on It",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/musk-calls-starships-launch-push-prudent-and-eyes-monday-for-the-first-double-catch-spacexs-reuse-math-rides-on-it?ref=yahoofinance&tlnk=yf-261221-77q78jj3"
-          },
-          {
-            "title": "Rocket Lab Shed More Than 45% of Its Value Over 6 Months: Here’s Why One Respected Wall Street Pro Predicts 80% Gains From Here",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/rocket-lab-shed-more-than-45-of-its-value-over-6-months-heres-why-one-respected-wall-street-pro-predicts-80-gains-from-here/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ASTS"
@@ -10475,7 +10477,7 @@
           "open": 32.49,
           "high": 35.46,
           "low": 32.43,
-          "close": 34.95
+          "close": 33.94
         }
       ]
     },
@@ -10484,11 +10486,11 @@
       "yfSymbol": "AVGO",
       "market": "US",
       "currency": "USD",
-      "price": 393.2,
-      "changePct": 0.55,
-      "pe": 42.01,
-      "forwardPe": 12.81,
-      "pb": 16.7,
+      "price": 392.06,
+      "changePct": 0.26,
+      "pe": 41.89,
+      "forwardPe": 12.78,
+      "pb": 16.66,
       "evEbitda": 29.73,
       "roePct": 46.92,
       "operatingMarginPct": 51.74,
@@ -13116,7 +13118,7 @@
           "open": 393.8,
           "high": 403.0,
           "low": 391.11,
-          "close": 393.2
+          "close": 392.06
         }
       ]
     },
@@ -13125,11 +13127,11 @@
       "yfSymbol": "MSFT",
       "market": "US",
       "currency": "USD",
-      "price": 463.86,
-      "changePct": 2.59,
-      "pe": 24.21,
-      "forwardPe": 19.15,
-      "pb": 7.32,
+      "price": 464.57,
+      "changePct": 2.75,
+      "pe": 24.25,
+      "forwardPe": 19.18,
+      "pb": 7.33,
       "evEbitda": 16.66,
       "roePct": 34.22,
       "operatingMarginPct": 47.1,
@@ -13215,29 +13217,29 @@
             "url": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html"
           },
           {
+            "title": "Top Midday Stories: OpenAI Reportedly to Let Select Customers Use Unreleased AI Models; Anthropic Shares Down Over 9%",
+            "publisher": "MT Newswires",
+            "url": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-openai-reportedly-161505904.html"
+          },
+          {
+            "title": "Is Palantir Stock Overvalued?",
+            "publisher": "Trefis",
+            "url": "https://www.trefis.com/stock/pltr/articles/637161/is-palantir-stock-overvalued/2026-12-21"
+          },
+          {
+            "title": "Arista Networks Stock Just Had Its Best Week Since 2023. Time to Take Profits?",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/21/arista-networks-stock-just-had-its-best-week-since-2023-time-to-take-profits/"
+          },
+          {
+            "title": "Microsoft boss warns AI cyberattacks risk imposing a ‘permanent tax on the world’",
+            "publisher": "Proactive",
+            "url": "https://www.proactiveinvestors.com/companies/news/1103911/microsoft-boss-warns-ai-cyberattacks-risk-imposing-a-permanent-tax-on-the-world-1103911.html"
+          },
+          {
             "title": "Is SPUS Worth Buying After A 10% Drop?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21"
-          },
-          {
-            "title": "AI Can Really, Really Take Your Job, And Cripple The Economy",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/ai-can-really-really-take-your-job-and-cripple-the-economy/"
-          },
-          {
-            "title": "If OpenAI Doesn’t Have IPO, Anthropic Will Soar",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/if-openai-doesnt-have-ipo-anthropic-will-soar/"
-          },
-          {
-            "title": "Bill Ackman Is Headed for His Worst Year in a Decade",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/bill-ackman-is-headed-for-his-worst-year-in-a-decade/"
-          },
-          {
-            "title": "Oracle stock rises on AI trade optimism, US government data initiative",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -15749,9 +15751,9 @@
         {
           "date": "2026-12-21",
           "open": 460.44,
-          "high": 465.45,
+          "high": 465.74,
           "low": 459.45,
-          "close": 463.86
+          "close": 464.57
         }
       ]
     },
@@ -15760,11 +15762,11 @@
       "yfSymbol": "AAPL",
       "market": "US",
       "currency": "USD",
-      "price": 340.77,
-      "changePct": 0.89,
-      "pe": 36.92,
-      "forwardPe": 32.23,
-      "pb": 44.18,
+      "price": 340.97,
+      "changePct": 0.95,
+      "pe": 36.94,
+      "forwardPe": 32.25,
+      "pb": 44.21,
       "evEbitda": 28.84,
       "roePct": 142.26,
       "operatingMarginPct": 33.01,
@@ -15845,6 +15847,11 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
+            "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
+            "publisher": "Investing.com",
+            "url": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html"
+          },
+          {
             "title": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
             "publisher": "GuruFocus.com",
             "url": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html"
@@ -15855,6 +15862,11 @@
             "url": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21"
           },
           {
+            "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
+            "publisher": "Zacks",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html"
+          },
+          {
             "title": "Stock markets firmer on AI recovery",
             "publisher": "AFP",
             "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html"
@@ -15863,16 +15875,6 @@
             "title": "MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?",
             "publisher": "Zacks",
             "url": "https://finance.yahoo.com/markets/stocks/articles/mp-vs-uuuu-rare-earth-143000681.html"
-          },
-          {
-            "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36"
-          },
-          {
-            "title": "Micron Made More Than Apple and Google Last Quarter, and It Wasn’t Even Close",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/micron-made-more-than-apple-and-google-last-quarter-and-it-wasnt-even-close/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18384,9 +18386,9 @@
         {
           "date": "2026-12-21",
           "open": 336.21,
-          "high": 341.44,
+          "high": 341.91,
           "low": 336.11,
-          "close": 340.77
+          "close": 340.97
         }
       ]
     },
@@ -18395,11 +18397,11 @@
       "yfSymbol": "TSLA",
       "market": "US",
       "currency": "USD",
-      "price": 397.09,
-      "changePct": 0.96,
-      "pe": 417.99,
-      "forwardPe": 184.33,
-      "pb": 17.58,
+      "price": 394.51,
+      "changePct": 0.3,
+      "pe": 415.45,
+      "forwardPe": 183.21,
+      "pb": 17.47,
       "evEbitda": 149.23,
       "roePct": 3.84,
       "operatingMarginPct": 3.4,
@@ -18480,6 +18482,26 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
+            "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
+            "publisher": "Investing.com",
+            "url": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html"
+          },
+          {
+            "title": "Elon Musk Says Cars Will Shrink to About 5% of Tesla's Revenue. Here's What the Other 95% Is Worth Today.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/21/elon-musk-cars-will-shrink-to-5-percent-tesla-revenue-other-95-worth-today/"
+          },
+          {
+            "title": "Happy Anniversary?!?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/21/happy-anniversary/"
+          },
+          {
+            "title": "‘Tesla Is a Granny Shot,’ Says Tom Lee. TSLA Is Up 14% in a Week as Elon Musk Says Used Tesla Prices Are ‘Rising Fast’",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/21/tesla-is-a-granny-shot-says-tom-lee-tsla-is-up-14-in-a-week-as-elon-musk-says-used-tesla-prices-are-rising-fast/"
+          },
+          {
             "title": "Is SPUS Worth Buying After A 10% Drop?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21"
@@ -18488,26 +18510,6 @@
             "title": "Why the AI rally is accelerating",
             "publisher": "Yahoo Finance Video",
             "url": "https://finance.yahoo.com/video/why-the-ai-rally-is-accelerating-151211072.html"
-          },
-          {
-            "title": "Dan Niles is skipping Nvidia for 2027: 'I don't want headwinds'",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/dan-niles-is-skipping-nvidia-for-2027-i-dont-want-headwinds-145758501.html"
-          },
-          {
-            "title": "Can Rivian's R2 Savings Outrun Rising Part Costs?",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/rivn/articles/637046/what-are-rivian-stock-bulls-missing/2026-12-21"
-          },
-          {
-            "title": "Six catalysts contributing to Nvidia's latest stock rally",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html"
-          },
-          {
-            "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -21021,7 +21023,7 @@
           "open": 401.52,
           "high": 406.2,
           "low": 393.05,
-          "close": 397.09
+          "close": 394.51
         }
       ]
     },
