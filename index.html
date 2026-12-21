@@ -338,4 +338,311 @@
         const s = stocks.find(x => x.symbol === p.symbol || x.yfSymbol === p.symbol);
         if (!s) return;
         if (s.changePct != null && Math.abs(s.changePct) >= 3) {
-          alerts.unshift({ level: s.changePct < 0 ? 'high
+          alerts.unshift({ level: s.changePct < 0 ? 'high' : 'ok', title: `${s.symbol}: Sert Hareket (${s.changePct > 0 ? '+' : ''}${s.changePct}%)`, desc: 'Portföyündeki hissede belirgin günlük volatilite.', tag: 'PORTFÖY' });
+        }
+        if (p.target && s.price && s.price >= p.target) {
+          alerts.unshift({ level: 'ok', title: `${s.symbol}: Hedef Fiyata Ulaşıldı`, desc: `Güncel: ${s.price} / Hedef: ${p.target}`, tag: 'HEDEF' });
+        }
+        const hist = (s.priceHistory || []).map(d => d.close);
+        if (hist.length >= 50) {
+          const sma20 = hist.slice(-20).reduce((a, b) => a + b, 0) / 20, sma50 = hist.slice(-50).reduce((a, b) => a + b, 0) / 50;
+          const prev20 = hist.slice(-21, -1).reduce((a, b) => a + b, 0) / 20, prev50 = hist.slice(-51, -1).reduce((a, b) => a + b, 0) / 50;
+          if (prev20 <= prev50 && sma20 > sma50) alerts.unshift({ level: 'ok', title: `${s.symbol}: Golden Cross`, desc: 'SMA20, SMA50 üzerine çıktı.', tag: 'TREND' });
+          else if (prev20 >= prev50 && sma20 < sma50) alerts.unshift({ level: 'high', title: `${s.symbol}: Death Cross`, desc: 'SMA20, SMA50 altına indi.', tag: 'RİSK' });
+        }
+      });
+      document.getElementById('notifCount').textContent = alerts.length;
+      document.getElementById('notifList').innerHTML = alerts.map(a => `<div class="notif-item ${a.level}"><div><strong>${a.title}</strong><div class="meta">${a.desc}</div></div><span class="notif-tag">${a.tag}</span></div>`).join('');
+    }
+
+    function renderPortfolio() {
+      document.querySelectorAll('.pfCurLbl').forEach(el => el.textContent = pfBaseCur);
+      const fx = benchmarks.find(b => b.symbol === 'USDTRY=X');
+      document.getElementById('fxBanner').textContent = `USD/TRY: ${getUsdTry().toFixed(2)} ${fx ? '(Canlı)' : '(Yedek)'}`;
+
+      let totalCost = 0, totalVal = 0, totalDays = 0, dateCount = 0;
+      const labels = [], values = [];
+      const tbody = document.getElementById('pfBody');
+
+      if (!portfolio.length) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:18px;">Portföyünde henüz hisse yok. Yukarıdan ekleyebilirsin.</td></tr>';
+      } else {
+        tbody.innerHTML = portfolio.map((p, idx) => {
+          const s = stocks.find(x => x.symbol === p.symbol || x.yfSymbol === p.symbol);
+          const itemCur = (s && s.currency) ? s.currency : (p.symbol.includes('.IS') ? 'TRY' : 'USD');
+          const curPrice = s && s.price != null ? s.price : p.avgCost;
+          const costBase = convertCur(p.qty * p.avgCost, itemCur, pfBaseCur);
+          const valBase = convertCur(p.qty * curPrice, itemCur, pfBaseCur);
+          const pnlBase = valBase - costBase;
+          const pct = costBase > 0 ? (pnlBase / costBase) * 100 : 0;
+          totalCost += costBase; totalVal += valBase;
+          labels.push(`${p.symbol} (${itemCur})`); values.push(Number(valBase.toFixed(2)));
+          if (p.buyDate) { const d = Math.max(0, Math.floor((Date.now() - new Date(p.buyDate).getTime()) / 86400000)); totalDays += d; dateCount++; }
+          return `<tr>
+            <td><strong>${p.symbol}</strong></td><td>${itemCur}</td><td>${p.buyDate || '-'}</td><td>${p.qty}</td>
+            <td>${p.avgCost.toFixed(2)}</td><td>${curPrice.toFixed(2)}</td><td>${valBase.toFixed(2)}</td>
+            <td class="${pnlBase >= 0 ? 'pos' : 'neg'}">${pnlBase >= 0 ? '+' : ''}${pnlBase.toFixed(2)}</td>
+            <td class="${pct >= 0 ? 'pos' : 'neg'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</td>
+            <td>${p.target || '-'}</td><td><button class="btn-del" onclick="removePf(${idx})">Sil</button></td>
+          </tr>`;
+        }).join('');
+      }
+
+      const totPnl = totalVal - totalCost, totPct = totalCost > 0 ? (totPnl / totalCost) * 100 : 0;
+      document.getElementById('pfCount').textContent = `${portfolio.length} Hisse`;
+      document.getElementById('pfAvgDays').textContent = dateCount ? `Ort. elde tutma: ${Math.round(totalDays / dateCount)} gün` : `Kur çevrimi aktif (${pfBaseCur})`;
+      document.getElementById('pfTotalVal').textContent = `${totalVal.toFixed(2)} ${pfBaseCur}`;
+      document.getElementById('pfCostSub').textContent = `Maliyet: ${totalCost.toFixed(2)} ${pfBaseCur}`;
+      document.getElementById('pfTotalPnl').innerHTML = `<span class="${totPnl >= 0 ? 'pos' : 'neg'}">${totPnl >= 0 ? '+' : ''}${totPnl.toFixed(2)} ${pfBaseCur}</span>`;
+      document.getElementById('pfTotalPct').textContent = `Getiri: ${totPct >= 0 ? '+' : ''}${totPct.toFixed(2)}%`;
+
+      const spy = benchmarks.find(b => b.symbol === '^GSPC');
+      const spyRet = spy && spy.return1YPct != null ? spy.return1YPct : 11.5;
+      document.getElementById('pfVsSpy').innerHTML = `<span class="${totPct >= spyRet ? 'pos' : 'neg'}">${(totPct - spyRet >= 0 ? '+' : '')}${(totPct - spyRet).toFixed(2)}%</span>`;
+      document.getElementById('pfSpySub').textContent = `S&P 500 1Y: ${spyRet}% ${spy ? '(Canlı)' : '(Referans)'}`;
+      const bBadge = document.getElementById('benchSourceBadge');
+      bBadge.textContent = benchmarks.length ? 'Canlı Yahoo Finance' : 'Referans (Yedek)';
+      bBadge.className = benchmarks.length ? 'ok-badge' : 'warn-badge';
+
+      const benchLabels = ['Portföyüm'], benchData = [Number(totPct.toFixed(2))], benchColors = ['#38bdf8'];
+      const palette = ['#22c55e', '#a855f7', '#f59e0b', '#64748b', '#ef4444'];
+      if (benchmarks.length) benchmarks.forEach((b, i) => { benchLabels.push(b.name); benchData.push(b.return1YPct != null ? b.return1YPct : 0); benchColors.push(palette[i % palette.length]); });
+      else { benchLabels.push('S&P 500', 'NASDAQ', 'Altın', 'ABD 10Y'); benchData.push(11.5, 16.2, 22.4, 4.2); benchColors.push('#22c55e', '#a855f7', '#f59e0b', '#64748b'); }
+
+      drawStdChart('pfBenchChart', 'bar', benchLabels, [{ label: '1Y Getiri / Oran %', data: benchData, backgroundColor: benchColors, borderRadius: 6 }], '%');
+      if (chartRefs['pfAllocChart']) chartRefs['pfAllocChart'].destroy();
+      chartRefs['pfAllocChart'] = new Chart(document.getElementById('pfAllocChart'), {
+        type: 'doughnut',
+        data: { labels: labels.length ? labels : ['Boş'], datasets: [{ data: values.length ? values : [1], backgroundColor: ['#38bdf8', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#64748b'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#e2e8f0' } } } }
+      });
+      buildNotifications();
+    }
+
+    window.removePf = idx => { portfolio.splice(idx, 1); localStorage.setItem(PF_KEY, JSON.stringify(portfolio)); renderPortfolio(); };
+
+    document.getElementById('pfAddBtn').addEventListener('click', () => {
+      const symbol = document.getElementById('pfSymbol').value.trim().toUpperCase().replace('.IS', '');
+      const qty = parseFloat(document.getElementById('pfQty').value), avgCost = parseFloat(document.getElementById('pfAvgCost').value);
+      const buyDate = document.getElementById('pfBuyDate').value || new Date().toISOString().slice(0, 10);
+      const target = parseFloat(document.getElementById('pfTarget').value) || null;
+      if (!symbol || !qty || !avgCost) return;
+      const existing = portfolio.findIndex(x => x.symbol === symbol);
+      if (existing >= 0) portfolio[existing] = { symbol, qty, avgCost, buyDate, target };
+      else portfolio.push({ symbol, qty, avgCost, buyDate, target });
+      localStorage.setItem(PF_KEY, JSON.stringify(portfolio));
+      ['pfSymbol', 'pfQty', 'pfAvgCost', 'pfTarget'].forEach(id => document.getElementById(id).value = '');
+      renderPortfolio();
+    });
+
+    document.getElementById('pfExportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(portfolio, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'atlasquant_portfoy_yedek.json'; a.click();
+    });
+    document.getElementById('pfImportBtn').addEventListener('click', () => document.getElementById('pfImportFile').click());
+    document.getElementById('pfImportFile').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try { const parsed = JSON.parse(ev.target.result); if (Array.isArray(parsed)) { portfolio = parsed; localStorage.setItem(PF_KEY, JSON.stringify(portfolio)); renderPortfolio(); } } catch (_) {}
+      };
+      reader.readAsText(file);
+    });
+
+    /* GERÇEK FCF-DCF + NET BORÇ KÖPRÜSÜ */
+    function updateDCF() {
+      const s = getSelected();
+      const g = Number(document.getElementById('sGrowth').value) / 100;
+      const w = Number(document.getElementById('sWacc').value) / 100;
+      const t = Number(document.getElementById('sTerm').value) / 100;
+      const m = Number(document.getElementById('sMargin').value) / 100;
+      document.getElementById('vGrowth').textContent = `${(g * 100).toFixed(0)}%`;
+      document.getElementById('vWacc').textContent = `${(w * 100).toFixed(1)}%`;
+      document.getElementById('vTerm').textContent = `${(t * 100).toFixed(1)}%`;
+      document.getElementById('vMargin').textContent = `${(m * 100).toFixed(0)}%`;
+      if (!s || s.price == null || w <= t) return;
+
+      const cfArr = (s.annual && s.annual.cashflow && s.annual.cashflow.freeCF) || [];
+      const ndArr = (s.annual && s.annual.balance && s.annual.balance.netDebt) || [];
+      const shArr = (s.annual && s.annual.balance && s.annual.balance.shares) || [];
+      const fcf = lastValid(cfArr), netDebt = lastValid(ndArr) || 0, shares = lastValid(shArr);
+      const badge = document.getElementById('dcfMethodBadge');
+
+      if (fcf && fcf > 0 && shares && shares > 0) {
+        badge.textContent = 'Gerçek FCF + Net Borç Modu'; badge.className = 'ok-badge';
+        let pv = 0, proj = fcf;
+        for (let y = 1; y <= 5; y++) { proj *= (1 + g); pv += proj / Math.pow(1 + w, y); }
+        const tv = (proj * (1 + t)) / (w - t);
+        const ev = pv + tv / Math.pow(1 + w, 5);
+        const equityVal = ev - netDebt;
+        const intrinsic = equityVal / shares;
+        const target = intrinsic * (1 - m);
+        const diff = ((target - s.price) / s.price) * 100;
+        document.getElementById('oBaseFcf').textContent = `${(fcf / 1e6).toFixed(1)} M`;
+        document.getElementById('oNetDebt').textContent = `${(netDebt / 1e6).toFixed(1)} M`;
+        document.getElementById('oShares').textContent = `${(shares / 1e6).toFixed(1)} M`;
+        document.getElementById('oIntrinsic').textContent = `${intrinsic.toFixed(2)} ${s.currency || ''}`;
+        document.getElementById('oTarget').innerHTML = `<span style="color:${diff >= 0 ? '#22c55e' : '#ef4444'}">${target.toFixed(2)} (${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%)</span>`;
+      } else {
+        badge.textContent = 'Yedek: EPS Modu (FCF negatif/eksik)'; badge.className = 'warn-badge';
+        const baseEps = (s.pe && s.pe > 0) ? (s.price / s.pe) : (s.price * 0.05);
+        let pv = 0, cf = baseEps;
+        for (let y = 1; y <= 5; y++) { cf *= (1 + g); pv += cf / Math.pow(1 + w, y); }
+        const intrinsic = pv + ((cf * (1 + t)) / (w - t)) / Math.pow(1 + w, 5);
+        const target = intrinsic * (1 - m);
+        const diff = ((target - s.price) / s.price) * 100;
+        document.getElementById('oBaseFcf').textContent = 'Negatif/Eksik';
+        document.getElementById('oNetDebt').textContent = '-';
+        document.getElementById('oShares').textContent = '-';
+        document.getElementById('oIntrinsic').textContent = `${intrinsic.toFixed(2)} ${s.currency || ''}`;
+        document.getElementById('oTarget').innerHTML = `<span style="color:${diff >= 0 ? '#22c55e' : '#ef4444'}">${target.toFixed(2)} (${diff >= 0 ? '+' : ''}${diff.toFixed(1)}%)</span>`;
+      }
+    }
+
+    function renderMacro() {
+      drawStdChart('macroDotPlot', 'line', ['Ara 2026', '2027', '2028', '2029', 'Uzun Vade'], [
+        { label: 'FED Medyan Dot Plot (%)', data: [4.125, 4.625, 4.125, 3.6, 3.4], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', fill: true, tension: 0.25 },
+        { label: 'Eylül SEP', data: [3.875, 3.875, 3.6, 3.6, 3.2], borderColor: '#f59e0b', borderDash: [5, 5], tension: 0.25 }
+      ], '%');
+      drawStdChart('macroCpiPpi', 'bar', ['TÜFE', 'Çekirdek TÜFE', 'ÜFE', 'Çekirdek ÜFE'], [
+        { label: 'Gerçekleşen %', data: [3.7, 2.9, 5.7, 4.9], backgroundColor: '#38bdf8', borderRadius: 6 },
+        { label: 'Beklenti %', data: [3.7, 2.9, 5.9, 5.1], backgroundColor: '#64748b', borderRadius: 6 }
+      ], '%');
+    }
+
+    function renderOverview(s) {
+      document.getElementById('kPrice').textContent = s.price != null ? `${s.price} ${s.currency || ''}` : '-';
+      document.getElementById('kChg').innerHTML = s.changePct != null ? `<span class="${s.changePct >= 0 ? 'pos' : 'neg'}">${s.changePct >= 0 ? '+' : ''}${s.changePct}%</span>` : '-';
+      document.getElementById('kPe').textContent = fmt(s.pe, 'x'); document.getElementById('kFwdPe').textContent = `Fwd F/K: ${fmt(s.forwardPe, 'x')}`;
+      document.getElementById('kEv').textContent = fmt(s.evEbitda, 'x'); document.getElementById('kPb').textContent = `PD/DD: ${fmt(s.pb, 'x')}`;
+      document.getElementById('kRoe').textContent = fmt(s.roePct, '%'); document.getElementById('kOpM').textContent = `Faal. Marjı: ${fmt(s.operatingMarginPct, '%')}`;
+      document.getElementById('kDe').textContent = fmt(s.debtToEquity); document.getElementById('kGro').textContent = `Büyüme: ${fmt(s.revenueGrowthPct, '%')}`;
+      document.getElementById('kDiv').textContent = fmt(s.dividendYield, '%'); document.getElementById('kPay').textContent = `Dağıtım: ${fmt(s.payoutRatio, '%')}`;
+      const tbody = document.getElementById('peerBody');
+      tbody.innerHTML = stocks.map(x => {
+        const key = x.yfSymbol || x.symbol;
+        return `<tr data-key="${key}"><td><strong>${x.symbol}</strong></td><td>${x.market || '-'}</td><td>${x.price != null ? `${x.price} ${x.currency || ''}` : '-'}</td><td>${x.changePct != null ? `<span class="${x.changePct >= 0 ? 'pos' : 'neg'}">${x.changePct >= 0 ? '+' : ''}${x.changePct}%</span>` : '-'}</td><td>${fmt(x.pe)}</td><td>${fmt(x.forwardPe)}</td><td>${fmt(x.evEbitda)}</td><td>${fmt(x.roePct, '%')}</td><td>${fmt(x.debtToEquity)}</td><td>${fmt(x.dividendYield, '%')}</td></tr>`;
+      }).join('');
+      tbody.querySelectorAll('tr[data-key]').forEach(tr => tr.addEventListener('click', () => { selectedSymbol = tr.dataset.key; document.getElementById('stockSelect').value = selectedSymbol; renderAll(); }));
+      updateDCF();
+    }
+
+    function renderStatements(s) {
+      const pack = s[periodMode] || { income: {}, balance: {}, cashflow: {} };
+      const inc = pack.income || {}, bs = pack.balance || {}, cf = pack.cashflow || {}, cur = s.currency || '';
+      drawStdChart('incRevNet', 'bar', inc.labels, [{ label: `Gelir (M ${cur})`, data: toMil(inc.revenue), backgroundColor: '#38bdf8' }, { label: `Net Kâr (M ${cur})`, data: toMil(inc.netIncome), backgroundColor: '#22c55e' }]);
+      drawStdChart('incProfits', 'bar', inc.labels, [{ label: `Brüt Kâr`, data: toMil(inc.grossProfit), backgroundColor: '#38bdf8' }, { label: `Faaliyet Kârı`, data: toMil(inc.operatingIncome), backgroundColor: '#a855f7' }, { label: `FAVÖK`, data: toMil(inc.ebitda), backgroundColor: '#22c55e' }]);
+      drawStdChart('incExpenses', 'bar', inc.labels, [{ label: `Ar-Ge`, data: absMil(inc.rd), backgroundColor: '#f59e0b' }, { label: `D&A`, data: absMil(inc.da), backgroundColor: '#64748b' }, { label: `Faiz`, data: absMil(inc.interestExpense), backgroundColor: '#ef4444' }]);
+      drawStdChart('incEps', 'line', inc.labels, [{ label: `EPS (${cur})`, data: inc.eps || [], borderColor: '#22c55e', fill: true, backgroundColor: 'rgba(34,197,94,0.12)', tension: 0.25 }]);
+      drawStdChart('bsPpeAssets', 'bar', bs.labels, [{ label: `PP&E`, data: toMil(bs.ppe), backgroundColor: '#f59e0b' }, { label: `Toplam Varlık`, data: toMil(bs.totalAssets), backgroundColor: '#38bdf8' }]);
+      drawStdChart('bsCashDebt', 'bar', bs.labels, [{ label: `Nakit`, data: toMil(bs.cash), backgroundColor: '#22c55e' }, { label: `Toplam Borç`, data: toMil(bs.totalDebt), backgroundColor: '#ef4444' }]);
+      drawStdChart('bsDebtEq', 'bar', bs.labels, [{ label: `UV Borç`, data: toMil(bs.longTermDebt), backgroundColor: '#ef4444' }, { label: `Net Borç`, data: toMil(bs.netDebt), backgroundColor: '#f59e0b' }, { label: `Özkaynak`, data: toMil(bs.equity), backgroundColor: '#38bdf8' }]);
+      drawStdChart('bsLiquidity', 'bar', bs.labels, [{ label: `Dönen Varlık`, data: toMil(bs.currentAssets), backgroundColor: '#22c55e' }, { label: `KV Borç`, data: toMil(bs.currentLiabilities), backgroundColor: '#ef4444' }]);
+      drawStdChart('cfOcfFcf', 'bar', cf.labels, [{ label: `OCF`, data: toMil(cf.operatingCF), backgroundColor: '#38bdf8' }, { label: `FCF`, data: toMil(cf.freeCF), backgroundColor: '#22c55e' }]);
+      drawStdChart('cfCapex', 'bar', cf.labels, [{ label: `CapEx`, data: absMil(cf.capex), backgroundColor: '#ef4444' }]);
+      drawStdChart('cfReturns', 'bar', cf.labels, [{ label: `Temettü`, data: absMil(cf.dividends), backgroundColor: '#22c55e' }, { label: `Geri Alım`, data: absMil(cf.buybacks), backgroundColor: '#a855f7' }]);
+      drawStdChart('cfDa', 'bar', cf.labels, [{ label: `D&A`, data: absMil(cf.da), backgroundColor: '#f59e0b' }]);
+      const rev = inc.revenue || [];
+      drawStdChart('ratMargins', 'line', inc.labels, [{ label: 'Brüt %', data: (inc.grossProfit || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null), borderColor: '#38bdf8' }, { label: 'Net %', data: (inc.netIncome || []).map((v, i) => rev[i] ? Number(((v / rev[i]) * 100).toFixed(2)) : null), borderColor: '#22c55e' }], '%');
+      drawStdChart('ratRoe', 'line', inc.labels, [{ label: 'ROE %', data: (inc.netIncome || []).map((v, i) => (bs.equity && bs.equity[i]) ? Number(((v / bs.equity[i]) * 100).toFixed(2)) : null), borderColor: '#22c55e', fill: true, backgroundColor: 'rgba(34,197,94,0.12)' }], '%');
+      drawStdChart('ratLeverage', 'line', bs.labels, [{ label: 'Borç/Özkaynak', data: (bs.totalDebt || []).map((v, i) => (bs.equity && bs.equity[i]) ? Number((v / bs.equity[i]).toFixed(2)) : null), borderColor: '#ef4444' }, { label: 'Cari Oran', data: (bs.currentAssets || []).map((v, i) => (bs.currentLiabilities && bs.currentLiabilities[i]) ? Number((v / bs.currentLiabilities[i]).toFixed(2)) : null), borderColor: '#38bdf8' }]);
+      drawStdChart('ratShares', 'line', bs.labels, [{ label: 'Hisse (M)', data: toMil(bs.shares), borderColor: '#f59e0b', fill: true, backgroundColor: 'rgba(245,158,11,0.12)' }]);
+    }
+
+    function calcSMA(d, p) { return d.map((_, i) => i < p - 1 ? null : d.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p); }
+    function calcEMA(d, p) { const k = 2 / (p + 1); const o = []; let pr = d[0]; d.forEach((v, i) => { pr = i === 0 ? v : v * k + pr * (1 - k); o.push(pr); }); return o; }
+    function calcBB(d, p = 20, m = 2) { const s = calcSMA(d, p), u = [], l = []; for (let i = 0; i < d.length; i++) { if (s[i] == null) { u.push(null); l.push(null); continue; } const std = Math.sqrt(d.slice(i - p + 1, i + 1).reduce((a, b) => a + Math.pow(b - s[i], 2), 0) / p); u.push(s[i] + m * std); l.push(s[i] - m * std); } return { upper: u, lower: l }; }
+
+    function drawTechnicalCanvas(s) {
+      const canvas = document.getElementById('taCanvas'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#070d1a'; ctx.fillRect(0, 0, W, H);
+      const hist = (s && s.priceHistory && s.priceHistory.length) ? s.priceHistory.slice(-140) : [];
+      if (!hist.length) { ctx.fillStyle = '#94a3b8'; ctx.font = '15px sans-serif'; ctx.fillText('Geçmiş fiyat verisi yok.', 40, H / 2); return; }
+      const pad = { l: 55, r: 70, t: 24, b: 30 }, cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+      const highs = hist.map(d => d.high), lows = hist.map(d => d.low), closes = hist.map(d => d.close);
+      const minP = Math.min(...lows) * 0.97, maxP = Math.max(...highs) * 1.03;
+      const xOf = i => pad.l + (i / Math.max(1, hist.length - 1)) * cw, yOf = p => pad.t + (1 - (p - minP) / Math.max(0.01, maxP - minP)) * ch;
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let g = 0; g <= 5; g++) { const y = pad.t + (g / 5) * ch; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke(); ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.fillText((maxP - (g / 5) * (maxP - minP)).toFixed(2), W - pad.r + 6, y + 4); }
+      const bw = Math.max(2, cw / hist.length * 0.6);
+      hist.forEach((d, i) => { const x = xOf(i), up = d.close >= d.open; ctx.strokeStyle = up ? '#22c55e' : '#ef4444'; ctx.fillStyle = up ? '#22c55e' : '#ef4444'; ctx.beginPath(); ctx.moveTo(x, yOf(d.high)); ctx.lineTo(x, yOf(d.low)); ctx.stroke(); ctx.fillRect(x - bw / 2, yOf(Math.max(d.open, d.close)), bw, Math.max(1, Math.abs(yOf(d.open) - yOf(d.close)))); });
+      const drawL = (arr, col, dash = []) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash(dash); ctx.beginPath(); let st = false; arr.forEach((v, i) => { if (v == null) return; if (!st) { ctx.moveTo(xOf(i), yOf(v)); st = true; } else ctx.lineTo(xOf(i), yOf(v)); }); ctx.stroke(); ctx.restore(); };
+      if (taState.sma20) drawL(calcSMA(closes, 20), '#38bdf8');
+      if (taState.sma50) drawL(calcSMA(closes, 50), '#f59e0b');
+      if (taState.ema20) drawL(calcEMA(closes, 20), '#a855f7');
+      if (taState.bb) { const bb = calcBB(closes, 20, 2); drawL(bb.upper, '#64748b', [4, 4]); drawL(bb.lower, '#64748b', [4, 4]); }
+      taState.lines.forEach(l => { ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke(); });
+      [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach(lvl => taState.fibs.forEach(f => { const y = f.y1 + (f.y2 - f.y1) * lvl, p = minP + (1 - (y - pad.t) / ch) * (maxP - minP); ctx.strokeStyle = 'rgba(245,158,11,0.75)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#f59e0b'; ctx.font = '11px sans-serif'; ctx.fillText(`Fib ${lvl} (${p.toFixed(2)})`, pad.l + 6, y - 3); }));
+    }
+
+    function renderAll() {
+      const s = getSelected(); if (!s) return;
+      selectedSymbol = s.yfSymbol || s.symbol;
+      document.getElementById('selectedBanner').textContent = `Seçili: ${s.symbol} (${s.market || '-'})`;
+      renderOverview(s); renderStatements(s); drawTechnicalCanvas(s); renderPortfolio(); renderMacro();
+    }
+
+    document.getElementById('notifToggleBtn').addEventListener('click', () => document.getElementById('notifDrawer').classList.toggle('open'));
+    document.querySelectorAll('#pfBaseCurGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#pfBaseCurGroup .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); pfBaseCur = btn.dataset.cur; renderPortfolio();
+    }));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      if (btn.dataset.tab === 'technical') drawTechnicalCanvas(getSelected());
+      if (btn.dataset.tab === 'macro') renderMacro();
+    }));
+    document.querySelectorAll('#periodGroup .toggle-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('#periodGroup .toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); periodMode = btn.dataset.period; renderAll();
+    }));
+    document.getElementById('stockSelect').addEventListener('change', e => { selectedSymbol = e.target.value; taState.lines = []; taState.fibs = []; renderAll(); });
+    ['sGrowth', 'sWacc', 'sTerm', 'sMargin'].forEach(id => document.getElementById(id).addEventListener('input', updateDCF));
+    [['indSma20', 'sma20'], ['indSma50', 'sma50'], ['indEma20', 'ema20'], ['indBb', 'bb']].forEach(([id, key]) => document.getElementById(id).addEventListener('click', e => { taState[key] = !taState[key]; e.target.classList.toggle('active', taState[key]); drawTechnicalCanvas(getSelected()); }));
+    ['toolNone', 'toolLine', 'toolFib'].forEach(id => document.getElementById(id).addEventListener('click', e => { ['toolNone', 'toolLine', 'toolFib'].forEach(x => document.getElementById(x).classList.remove('active')); e.target.classList.add('active'); taState.tool = e.target.dataset.tool; taState.pendingPt = null; }));
+    document.getElementById('toolClear').addEventListener('click', () => { taState.lines = []; taState.fibs = []; drawTechnicalCanvas(getSelected()); });
+    document.getElementById('taCanvas').addEventListener('click', e => {
+      if (taState.tool === 'none') return;
+      const r = e.target.getBoundingClientRect(), pt = { x: (e.clientX - r.left) * (e.target.width / r.width), y: (e.clientY - r.top) * (e.target.height / r.height) };
+      if (!taState.pendingPt) taState.pendingPt = pt;
+      else { if (taState.tool === 'line') taState.lines.push({ x1: taState.pendingPt.x, y1: taState.pendingPt.y, x2: pt.x, y2: pt.y }); if (taState.tool === 'fib') taState.fibs.push({ y1: taState.pendingPt.y, y2: pt.y }); taState.pendingPt = null; drawTechnicalCanvas(getSelected()); }
+    });
+
+    async function fetchLiveStock() {
+      const input = document.getElementById('liveTickerInput'), status = document.getElementById('statusMsg'), sym = input.value.trim().toUpperCase();
+      if (!sym) return; status.textContent = `${sym} aranıyor...`;
+      try {
+        const res = await fetch(`${API_BASE}/?symbol=${encodeURIComponent(sym)}`), data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Hata');
+        const idx = stocks.findIndex(x => (x.yfSymbol || x.symbol) === data.yfSymbol);
+        if (idx >= 0) stocks[idx] = { ...stocks[idx], ...data }; else stocks.unshift(data);
+        selectedSymbol = data.yfSymbol; populateSelect(); input.value = ''; status.textContent = `${data.yfSymbol} güncellendi.`; renderAll();
+      } catch (err) { status.textContent = `Hata: ${err.message}`; }
+    }
+    document.getElementById('fetchBtn').addEventListener('click', fetchLiveStock);
+    document.getElementById('liveTickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') fetchLiveStock(); });
+
+    function populateSelect() {
+      const sel = document.getElementById('stockSelect');
+      sel.innerHTML = stocks.map(s => `<option value="${s.yfSymbol || s.symbol}">${s.symbol} (${s.market || '-'})</option>`).join('');
+      if (selectedSymbol) sel.value = selectedSymbol;
+    }
+
+    (async function init() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (res.ok) {
+          const d = await res.json();
+          stocks = Array.isArray(d.stocks) ? d.stocks : [];
+          benchmarks = Array.isArray(d.benchmarks) ? d.benchmarks : [];
+          if (stocks.length) selectedSymbol = stocks[0].yfSymbol || stocks[0].symbol;
+          document.getElementById('metaInfo').textContent = `Veriler yüklendi • Son güncelleme: ${d.updatedAt ? new Date(d.updatedAt).toLocaleString('tr-TR') : '-'}`;
+        }
+      } catch (_) { document.getElementById('metaInfo').textContent = 'Canlı terminal hazır'; }
+      populateSelect(); renderAll();
+    })();
+  </script>
+</body>
+</html>
