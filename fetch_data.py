@@ -53,6 +53,12 @@ def http_get_json(url, headers=None, timeout=25):
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
+def period_key(date_str):
+    """Farklı gün bitişlerini (örn. 2026-09-28 vs 2026-09-30) aynı ay/dönem anahtarına hizalar."""
+    if not date_str or len(date_str) < 7:
+        return date_str
+    return date_str[:7]  # YYYY-MM
+
 # ==========================================
 # 1. FRED CANLI MAKRO VERİLERİ (API Keysiz)
 # ==========================================
@@ -136,7 +142,7 @@ def fetch_benchmarks():
     return out
 
 # ==========================================
-# 3. SEC EDGAR API (ABD ŞİRKET TEMEL VERİLERİ)
+# 3. SEC EDGAR API (STANDARTLAŞTIRILMIŞ)
 # ==========================================
 def load_sec_ticker_map():
     try:
@@ -152,170 +158,241 @@ def load_sec_ticker_map():
         print(f"SEC ticker map yüklenemedi: {e}")
         return {}
 
-def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual", max_points=6):
+def _parse_days(start, end):
+    try:
+        d0 = datetime.strptime(start, "%Y-%m-%d")
+        d1 = datetime.strptime(end, "%Y-%m-%d")
+        return (d1 - d0).days
+    except Exception:
+        return None
+
+def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"):
     """
-    SEC companyfacts JSON içinden en güncel yıllık (10-K) veya çeyreklik (10-Q/10-K)
-    değerleri tarih -> değer sözlüğü olarak döndürür.
+    SEC companyfacts JSON içinden öncelik sıralı etiketleri okur.
+    YTD (6M, 9M) kümülatif verilerden eksik Q2/Q3/Q4 çeyreklerini türetir.
+    Dönüş: {period_key ('YYYY-MM'): value}
     """
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
-    by_end = {}
+    merged = {}
 
     for tag in tags:
         node = us_gaap.get(tag)
         if not node:
             continue
-        units = node.get("units", {})
-        items = units.get(unit)
+        items = node.get("units", {}).get(unit)
         if not items:
-            # Bazı hisse sayısı kalemleri 'shares' birimiyle gelir
             continue
+
+        direct = {}   # (end, filed) -> val (3M veya 12M veya instant)
+        ytd_by_start = {}  # start -> list of (end, days, val, filed)
 
         for it in items:
             form = it.get("form", "")
             end = it.get("end")
             val = safe_float(it.get("val"))
+            filed = it.get("filed", "")
             if not end or val is None:
                 continue
 
             if mode == "instant":
-                # Bilanço kalemleri anlıktır
                 if period == "annual" and form != "10-K":
                     continue
                 if period == "quarterly" and form not in ("10-Q", "10-K"):
                     continue
-                prev = by_end.get(end)
-                # Daha yeni dosyalanmış (filed) değeri tercih et
-                if not prev or it.get("filed", "") >= prev[1]:
-                    by_end[end] = (val, it.get("filed", ""))
+                pk = period_key(end)
+                prev = direct.get(pk)
+                if not prev or filed >= prev[1]:
+                    direct[pk] = (val, filed)
             else:
                 start = it.get("start")
-                if not start:
-                    continue
-                try:
-                    d0 = datetime.strptime(start, "%Y-%m-%d")
-                    d1 = datetime.strptime(end, "%Y-%m-%d")
-                    days = (d1 - d0).days
-                except Exception:
+                days = _parse_days(start, end)
+                if not start or days is None:
                     continue
 
                 if period == "annual":
-                    if form != "10-K" or not (340 <= days <= 380):
-                        continue
+                    if form == "10-K" and 340 <= days <= 380:
+                        pk = period_key(end)
+                        prev = direct.get(pk)
+                        if not prev or filed >= prev[1]:
+                            direct[pk] = (val, filed)
                 else:
-                    # Çeyreklik akış verisi (yaklaşık 3 ay: 70-110 gün)
-                    if form not in ("10-Q", "10-K") or not (70 <= days <= 115):
+                    if form not in ("10-Q", "10-K"):
                         continue
+                    if 70 <= days <= 115:
+                        pk = period_key(end)
+                        prev = direct.get(pk)
+                        if not prev or filed >= prev[1]:
+                            direct[pk] = (val, filed)
+                    elif 155 <= days <= 380:
+                        ytd_by_start.setdefault(start, []).append((end, days, val, filed))
 
-                prev = by_end.get(end)
-                if not prev or it.get("filed", "") >= prev[1]:
-                    by_end[end] = (val, it.get("filed", ""))
+        # Eksik çeyrekleri YTD (kümülatif) verilerden ayrıştır: Q2=6M-Q1, Q3=9M-6M, Q4=12M-9M
+        if mode == "duration" and period == "quarterly":
+            for start, rows in ytd_by_start.items():
+                # Her end tarihi için en güncel filed kaydını tut
+                by_end = {}
+                for end, days, val, filed in rows:
+                    pk = period_key(end)
+                    if pk not in by_end or filed >= by_end[pk][2]:
+                        by_end[pk] = (days, val, filed)
+                # En kısa süreden uzuna sırala
+                ordered = sorted(by_end.items(), key=lambda kv: kv[1][0])
+                prev_val = None
+                prev_days = 0
+                for pk, (days, val, filed) in ordered:
+                    if pk in direct:
+                        prev_val = val
+                        prev_days = days
+                        continue
+                    if prev_val is not None and 70 <= (days - prev_days) <= 115:
+                        direct[pk] = (val - prev_val, filed)
+                    prev_val = val
+                    prev_days = days
 
-        if len(by_end) >= 2:
+        # Mevcut etiket verilerini merged sözlüğüne eksik dönemleri dolduracak şekilde ekle
+        for pk, (val, _) in direct.items():
+            if pk not in merged:
+                merged[pk] = val
+
+        # Ana etiket yeterince veri verdiyse devam etme
+        if len(merged) >= 5:
             break
 
-    return {k: v[0] for k, v in sorted(by_end.items())[-max_points:]}
+    return merged
 
 def build_sec_statements(cik, period="annual"):
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
     facts = http_get_json(url, headers=SEC_HEADERS)
     max_p = 5 if period == "annual" else 6
 
-    rev_map = sec_extract_series(facts, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"], "USD", "duration", period, max_p)
-    gp_map = sec_extract_series(facts, ["GrossProfit"], "USD", "duration", period, max_p)
-    op_map = sec_extract_series(facts, ["OperatingIncomeLoss"], "USD", "duration", period, max_p)
-    ni_map = sec_extract_series(facts, ["NetIncomeLoss", "ProfitLoss"], "USD", "duration", period, max_p)
-    rd_map = sec_extract_series(facts, ["ResearchAndDevelopmentExpense"], "USD", "duration", period, max_p)
-    da_map = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization"], "USD", "duration", period, max_p)
-    int_map = sec_extract_series(facts, ["InterestExpense", "InterestExpenseDebt"], "USD", "duration", period, max_p)
-    eps_map = sec_extract_series(facts, ["EarningsPerShareDiluted", "EarningsPerShareBasic"], "USD/shares", "duration", period, max_p)
+    # --- GELİR TABLOSU ---
+    rev = sec_extract_series(facts, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet", "TotalRevenuesAndOtherIncome"], "USD", "duration", period)
+    cor = sec_extract_series(facts, ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], "USD", "duration", period)
+    gp = sec_extract_series(facts, ["GrossProfit"], "USD", "duration", period)
+    opex = sec_extract_series(facts, ["OperatingExpenses"], "USD", "duration", period)
+    op = sec_extract_series(facts, ["OperatingIncomeLoss"], "USD", "duration", period)
+    ni = sec_extract_series(facts, ["NetIncomeLoss", "ProfitLoss"], "USD", "duration", period)
+    rd = sec_extract_series(facts, ["ResearchAndDevelopmentExpense"], "USD", "duration", period)
+    da_inc = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization"], "USD", "duration", period)
+    int_exp = sec_extract_series(facts, ["InterestExpense", "InterestExpenseDebt"], "USD", "duration", period)
+    eps = sec_extract_series(facts, ["EarningsPerShareDiluted", "EarningsPerShareBasic"], "USD/shares", "duration", period)
 
-    inc_labels = sorted(set(rev_map.keys()) | set(ni_map.keys()))[-max_p:]
+    # --- BİLANÇO ---
+    assets = sec_extract_series(facts, ["Assets"], "USD", "instant", period)
+    ppe = sec_extract_series(facts, ["PropertyPlantAndEquipmentNet"], "USD", "instant", period)
+    cash = sec_extract_series(facts, ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsAndShortTermInvestments"], "USD", "instant", period)
+    sti = sec_extract_series(facts, ["ShortTermInvestments", "MarketableSecuritiesCurrent"], "USD", "instant", period)
+    ltd = sec_extract_series(facts, ["LongTermDebtNoncurrent", "LongTermDebt"], "USD", "instant", period)
+    std = sec_extract_series(facts, ["ShortTermBorrowings", "LongTermDebtCurrent", "DebtCurrent"], "USD", "instant", period)
+    eq = sec_extract_series(facts, ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"], "USD", "instant", period)
+    ca = sec_extract_series(facts, ["AssetsCurrent"], "USD", "instant", period)
+    cl = sec_extract_series(facts, ["LiabilitiesCurrent"], "USD", "instant", period)
+    sh = sec_extract_series(facts, ["CommonStockSharesOutstanding"], "shares", "instant", period)
+
+    # --- NAKİT AKIŞI ---
+    ocf = sec_extract_series(facts, ["NetCashProvidedByUsedInOperatingActivities"], "USD", "duration", period)
+    capex = sec_extract_series(facts, ["PaymentsToAcquirePropertyPlantAndEquipment"], "USD", "duration", period)
+    divs = sec_extract_series(facts, ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"], "USD", "duration", period)
+    buys = sec_extract_series(facts, ["PaymentsForRepurchaseOfCommonStock"], "USD", "duration", period)
+    da_cf = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"], "USD", "duration", period)
+
+    # Ortak tarih anahtarlarını belirle (tüm tablolarda aynı eksen)
+    common_keys = sorted(set(rev.keys()) | set(ni.keys()) | set(assets.keys()))
+    labels = common_keys[-max_p:]
+
+    # Türetilmiş (Derived) Kalemler & İşaret Normalizasyonu
+    gp_out, op_out, da_out, ebitda_out, fcf_out = [], [], [], [], []
+    total_debt_out, net_debt_out, cash_total_out = [], [], []
+    capex_out, div_out, buy_out, int_out, rd_out = [], [], [], [], []
+
+    for k in labels:
+        r_v = rev.get(k)
+        c_v = cor.get(k)
+        g_v = gp.get(k)
+        if g_v is None and r_v is not None and c_v is not None:
+            g_v = r_v - abs(c_v)
+        gp_out.append(g_v)
+
+        o_v = op.get(k)
+        oe_v = opex.get(k)
+        if o_v is None and g_v is not None and oe_v is not None:
+            o_v = g_v - abs(oe_v)
+        op_out.append(o_v)
+
+        d_v = da_inc.get(k)
+        if d_v is None:
+            d_v = da_cf.get(k)
+        d_v = abs(d_v) if d_v is not None else None
+        da_out.append(d_v)
+
+        ebitda_out.append((o_v + d_v) if (o_v is not None and d_v is not None) else None)
+
+        o_cf = ocf.get(k)
+        cx_v = abs(capex[k]) if k in capex and capex[k] is not None else None
+        capex_out.append(cx_v)
+        fcf_out.append((o_cf - cx_v) if (o_cf is not None and cx_v is not None) else None)
+
+        div_out.append(abs(divs[k]) if k in divs and divs[k] is not None else None)
+        buy_out.append(abs(buys[k]) if k in buys and buys[k] is not None else None)
+        int_out.append(abs(int_exp[k]) if k in int_exp and int_exp[k] is not None else None)
+        rd_out.append(abs(rd[k]) if k in rd and rd[k] is not None else None)
+
+        # Toplam Nakit & Borç
+        c_main = cash.get(k)
+        c_sti = sti.get(k) or 0.0
+        c_tot = (c_main + c_sti) if c_main is not None else None
+        cash_total_out.append(c_tot)
+
+        has_debt = (k in ltd) or (k in std)
+        td = ((ltd.get(k) or 0.0) + (std.get(k) or 0.0)) if has_debt else None
+        total_debt_out.append(td)
+        net_debt_out.append((td - c_tot) if (td is not None and c_tot is not None) else None)
+
     income = {
-        "labels": inc_labels,
-        "revenue": [rev_map.get(d) for d in inc_labels],
-        "grossProfit": [gp_map.get(d) for d in inc_labels],
-        "operatingIncome": [op_map.get(d) for d in inc_labels],
-        "ebitda": [
-            (op_map.get(d) + da_map.get(d)) if (op_map.get(d) is not None and da_map.get(d) is not None) else None
-            for d in inc_labels
-        ],
-        "netIncome": [ni_map.get(d) for d in inc_labels],
-        "rd": [rd_map.get(d) for d in inc_labels],
-        "da": [da_map.get(d) for d in inc_labels],
-        "interestExpense": [int_map.get(d) for d in inc_labels],
-        "eps": [round(eps_map[d], 2) if d in eps_map else None for d in inc_labels],
+        "labels": labels,
+        "revenue": [rev.get(k) for k in labels],
+        "grossProfit": gp_out,
+        "operatingIncome": op_out,
+        "ebitda": ebitda_out,
+        "netIncome": [ni.get(k) for k in labels],
+        "rd": rd_out,
+        "da": da_out,
+        "interestExpense": int_out,
+        "eps": [round(eps[k], 2) if k in eps else None for k in labels],
     }
-
-    # Bilanço (instant)
-    assets_map = sec_extract_series(facts, ["Assets"], "USD", "instant", period, max_p)
-    ppe_map = sec_extract_series(facts, ["PropertyPlantAndEquipmentNet"], "USD", "instant", period, max_p)
-    cash_map = sec_extract_series(facts, ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsAndShortTermInvestments"], "USD", "instant", period, max_p)
-    ltd_map = sec_extract_series(facts, ["LongTermDebtNoncurrent", "LongTermDebt"], "USD", "instant", period, max_p)
-    std_map = sec_extract_series(facts, ["ShortTermBorrowings", "LongTermDebtCurrent", "DebtCurrent"], "USD", "instant", period, max_p)
-    eq_map = sec_extract_series(facts, ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"], "USD", "instant", period, max_p)
-    ca_map = sec_extract_series(facts, ["AssetsCurrent"], "USD", "instant", period, max_p)
-    cl_map = sec_extract_series(facts, ["LiabilitiesCurrent"], "USD", "instant", period, max_p)
-    sh_map = sec_extract_series(facts, ["CommonStockSharesOutstanding"], "shares", "instant", period, max_p)
-
-    bs_labels = sorted(set(assets_map.keys()) | set(eq_map.keys()))[-max_p:]
-    total_debt = []
-    net_debt = []
-    for d in bs_labels:
-        ltd = ltd_map.get(d) or 0.0
-        std = std_map.get(d) or 0.0
-        td = (ltd + std) if (d in ltd_map or d in std_map) else None
-        total_debt.append(td)
-        c = cash_map.get(d)
-        net_debt.append((td - c) if (td is not None and c is not None) else None)
 
     balance = {
-        "labels": bs_labels,
-        "ppe": [ppe_map.get(d) for d in bs_labels],
-        "totalAssets": [assets_map.get(d) for d in bs_labels],
-        "cash": [cash_map.get(d) for d in bs_labels],
-        "longTermDebt": [ltd_map.get(d) for d in bs_labels],
-        "totalDebt": total_debt,
-        "netDebt": net_debt,
-        "equity": [eq_map.get(d) for d in bs_labels],
-        "currentAssets": [ca_map.get(d) for d in bs_labels],
-        "currentLiabilities": [cl_map.get(d) for d in bs_labels],
-        "shares": [sh_map.get(d) for d in bs_labels],
+        "labels": labels,
+        "ppe": [ppe.get(k) for k in labels],
+        "totalAssets": [assets.get(k) for k in labels],
+        "cash": cash_total_out,
+        "longTermDebt": [ltd.get(k) for k in labels],
+        "totalDebt": total_debt_out,
+        "netDebt": net_debt_out,
+        "equity": [eq.get(k) for k in labels],
+        "currentAssets": [ca.get(k) for k in labels],
+        "currentLiabilities": [cl.get(k) for k in labels],
+        "shares": [sh.get(k) for k in labels],
     }
-
-    # Nakit Akışı (duration)
-    ocf_map = sec_extract_series(facts, ["NetCashProvidedByUsedInOperatingActivities"], "USD", "duration", period, max_p)
-    capex_map = sec_extract_series(facts, ["PaymentsToAcquirePropertyPlantAndEquipment"], "USD", "duration", period, max_p)
-    div_map = sec_extract_series(facts, ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"], "USD", "duration", period, max_p)
-    buy_map = sec_extract_series(facts, ["PaymentsForRepurchaseOfCommonStock"], "USD", "duration", period, max_p)
-
-    cf_labels = sorted(set(ocf_map.keys()) | set(capex_map.keys()))[-max_p:]
-    fcf = []
-    for d in cf_labels:
-        o = ocf_map.get(d)
-        cx = capex_map.get(d)
-        if o is not None and cx is not None:
-            fcf.append(o - abs(cx))
-        else:
-            fcf.append(None)
 
     cashflow = {
-        "labels": cf_labels,
-        "operatingCF": [ocf_map.get(d) for d in cf_labels],
-        "capex": [capex_map.get(d) for d in cf_labels],
-        "freeCF": fcf,
-        "dividends": [div_map.get(d) for d in cf_labels],
-        "buybacks": [buy_map.get(d) for d in cf_labels],
-        "da": [da_map.get(d) for d in cf_labels],
+        "labels": labels,
+        "operatingCF": [ocf.get(k) for k in labels],
+        "capex": capex_out,
+        "freeCF": fcf_out,
+        "dividends": div_out,
+        "buybacks": buy_out,
+        "da": da_out,
     }
 
-    return {"income": income, "balance": balance, "cashflow": cashflow, "source": "SEC_EDGAR"}
+    return {"income": income, "balance": balance, "cashflow": cashflow, "source": "SEC_EDGAR_NORMALIZED"}
 
 # ==========================================
 # 4. YFINANCE TABLO ÇEKİCİ (Yedek & BIST)
 # ==========================================
 def df_row(df, names):
     if df is None or df.empty:
-        return [None] * 0
+        return []
     for n in names:
         if n in df.index:
             return [safe_float(v) for v in df.loc[n].values]
@@ -328,19 +405,19 @@ def extract_yf_statements(t, period="annual"):
 
     if inc_df is not None and not inc_df.empty:
         inc_df = inc_df.iloc[:, :6].iloc[:, ::-1]
-        inc_labels = [str(c)[:10] for c in inc_df.columns]
+        inc_labels = [period_key(str(c)[:10]) for c in inc_df.columns]
     else:
         inc_labels = []
 
     if bs_df is not None and not bs_df.empty:
         bs_df = bs_df.iloc[:, :6].iloc[:, ::-1]
-        bs_labels = [str(c)[:10] for c in bs_df.columns]
+        bs_labels = [period_key(str(c)[:10]) for c in bs_df.columns]
     else:
         bs_labels = []
 
     if cf_df is not None and not cf_df.empty:
         cf_df = cf_df.iloc[:, :6].iloc[:, ::-1]
-        cf_labels = [str(c)[:10] for c in cf_df.columns]
+        cf_labels = [period_key(str(c)[:10]) for c in cf_df.columns]
     else:
         cf_labels = []
 
@@ -421,34 +498,24 @@ def main():
                         "close": round(safe_float(row["Close"]) or 0, 2),
                     })
 
-            # Yedek olarak yfinance tablolarını hazırla
             yf_annual = extract_yf_statements(t, "annual")
             yf_quarterly = extract_yf_statements(t, "quarterly")
 
             annual_data = yf_annual
             quarterly_data = yf_quarterly
 
-            # ABD hisselerinde SEC EDGAR verisini önceliklendir
             if market == "US":
                 cik = sec_map.get(sym.upper().replace("-", "."))
                 if cik:
                     try:
-                        time.sleep(0.15)  # SEC rate limit dostu bekleme
+                        time.sleep(0.15)
                         sec_ann = build_sec_statements(cik, "annual")
                         if sec_ann["income"]["labels"] and sec_ann["balance"]["labels"]:
-                            # Boş kalan dizileri yfinance ile tamamla
-                            for k in ("income", "balance", "cashflow"):
-                                if not sec_ann[k]["labels"]:
-                                    sec_ann[k] = yf_annual[k]
                             annual_data = sec_ann
-
                         sec_q = build_sec_statements(cik, "quarterly")
                         if sec_q["income"]["labels"] and sec_q["balance"]["labels"]:
-                            for k in ("income", "balance", "cashflow"):
-                                if not sec_q[k]["labels"]:
-                                    sec_q[k] = yf_quarterly[k]
                             quarterly_data = sec_q
-                        print(f"  -> SEC EDGAR bağlandı ({sym} / CIK {cik})")
+                        print(f"  -> SEC EDGAR Normalize bağlandı ({sym} / CIK {cik})")
                     except Exception as se:
                         print(f"  -> SEC EDGAR hatası ({sym}), yfinance kullanılıyor: {se}")
 
