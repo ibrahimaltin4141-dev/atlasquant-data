@@ -141,7 +141,7 @@ def fetch_benchmarks():
     return out
 
 # ==========================================
-# 3. SEC EDGAR API (STANDARTLAŞTIRILMIŞ - BREAK YOK)
+# 3. SEC EDGAR API (STANDARTLAŞTIRILMIŞ & ESNEK YTD)
 # ==========================================
 def load_sec_ticker_map():
     try:
@@ -166,10 +166,6 @@ def _parse_days(start, end):
         return None
 
 def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"):
-    """
-    Tüm alternatif XBRL etiketlerini tarayıp birleştirir (eski break kaldırıldı).
-    Aynı dönem için daha güncel 'filed' tarihli değer her zaman önceliklidir.
-    """
     us_gaap = facts.get("facts", {}).get("us-gaap", {})
     merged = {}  # pk -> (val, filed, priority)
 
@@ -181,8 +177,8 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
         if not items:
             continue
 
-        direct = {}  # pk -> (val, filed)
-        ytd_by_start = {}
+        direct = {}       # pk -> (val, filed)
+        ytd_by_start = {} # start -> list of (end, days, val, filed)
 
         for it in items:
             form = it.get("form", "")
@@ -208,7 +204,7 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
                     continue
 
                 if period == "annual":
-                    if form == "10-K" and 340 <= days <= 380:
+                    if form == "10-K" and 335 <= days <= 385:
                         pk = period_key(end)
                         prev = direct.get(pk)
                         if not prev or filed >= prev[1]:
@@ -216,15 +212,16 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
                 else:
                     if form not in ("10-Q", "10-K"):
                         continue
-                    if 70 <= days <= 115:
+                    if 65 <= days <= 120:
                         pk = period_key(end)
                         prev = direct.get(pk)
                         if not prev or filed >= prev[1]:
                             direct[pk] = (val, filed)
-                    elif 155 <= days <= 380:
+                    elif 150 <= days <= 385:
                         ytd_by_start.setdefault(start, []).append((end, days, val, filed))
 
-        # Eksik çeyrekleri YTD (kümülatif) verilerden ayrıştır
+        # Eksik çeyrekleri YTD (kümülatif) verilerden esnek ayrıştır:
+        # Q2 = 6M - Q1, Q3 = 9M - 6M, Q4 = 12M - 9M
         if mode == "duration" and period == "quarterly":
             for start, rows in ytd_by_start.items():
                 by_end = {}
@@ -235,14 +232,12 @@ def sec_extract_series(facts, tags, unit="USD", mode="duration", period="annual"
                 ordered = sorted(by_end.items(), key=lambda kv: kv[1][0])
                 prev_val, prev_days = None, 0
                 for pk, (days, val, filed) in ordered:
-                    if pk in direct:
-                        prev_val, prev_days = val, days
-                        continue
-                    if prev_val is not None and 70 <= (days - prev_days) <= 115:
-                        direct[pk] = (val - prev_val, filed)
+                    if pk not in direct and prev_val is not None:
+                        diff_days = days - prev_days
+                        if 65 <= diff_days <= 125:
+                            direct[pk] = (val - prev_val, filed)
                     prev_val, prev_days = val, days
 
-        # Birleştirme: eksik dönemleri doldur veya daha yeni 'filed' tarihli ise güncelle
         for pk, (val, filed) in direct.items():
             if pk not in merged:
                 merged[pk] = (val, filed, prio)
@@ -288,9 +283,15 @@ def build_sec_statements(cik, period="annual"):
     cl = sec_extract_series(facts, ["LiabilitiesCurrent"], "USD", "instant", period)
     sh = sec_extract_series(facts, ["CommonStockSharesOutstanding"], "shares", "instant", period)
 
-    # --- NAKİT AKIŞI ---
+    # --- NAKİT AKIŞI (CapEx için genişletilmiş etiketler) ---
     ocf = sec_extract_series(facts, ["NetCashProvidedByUsedInOperatingActivities"], "USD", "duration", period)
-    capex = sec_extract_series(facts, ["PaymentsToAcquirePropertyPlantAndEquipment"], "USD", "duration", period)
+    capex = sec_extract_series(facts, [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets",
+        "PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets",
+        "PaymentsForCapitalImprovements",
+        "CapitalExpendituresIncurredButNotYetPaid",
+    ], "USD", "duration", period)
     divs = sec_extract_series(facts, ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"], "USD", "duration", period)
     buys = sec_extract_series(facts, ["PaymentsForRepurchaseOfCommonStock"], "USD", "duration", period)
     da_cf = sec_extract_series(facts, ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"], "USD", "duration", period)
