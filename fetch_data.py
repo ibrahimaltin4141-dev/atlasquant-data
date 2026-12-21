@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import yfinance as yf
 import pandas as pd
 
-# Otomatik güncellenecek ana izleme listesi (istediğin hisseleri ekleyip çıkarabilirsin)
+# Otomatik güncellenecek ana izleme listesi
 TICKERS = [
     ("NVDA", "NASDAQ"),
     ("AAPL", "NASDAQ"),
@@ -20,6 +20,15 @@ TICKERS = [
     ("TUPRS.IS", "BIST"),
 ]
 
+# Canlı kıyaslama (benchmark) enstrümanları
+BENCHMARKS = [
+    ("^GSPC", "S&P 500", "index"),
+    ("^IXIC", "NASDAQ", "index"),
+    ("GC=F", "Altın (USD)", "commodity"),
+    ("^TNX", "ABD 10Y Tahvil", "yield"),
+    ("USDTRY=X", "USD/TRY", "fx"),
+]
+
 def safe_num(val, decimals=2):
     if val is None or (isinstance(val, float) and (math.isnan(val) or math.isinf(val))):
         return None
@@ -29,7 +38,6 @@ def safe_num(val, decimals=2):
         return None
 
 def extract_row(df, candidates):
-    """Yahoo Finance DataFrame'inden olası satır isimlerinden ilk bulunanı döndürür."""
     if df is None or df.empty:
         return []
     idx_map = {str(i).strip().lower(): i for i in df.index}
@@ -40,12 +48,8 @@ def extract_row(df, candidates):
             break
     if matched is None:
         return []
-    cols = list(df.columns)[::-1]  # Eskiden yeniye sırala
-    out = []
-    for col in cols:
-        v = df.loc[matched, col]
-        out.append(safe_num(v, 2))
-    return out
+    cols = list(df.columns)[::-1]
+    return [safe_num(df.loc[matched, col], 2) for col in cols]
 
 def extract_labels(df, quarterly=False):
     if df is None or df.empty:
@@ -65,12 +69,9 @@ def extract_labels(df, quarterly=False):
     return labels
 
 def build_statement_pack(inc, bs, cf, quarterly=False):
-    labels_inc = extract_labels(inc, quarterly)
-    labels_bs = extract_labels(bs, quarterly)
-    labels_cf = extract_labels(cf, quarterly)
     return {
         "income": {
-            "labels": labels_inc,
+            "labels": extract_labels(inc, quarterly),
             "revenue": extract_row(inc, ["Total Revenue", "Operating Revenue"]),
             "grossProfit": extract_row(inc, ["Gross Profit"]),
             "operatingIncome": extract_row(inc, ["Operating Income", "EBIT"]),
@@ -82,7 +83,7 @@ def build_statement_pack(inc, bs, cf, quarterly=False):
             "eps": extract_row(inc, ["Diluted EPS", "Basic EPS"]),
         },
         "balance": {
-            "labels": labels_bs,
+            "labels": extract_labels(bs, quarterly),
             "cash": extract_row(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"]),
             "currentAssets": extract_row(bs, ["Current Assets"]),
             "ppe": extract_row(bs, ["Net PPE", "Gross PPE", "Properties"]),
@@ -96,7 +97,7 @@ def build_statement_pack(inc, bs, cf, quarterly=False):
             "shares": extract_row(bs, ["Ordinary Shares Number", "Share Issued"]),
         },
         "cashflow": {
-            "labels": labels_cf,
+            "labels": extract_labels(cf, quarterly),
             "operatingCF": extract_row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]),
             "capex": extract_row(cf, ["Capital Expenditure", "Purchase Of PPE"]),
             "freeCF": extract_row(cf, ["Free Cash Flow"]),
@@ -104,6 +105,29 @@ def build_statement_pack(inc, bs, cf, quarterly=False):
             "buybacks": extract_row(cf, ["Repurchase Of Capital Stock", "Common Stock Payments"]),
             "da": extract_row(cf, ["Depreciation And Amortization", "Depreciation"]),
         }
+    }
+
+def fetch_benchmark(symbol, name, kind):
+    t = yf.Ticker(symbol)
+    hist = t.history(period="1y", interval="1d")
+    if hist is None or hist.empty:
+        return None
+    closes = hist["Close"].dropna()
+    if closes.empty:
+        return None
+    last_val = safe_num(closes.iloc[-1], 2)
+    first_val = safe_num(closes.iloc[0], 2)
+    # Tahvil için direkt yıllık getiri oranını (ör: 4.35%) kullan, diğerleri için 1Y % değişim
+    if kind == "yield":
+        ret_1y = last_val
+    else:
+        ret_1y = safe_num(((last_val - first_val) / first_val) * 100, 2) if (first_val and first_val > 0) else 0
+    return {
+        "symbol": symbol,
+        "name": name,
+        "kind": kind,
+        "price": last_val,
+        "return1YPct": ret_1y,
     }
 
 def fetch_stock(symbol, market):
@@ -114,21 +138,19 @@ def fetch_stock(symbol, market):
     price_history = []
     if hist is not None and not hist.empty:
         for dt, row in hist.iterrows():
+            vol = row.get("Volume", 0)
             price_history.append({
                 "date": dt.strftime("%Y-%m-%d"),
                 "open": safe_num(row.get("Open"), 2),
                 "high": safe_num(row.get("High"), 2),
                 "low": safe_num(row.get("Low"), 2),
                 "close": safe_num(row.get("Close"), 2),
-                "volume": int(row.get("Volume", 0)) if not math.isnan(row.get("Volume", 0)) else 0
+                "volume": int(vol) if (vol is not None and not math.isnan(vol)) else 0
             })
 
     cur_price = safe_num(info.get("currentPrice") or info.get("regularMarketPrice") or (price_history[-1]["close"] if price_history else None))
     prev_close = safe_num(info.get("previousClose") or (price_history[-2]["close"] if len(price_history) > 1 else None))
     change_pct = safe_num(((cur_price - prev_close) / prev_close) * 100, 2) if (cur_price and prev_close) else None
-
-    annual_pack = build_statement_pack(t.income_stmt, t.balance_sheet, t.cashflow, quarterly=False)
-    quarterly_pack = build_statement_pack(t.quarterly_income_stmt, t.quarterly_balance_sheet, t.quarterly_cashflow, quarterly=True)
 
     return {
         "symbol": symbol.replace(".IS", ""),
@@ -151,27 +173,38 @@ def fetch_stock(symbol, market):
         "payoutRatio": safe_num(info.get("payoutRatio") * 100) if info.get("payoutRatio") is not None else None,
         "fiftyTwoWeekHigh": safe_num(info.get("fiftyTwoWeekHigh")),
         "fiftyTwoWeekLow": safe_num(info.get("fiftyTwoWeekLow")),
-        "annual": annual_pack,
-        "quarterly": quarterly_pack,
-        "priceHistory": price_history[-260:],  # Son ~1 yıllık günlük OHLCV
+        "annual": build_statement_pack(t.income_stmt, t.balance_sheet, t.cashflow, quarterly=False),
+        "quarterly": build_statement_pack(t.quarterly_income_stmt, t.quarterly_balance_sheet, t.quarterly_cashflow, quarterly=True),
+        "priceHistory": price_history[-260:],
     }
 
 def main():
     stocks = []
     for sym, mkt in TICKERS:
-        print(f"Çekiliyor: {sym} ({mkt})...")
+        print(f"Hisse çekiliyor: {sym} ({mkt})...")
         try:
             stocks.append(fetch_stock(sym, mkt))
         except Exception as e:
             print(f"Hata ({sym}): {e}")
 
+    benchmarks = []
+    for sym, name, kind in BENCHMARKS:
+        print(f"Benchmark çekiliyor: {name} ({sym})...")
+        try:
+            b = fetch_benchmark(sym, name, kind)
+            if b:
+                benchmarks.append(b)
+        except Exception as e:
+            print(f"Benchmark hata ({sym}): {e}")
+
     payload = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "stocks": stocks
+        "stocks": stocks,
+        "benchmarks": benchmarks,
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Tamamlandı: {len(stocks)} hisse data.json içine yazıldı.")
+    print(f"Tamamlandı: {len(stocks)} hisse, {len(benchmarks)} benchmark data.json içine yazıldı.")
 
 if __name__ == "__main__":
     main()
