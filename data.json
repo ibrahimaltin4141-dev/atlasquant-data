@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-24T21:03:27.003601+00:00",
+  "updatedAt": "2026-12-25T05:41:44.834772+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-24T21:03:27.003620+00:00",
+    "updatedAt": "2026-12-25T05:41:44.834786+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -40,7 +40,7 @@
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
       "price": 51.61,
-      "return1YPct": 20.45
+      "return1YPct": 20.43
     }
   ],
   "stocks": [
@@ -54,12 +54,12 @@
       "pe": 15.23,
       "forwardPe": 8.52,
       "pb": 12.8,
-      "evEbitda": 13.73,
+      "evEbitda": 13.84,
       "roePct": 117.36,
       "operatingMarginPct": 66.08,
       "debtToEquity": 0.15,
       "revenueGrowthPct": 103.2,
-      "dividendYield": 73.0,
+      "dividendYield": 71.0,
       "payoutRatio": 5.59,
       "expectations": {
         "targetLow": 135.0,
@@ -1576,7 +1576,7 @@
           "open": 217.7,
           "high": 222.88,
           "low": 214.09,
-          "close": 219.93
+          "close": 219.92
         },
         {
           "date": "2026-05-13",
@@ -2672,7 +2672,7 @@
         },
         {
           "date": "2026-12-24",
-          "open": 140.03,
+          "open": 140.02,
           "high": 143.57,
           "low": 139.88,
           "close": 141.83
@@ -2689,7 +2689,7 @@
       "pe": 20.48,
       "forwardPe": 11.04,
       "pb": 4.94,
-      "evEbitda": 13.33,
+      "evEbitda": 13.5,
       "roePct": 31.64,
       "operatingMarginPct": 35.27,
       "debtToEquity": 2.3,
@@ -5324,7 +5324,7 @@
       "pe": null,
       "forwardPe": -35.14,
       "pb": 7.85,
-      "evEbitda": 17.87,
+      "evEbitda": 18.01,
       "roePct": -63.95,
       "operatingMarginPct": -0.47,
       "debtToEquity": 16.45,
@@ -7844,7 +7844,7 @@
         },
         {
           "date": "2026-12-24",
-          "open": 55.69,
+          "open": 55.67,
           "high": 58.08,
           "low": 54.9,
           "close": 57.05
@@ -7861,7 +7861,7 @@
       "pe": null,
       "forwardPe": -18.34,
       "pb": 4.85,
-      "evEbitda": -21.42,
+      "evEbitda": -20.96,
       "roePct": -43.23,
       "operatingMarginPct": -393.35,
       "debtToEquity": 1.9,
@@ -7941,6 +7941,11 @@
         "nextEarnings": "2027-03-01",
         "news": [
           {
+            "title": "Starlink’s Next-Gen Phone Satellites Promise “100x the Data Density.” That’s a Big Problem for AST SpaceMobile",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/starlinks-next-gen-phone-satellites-promise-100x-the-data-density-thats-a-big-problem-for-ast-spacemobile?ref=yahoofinance&tlnk=yf-261224-9979fh28"
+          },
+          {
             "title": "Starlink Mobile V2 Promises SoftBank Users “Native Calls, High-Speed Apps, Streaming.” Will Verizon and AT&T Have to Sign Up Too?",
             "publisher": "TIKR",
             "url": "https://www.tikr.com/blog/starlink-mobile-v2-promises-softbank-users-native-calls-high-speed-apps-streaming-will-verizon-and-att-have-to-sign-up-too?ref=yahoofinance&tlnk=yf-261224-7mmh6875"
@@ -7964,11 +7969,6 @@
             "title": "Can AST SpaceMobile (ASTS) Turn a Carrier Venture Into Revenue?",
             "publisher": "Insider Monkey",
             "url": "https://finance.yahoo.com/technology/articles/ast-spacemobile-asts-turn-carrier-201547253.html"
-          },
-          {
-            "title": "AST SpaceMobile Gets a Stronger Signal From America's Big 3 Carriers",
-            "publisher": "MarketBeat",
-            "url": "https://www.marketbeat.com/articles/ast-spacemobile-gets-a-stronger-signal-from-americas-big-3-carriers/?utm_source=yahoofinance&utm_medium=yahoofinance"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ASTS"
@@ -10479,7 +10479,7 @@
         },
         {
           "date": "2026-12-24",
-          "open": 28.53,
+          "open": 28.52,
           "high": 29.12,
           "low": 27.75,
           "close": 27.83
@@ -10496,12 +10496,12 @@
       "pe": 42.79,
       "forwardPe": 12.93,
       "pb": 16.94,
-      "evEbitda": 30.38,
+      "evEbitda": 30.28,
       "roePct": 46.92,
       "operatingMarginPct": 51.74,
       "debtToEquity": 0.52,
       "revenueGrowthPct": 96.7,
-      "dividendYield": 74.0,
+      "dividendYield": 72.0,
       "payoutRatio": 27.93,
       "expectations": {
         "targetLow": 350.0,
@@ -10562,7 +10562,7 @@
           {
             "period": "0y",
             "current": 19.75174,
-            "d7": 19.7481,
+            "d7": 19.7541,
             "d30": 19.39576,
             "d60": 19.39576,
             "d90": 19.35783
@@ -10570,7 +10570,7 @@
           {
             "period": "+1y",
             "current": 30.80855,
-            "d7": 30.68677,
+            "d7": 30.68706,
             "d30": 30.50431,
             "d60": 30.36103,
             "d90": 30.29366
@@ -10582,6 +10582,26 @@
         "nextEarnings": "2027-03-03",
         "news": [
           {
+            "title": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet",
+            "publisher": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/markets/equity/this-analyst-picks-bloom-energy-as-his-single-best-idea-for-2027-broadcom-safest-bet/cNdleYWRaJt"
+          },
+          {
+            "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+          },
+          {
+            "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
+            "publisher": "Reuters",
+            "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html"
+          },
+          {
+            "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/"
+          },
+          {
             "title": "Will Nvidia be able to hold on to its growth narrative in 2027?",
             "publisher": "Yahoo Finance Video",
             "url": "https://finance.yahoo.com/video/will-nvidia-be-able-to-hold-on-to-its-growth-narrative-in-2027-183540930.html"
@@ -10590,26 +10610,6 @@
             "title": "What Next For Coherent Stock After The Jump?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/cohr/articles/638319/what-next-for-coherent-stock-after-the-jump/2026-12-24"
-          },
-          {
-            "title": "Stock Market Midday, Dec. 24: Markets Rally on U.S.-China Trade Truce Extension",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-midday-dec-24-markets-rally-on-u-s-china-trade-truce-extension/"
-          },
-          {
-            "title": "Michael Burry Bets Big on Broadcom Stock After Rival Exit",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-bets-big-broadcom-173847280.html"
-          },
-          {
-            "title": "Michael Burry Buys Broadcom Stock, Calling It a 'Natural Winner' in AI",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-buys-broadcom-stock-173700473.html"
-          },
-          {
-            "title": "Michael Burry Is Loading Up on Broadcom, “a Natural Winner as Nvidia’s Reign Fades.” Is He Right?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/michael-burry-is-loading-up-on-broadcom-a-natural-winner-as-nvidias-reign-fades-is-he-right?ref=yahoofinance&tlnk=yf-261224-5cvvcmg7"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -11576,13 +11576,13 @@
           "open": 328.35,
           "high": 349.76,
           "low": 328.23,
-          "close": 341.43
+          "close": 341.42
         },
         {
           "date": "2026-02-10",
           "open": 344.93,
           "high": 345.47,
-          "low": 337.35,
+          "low": 337.36,
           "close": 337.95
         },
         {
@@ -11996,7 +11996,7 @@
           "open": 433.28,
           "high": 435.39,
           "low": 415.6,
-          "close": 423.22
+          "close": 423.21
         },
         {
           "date": "2026-05-07",
@@ -13120,7 +13120,7 @@
         },
         {
           "date": "2026-12-24",
-          "open": 399.65,
+          "open": 400.01,
           "high": 401.18,
           "low": 396.32,
           "close": 398.38
@@ -13137,12 +13137,12 @@
       "pe": 24.35,
       "forwardPe": 19.26,
       "pb": 7.37,
-      "evEbitda": 16.95,
+      "evEbitda": 17.18,
       "roePct": 34.22,
       "operatingMarginPct": 47.1,
       "debtToEquity": 0.28,
       "revenueGrowthPct": 18.8,
-      "dividendYield": 89.0,
+      "dividendYield": 84.0,
       "payoutRatio": 19.0,
       "expectations": {
         "targetLow": 440.0,
@@ -13222,29 +13222,29 @@
             "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
           },
           {
+            "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
+            "publisher": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-calls-chip-selloff-overdone-relative-to-ai-buildout-strength-says-hyperscaler-capex-is-the-next-catalyst/cNdlBc2RaJM"
+          },
+          {
+            "title": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
+          },
+          {
+            "title": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/24/big-tech-is-dragging-the-market-lower-heres-why-that-matters-for-your-etf-portfolio/"
+          },
+          {
+            "title": "Why Microsoft (MSFT) Outpaced the Stock Market Today",
+            "publisher": "Zacks",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/why-microsoft-msft-outpaced-stock-214503598.html"
+          },
+          {
             "title": "Apple reclaims title as most valuable company, re-approaches $5T",
             "publisher": "Yahoo Finance Video",
             "url": "https://finance.yahoo.com/video/apple-reclaims-title-as-most-valuable-company-re-approaches-5t-182443138.html"
-          },
-          {
-            "title": "Own Amazon For Anthropic? Its Stock Has Paid Little",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/amzn/articles/638282/own-amazon-for-anthropic-its-stock-has-paid-little/2026-12-24"
-          },
-          {
-            "title": "Nvidia Can “Do 20 Bucks a Share in Earnings in 2028” Without China, per Brad Gerstner. Time to Buy?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/nvidia-can-do-20-bucks-a-share-in-earnings-in-2028-without-china-per-brad-gerstner-time-to-buy?ref=yahoofinance&tlnk=yf-261224-jr5rp5gh"
-          },
-          {
-            "title": "OpenAI's Latest Experiment Takes a Surprising Turn",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/technology/ai/articles/openais-latest-experiment-takes-surprising-164618673.html"
-          },
-          {
-            "title": "Microsoft Has More Demand Than It Can Supply",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/msft/articles/638431/microsoft-has-more-demand-than-it-can-supply/2026-12-24"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -15755,8 +15755,8 @@
         },
         {
           "date": "2026-12-24",
-          "open": 464.74,
-          "high": 466.79,
+          "open": 465.28,
+          "high": 466.88,
           "low": 462.58,
           "close": 466.63
         }
@@ -15772,12 +15772,12 @@
       "pe": 38.49,
       "forwardPe": 32.69,
       "pb": 44.82,
-      "evEbitda": 29.24,
+      "evEbitda": 29.51,
       "roePct": 142.26,
       "operatingMarginPct": 33.01,
       "debtToEquity": 0.84,
       "revenueGrowthPct": 11.7,
-      "dividendYield": 33.0,
+      "dividendYield": 31.0,
       "payoutRatio": 11.8,
       "expectations": {
         "targetLow": 250.0,
@@ -15872,14 +15872,14 @@
             "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html"
           },
           {
-            "title": "Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI Highway,’ Sees 17% Upside Ahead",
-            "publisher": "TipRanks",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-forecast-top-analyst-200446047.html"
+            "title": "Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/24/prediction-a-usd12-000-investment-in-apple-now-will-be-worth-this-much-by-the-end-of-2027/"
           },
           {
-            "title": "Will Nvidia be able to hold on to its growth narrative in 2027?",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/will-nvidia-be-able-to-hold-on-to-its-growth-narrative-in-2027-183540930.html"
+            "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18390,7 +18390,7 @@
         },
         {
           "date": "2026-12-24",
-          "open": 343.62,
+          "open": 343.58,
           "high": 345.83,
           "low": 342.6,
           "close": 345.67
@@ -18407,7 +18407,7 @@
       "pe": 432.44,
       "forwardPe": 182.16,
       "pb": 17.42,
-      "evEbitda": 149.5,
+      "evEbitda": 149.31,
       "roePct": 3.84,
       "operatingMarginPct": 3.4,
       "debtToEquity": 0.18,
@@ -18512,9 +18512,9 @@
             "url": "https://finance.yahoo.com/video/who-is-responsible-when-a-car-with-no-steering-wheel-crashes-141547820.html"
           },
           {
-            "title": "‘We Could See Deal Talks Resume After the New Year,’ Says The Future Fund’s Gary Black of a SpaceX Merger. Tesla Is Up 9% in a Week",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/24/we-could-see-deal-talks-resume-after-the-new-year-says-the-future-funds-gary-black-of-a-spacex-merger-tesla-is-up-9-in-a-week/"
+            "title": "Wall Street Expects Tesla to Deliver About 479,600 Vehicles in Q4. This Is the Number That Would Make 2026 a Record Year.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/24/wall-street-expects-tesla-to-deliver-about-479-600-vehicles-in-q4-this-is-the-number-that-would-make-2026-a-record-year/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -21025,8 +21025,8 @@
         },
         {
           "date": "2026-12-24",
-          "open": 399.0,
-          "high": 399.41,
+          "open": 399.25,
+          "high": 399.5,
           "low": 393.0,
           "close": 393.52
         }
