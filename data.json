@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-25T21:00:19.934722+00:00",
+  "updatedAt": "2026-12-26T05:29:11.390556+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-25T21:00:19.934736+00:00",
+    "updatedAt": "2026-12-26T05:29:11.390565+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -139,29 +139,29 @@
             "url": "https://finance.yahoo.com/markets/stocks/article/my-christmas-message-to-investors-jensen-huang-isnt-your-investment-strategy-140000647.html"
           },
           {
-            "title": "The VIX Just Fell 59% in Five Weeks, the Biggest Five-Week Drop on Weekly Closes Since 1990",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/25/the-vix-just-fell-59-in-five-weeks-the-biggest-five-week-drop-on-weekly-closes-since-1990/"
-          },
-          {
-            "title": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History",
+            "title": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/25/prediction-nvidia-stock-will-make-this-move-after-its-next-earnings-report-according-to-history/"
+            "url": "https://www.fool.com/investing/2026/12/25/corning-hasn-t-raised-its-dividend-since-2023-here-s-what-i-expect-in-2027/"
           },
           {
-            "title": "Should You Buy Amazon Stock After U.S. Retailers' Fastest Holiday Sales Growth Since 2022?",
+            "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/25/should-you-buy-amazon-stock-after-u-s-retailers-fastest-holiday-sales-growth-since-2022/"
+            "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
           },
           {
-            "title": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report",
-            "publisher": "Simply Wall St.",
-            "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-watch-200945838.html"
-          },
-          {
-            "title": "Protecting Yourself From Financial Scams This Holiday Season",
+            "title": "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/retirement/2026/12/25/protecting-yourself-from-financial-scams-this-holiday-season/"
+            "url": "https://www.fool.com/investing/2026/12/25/if-wall-streets-most-bullish-analyst-is-right-nvidia-will-be-an-8-4-trillion-company-by-the-end-of-2027/"
+          },
+          {
+            "title": "Could Investing $300 a Month in SpaceX Help You Retire a Millionaire?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/25/could-investing-usd300-a-month-in-spacex-help-you-retire-a-millionaire/"
+          },
+          {
+            "title": "Here's What $10,000 in NextEra Energy Would Pay You in Dividends in 2027",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/25/heres-what-10000-in-nextera-energy-would-pay-you-in-dividends-in-2027/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -1106,7 +1106,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.24,
+          "low": 171.23,
           "close": 173.51
         },
         {
@@ -10582,6 +10582,21 @@
         "nextEarnings": "2027-03-03",
         "news": [
           {
+            "title": "2027 Is About to Be a Banner Year for Broadcom. The Time to Buy Is Now.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/25/2027-is-about-to-be-a-banner-year-for-broadcom-the-time-to-buy-is-now/"
+          },
+          {
+            "title": "How Investors Are Reacting To Broadcom (AVGO) AI Chip Growth",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/technology/ai/articles/investors-reacting-broadcom-avgo-ai-230904051.html"
+          },
+          {
+            "title": "Should AI Chip Growth Require Action From Broadcom (AVGO) Investors?",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/technology/ai/articles/ai-chip-growth-require-action-220749950.html"
+          },
+          {
             "title": "The 3 Best Stocks to Buy Before the New Year",
             "publisher": "Motley Fool",
             "url": "https://www.fool.com/investing/2026/12/25/the-3-best-stocks-to-buy-before-the-new-year/"
@@ -10595,21 +10610,6 @@
             "title": "Buy Broadcom at $398: Why Michael Burry’s Value Math Matters More Than Today’s Multiple",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/25/buy-broadcom-at-398-why-michael-burrys-value-math-matters-more-than-todays-multiple/"
-          },
-          {
-            "title": "Broadcom Just Gained 32% in a Month: Take Profits, or Buy More?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/broadcom-just-gained-32-in-a-month-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261225-9r4r34w9"
-          },
-          {
-            "title": "‘We’re Essentially Going to Be Renting the Product,’ Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/25/were-essentially-going-to-be-renting-the-product-says-jensen-huang-nvidia-is-up-15-in-a-week-heres-what-it-means-for-a-65-year-old-with-150000-in-nvda/"
-          },
-          {
-            "title": "Marvell Is Up 89% in 2026 Yet Half Off Its High. Jim Cramer Says “Buy Half a Position Right Here”",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/marvell-is-up-89-in-2026-yet-half-off-its-high-jim-cramer-says-buy-half-a-position-right-here?ref=yahoofinance&tlnk=yf-261225-gx7f924p"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -11582,7 +11582,7 @@
           "date": "2026-02-10",
           "open": 344.93,
           "high": 345.47,
-          "low": 337.36,
+          "low": 337.35,
           "close": 337.95
         },
         {
@@ -11996,7 +11996,7 @@
           "open": 433.28,
           "high": 435.39,
           "low": 415.6,
-          "close": 423.21
+          "close": 423.22
         },
         {
           "date": "2026-05-07",
@@ -12008,7 +12008,7 @@
         {
           "date": "2026-05-08",
           "open": 417.6,
-          "high": 432.73,
+          "high": 432.72,
           "low": 411.83,
           "close": 427.75
         },
@@ -13217,14 +13217,14 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
+            "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
+          },
+          {
             "title": "Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership?",
             "publisher": "Simply Wall St.",
             "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-fully-valued-following-190740239.html"
-          },
-          {
-            "title": "Opinion: AI’s Capex Boom Will Probably “Crest” by End of 2027, per Gary Gensler. That’s a Warning for Nvidia Holders",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/opinion-ais-capex-boom-will-probably-crest-by-end-of-2027-per-gary-gensler-thats-a-warning-for-nvidia-holders?ref=yahoofinance&tlnk=yf-261225-m3rw5mf8"
           },
           {
             "title": "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More",
@@ -15852,9 +15852,24 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
-            "title": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia",
+            "title": "Apple shoppers face a surprising deadline after Christmas",
+            "publisher": "TheStreet",
+            "url": "https://www.thestreet.com/technology/apple-shoppers-face-a-surprising-deadline-after-christmas"
+          },
+          {
+            "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/25/the-best-4-stocks-to-own-for-2027-that-aren-t-nvidia/"
+            "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
+          },
+          {
+            "title": "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26%",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/25/billionaire-george-soros-fund-increased-its-stake-in-one-magnificent-seven-stock-by-596-while-cutting-another-by-26/"
+          },
+          {
+            "title": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/25/every-sp-500-sector-is-up-this-quarter-except-tech-and-its-dragging-the-whole-market-down/"
           },
           {
             "title": "Elon Musk Tops The List Of CEOs Companies Can Least Afford To Lose. Here Are The Others.",
@@ -15865,21 +15880,6 @@
             "title": "This Week In Cloud AI - Securing AI: CoreWeave Partners With Bastille For Data Protection",
             "publisher": "Simply Wall St.",
             "url": "https://finance.yahoo.com/technology/ai/articles/week-cloud-ai-securing-ai-123748440.html"
-          },
-          {
-            "title": "Tech Tops 40% of the Market, Craig Johnson Says. That’s “Only Happened One Other Time.” Nvidia and Apple Should Worry",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/tech-tops-40-of-the-market-craig-johnson-says-thats-only-happened-one-other-time-nvidia-and-apple-should-worry?ref=yahoofinance&tlnk=yf-261225-4g248pfc"
-          },
-          {
-            "title": "Apple Could “Become the Kings of Local AI,” Says Hugging Face’s CEO. That’s Why It Can Skip the Capex Race",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/apple-could-become-the-kings-of-local-ai-says-hugging-faces-ceo-thats-why-it-can-skip-the-capex-race?ref=yahoofinance&tlnk=yf-261225-mjhcp799"
-          },
-          {
-            "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-            "publisher": "International Business Times",
-            "url": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18487,6 +18487,26 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
+            "title": "Tesla (TSLA) Could Top 500,000 Deliveries In Q4 2026",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-could-top-500-030825077.html"
+          },
+          {
+            "title": "Lucid sends Elon Musk a 35,000-car message",
+            "publisher": "TheStreet",
+            "url": "https://www.thestreet.com/automotive/lucid-scaling-robotaxi-faster-sends-elon-musk-tesla-message"
+          },
+          {
+            "title": "Elon Musk's Net Worth Nears $1 Trillion Again as Investors Move Past the Tesla and SpaceX Merger",
+            "publisher": "Benzinga",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musks-net-worth-nears-023007112.html"
+          },
+          {
+            "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
+          },
+          {
             "title": "Tesla's new $29,990 car comes with an expensive catch",
             "publisher": "TheStreet",
             "url": "https://www.thestreet.com/automotive/tesla-29990-cybercab-monthly-subscription-cost-geographic-restrictions"
@@ -18495,26 +18515,6 @@
             "title": "‘Tesla FSD Is Mindblowing,’ Says Elon Musk, Who Also Floated 200 MPGe for Cybercab. Tesla Has Jumped 8% in a Week",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/25/tesla-fsd-is-mindblowing-says-elon-musk-who-also-floated-200-mpge-for-cybercab-tesla-has-jumped-8-in-a-week/"
-          },
-          {
-            "title": "GM Is About to Beat Tesla Stock Two Years in a Row for the First Time Since Its 2010 IPO",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/25/gm-is-about-to-beat-tesla-stock-two-years-in-a-row-for-the-first-time-since-its-2010-ipo/"
-          },
-          {
-            "title": "Tesla Has a 2027 SpaceX Shot—Dan Ives Explains the Math",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/25/tesla-has-a-2027-spacex-shot-dan-ives-explains-the-math/"
-          },
-          {
-            "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-            "publisher": "International Business Times",
-            "url": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217"
-          },
-          {
-            "title": "Tesla “Has Not Assumed Product Liability” for Privately Owned Cybercabs, per Jim Chanos. So Who Pays When One Crashes?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/tesla-has-not-assumed-product-liability-for-privately-owned-cybercabs-per-jim-chanos-so-who-pays-when-one-crashes?ref=yahoofinance&tlnk=yf-261225-mww66473"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
