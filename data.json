@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-27T05:32:03.972238+00:00",
+  "updatedAt": "2026-12-27T20:58:17.610863+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-27T05:32:03.972248+00:00",
+    "updatedAt": "2026-12-27T20:58:17.610870+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -27,8 +27,8 @@
     {
       "symbol": "GC=F",
       "name": "Altın",
-      "price": 3646.7,
-      "return1YPct": -16.04
+      "price": 3651.5,
+      "return1YPct": -15.93
     },
     {
       "symbol": "^TNX",
@@ -39,8 +39,8 @@
     {
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
-      "price": 51.61,
-      "return1YPct": 20.43
+      "price": 51.6,
+      "return1YPct": 20.41
     }
   ],
   "stocks": [
@@ -134,34 +134,34 @@
         "nextEarnings": "2027-02-24",
         "news": [
           {
-            "title": "Nvidia's Highest and Lowest 2027 Price Targets Are $220 Apart. Here's Where I Land.",
+            "title": "Prediction: $5,000 Invested in Nvidia Will Be Worth This Much by 2030",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/27/nvidia-s-highest-and-lowest-2027-price-targets-are-usd220-apart-here-s-where-i-land/"
+            "url": "https://www.fool.com/investing/2026/12/27/prediction-usd5-000-invested-in-nvidia-will-be-worth-this-much-by-2030/"
           },
           {
-            "title": "Trump Defends Backing Jensen Huang: “I Don’t Want to Preside Over a Depression.” Is Nvidia Too Big to Fail?",
+            "title": "Prediction: These 2 Biotech Stocks Will Deliver Market-Beating Returns Over the Next 5 Years",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/27/prediction-these-2-biotech-stocks-will-deliver-market-beating-returns-over-the-next-5-years/"
+          },
+          {
+            "title": "I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Anthropic in 2027?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/27/i-own-alphabet-stock-do-i-really-need-to-buy-spacex-and-anthropic-in-2027/"
+          },
+          {
+            "title": "SK Hynix Has Begun Mass Production of HBM4E, Before Samsung’s Reported March Start. So Where Does That Leave Micron?",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/trump-defends-backing-jensen-huang-i-dont-want-to-preside-over-a-depression-is-nvidia-too-big-to-fail?ref=yahoofinance&tlnk=yf-261227-ff7c95pj"
+            "url": "https://www.tikr.com/blog/sk-hynix-has-begun-mass-production-of-hbm4e-before-samsungs-reported-march-start-so-where-does-that-leave-micron?ref=yahoofinance&tlnk=yf-261227-746q6px5"
           },
           {
-            "title": "Taiwan's Taiex forecast to reach 50,000 points in 2027",
-            "publisher": "IntelliNews",
-            "url": "http://www.intellinews.com/taiwans-taiex-forecast-to-reach-50000-points-in-2027/"
+            "title": "Jensen Huang Maps Nvidia's 2027 Vision With Space Computing Amid 'Personal Failings' in Holiday Memo, Backs 'Open' and Safe AI",
+            "publisher": "Benzinga",
+            "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-maps-nvidias-2027-193005271.html"
           },
           {
-            "title": "After Its Big IPO, Is SpaceX Set Up for a Big 2027?",
+            "title": "2 ETFs I'm Buying in 2027 and Holding Forever",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/after-its-big-ipo-is-spacex-set-up-for-a-big-2027/"
-          },
-          {
-            "title": "SoftBank's $500B Ohio plan has a money problem",
-            "publisher": "TheStreet",
-            "url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap"
-          },
-          {
-            "title": "Cathie Wood Just Sold Nvidia Stock and Bought Archer Aviation. Should Investors Follow Suit for 2027?",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/cathie-wood-just-sold-nvidia-stock-and-bought-archer-aviation-should-investors-follow-suit-for-2027/"
+            "url": "https://www.fool.com/investing/2026/12/27/2-etfs-i-m-buying-in-2027-and-holding-forever/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -2769,6 +2769,21 @@
         "nextEarnings": "2027-03-11",
         "news": [
           {
+            "title": "Is SoftBank Group (TSE:9984) Still Trading At A Discount Or Is Its AI Story Priced In?",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/softbank-group-tse-9984-still-200701329.html"
+          },
+          {
+            "title": "AI debt insurance surges to record level",
+            "publisher": "Financial Times",
+            "url": "https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html"
+          },
+          {
+            "title": "Arthur Hayes Says An Oracle Or SoftBank Bankruptcy Would Signal The AI Bubble Has Popped — He'd Bet On Crypto And Gold For 5x Returns",
+            "publisher": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/markets/equity/arthur-hayes-says-an-oracle-or-soft-bank-bankruptcy-would-signal-the-ai-bubble-has-popped-he-d-bet-on-crypto-and-gold-for-5x-returns/cNdAaFlRaBp"
+          },
+          {
             "title": "Micron’s “Great Earnings” Went Unrewarded Under AI Spending “Scrutiny.” Oracle’s 24% Week Says Memory Is the Real Worry",
             "publisher": "TIKR",
             "url": "https://www.tikr.com/blog/microns-great-earnings-went-unrewarded-under-ai-spending-scrutiny-oracles-24-week-says-memory-is-the-real-worry?ref=yahoofinance&tlnk=yf-261226-9fh9qr69"
@@ -2782,21 +2797,6 @@
             "title": "Apple Made Twice as Much Free Cash Flow as Microsoft, Meta, Alphabet and Amazon Combined",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/26/apple-made-twice-as-much-free-cash-flow-as-microsoft-meta-alphabet-and-amazon-combined/"
-          },
-          {
-            "title": "CoreWeave Has a $132 Billion Revenue Backlog. How Much Could That Be Worth to Investors?",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/26/coreweave-has-a-132-billion-revenue-backlog-how-much-could-that-be-worth-to-investors/"
-          },
-          {
-            "title": "Oracle’s Cash Burn Ends Within “Another 10 Months,” per Jim Lebenthal. Michael Burry Thinks It Could Fail. Who’s Right?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/oracles-cash-burn-ends-within-another-10-months-per-jim-lebenthal-michael-burry-thinks-it-could-fail-whos-right?ref=yahoofinance&tlnk=yf-261226-27j3r9v7"
-          },
-          {
-            "title": "What Is Oracle (ORCL) Risking As Gulf Attacks And Export Curbs Hit AI Plans?",
-            "publisher": "Simply Wall St.",
-            "url": "https://finance.yahoo.com/technology/ai/articles/oracle-orcl-risking-gulf-attacks-140615633.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ORCL"
@@ -3608,7 +3608,7 @@
           "date": "2026-01-07",
           "open": 192.72,
           "high": 193.09,
-          "low": 189.46,
+          "low": 189.47,
           "close": 190.29
         },
         {
@@ -5404,6 +5404,21 @@
         "nextEarnings": "2027-02-25",
         "news": [
           {
+            "title": "“At Least Four Neocloud Acquisitions” Are Coming in 2027, per SemiAnalysis. So Where Does That Leave Nebius and IREN?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/at-least-four-neocloud-acquisitions-are-coming-in-2027-per-semianalysis-so-where-does-that-leave-nebius-and-iren?ref=yahoofinance&tlnk=yf-261227-j66cf33r"
+          },
+          {
+            "title": "Jim Chanos Asks Why Any “AI Business Wholly-Dependent” on Nvidia Should Trade Above It. That’s Bad News for CoreWeave",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/jim-chanos-asks-why-any-ai-business-wholly-dependent-on-nvidia-should-trade-above-it-thats-bad-news-for-coreweave?ref=yahoofinance&tlnk=yf-261227-hv48xj68"
+          },
+          {
+            "title": "Why Nebius Stock Is Likely to Struggle in 2027",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/27/why-nebius-stock-is-likely-to-struggle-in-2027/"
+          },
+          {
             "title": "Long or Short, CoreWeave’s Leveraged ETFs Crushed Everyone Who Held Them All of 2026",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/26/long-or-short-coreweaves-leveraged-etfs-crushed-everyone-who-held-them-all-of-2026/"
@@ -5417,21 +5432,6 @@
             "title": "Super Micro Wants Permission to Issue More Than Double Its Share Count",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/26/super-micro-wants-permission-to-issue-more-than-double-its-share-count/"
-          },
-          {
-            "title": "Bradley Tusk Wants Jensen Huang to Step Aside. Is Nvidia’s Discount the Price of Keeping Him?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/bradley-tusk-wants-jensen-huang-to-step-aside-is-nvidias-discount-the-price-of-keeping-him?ref=yahoofinance&tlnk=yf-261226-3fw37w46"
-          },
-          {
-            "title": "Oracle Is Down 38% This Year While Michael Burry Issues a ‘Could Fail’ Warning. What Would It Take to Get ORCL Stock Back to $150?",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/25/oracle-is-down-38-this-year-while-michael-burry-issues-a-could-fail-warning-what-would-it-take-to-get-orcl-stock-back-to-150/"
-          },
-          {
-            "title": "CoreWeave Is Down Over 20% in 2026. Is It a Buy for 2027 or a Value Trap?",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/25/coreweave-is-down-over-20-in-2026-is-it-a-buy-for-2027-or-a-value-trap/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=CRWV"
@@ -10582,34 +10582,34 @@
         "nextEarnings": "2027-03-03",
         "news": [
           {
-            "title": "Taiwan Semiconductor (TSMC) Makes Chips for Nvidia, AMD, Apple, and Broadcom. Here's Why That's a Superpower.",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/taiwan-semiconductor-tsmc-makes-chips-for-nvidia-amd-apple-and-broadcom-here-s-why-that-s-a-superpower/"
+            "title": "AI debt insurance surges to record level",
+            "publisher": "Financial Times",
+            "url": "https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html"
           },
           {
-            "title": "Broadcom's Dividend Keeps Growing. Is It the Best AI Income Stock?",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/broadcoms-dividend-keeps-growing-is-it-the-best-ai-income-stock/"
+            "title": "Not Apple. Not Nvidia. This Could Be 2027’s Biggest Stock Winner",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/27/not-apple-not-nvidia-this-could-be-2027s-biggest-stock-winner/"
           },
           {
-            "title": "Opinion: Semis Are “the Area That Could See More Buybacks” This Year. Nvidia and Broadcom Holders Should Collect",
+            "title": "Microsoft, Nvidia And 4 Giants Earn $470 Billion More",
+            "publisher": "Trefis",
+            "url": "https://www.trefis.com/stock/msft/articles/638683/microsoft-nvidia-and-4-giants-earn-470-billion-more/2026-12-27"
+          },
+          {
+            "title": "Broadcom Stock and 2 AI Chip Picks Riding The Next Hardware Buildout",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-stock-2-ai-chip-150837510.html"
+          },
+          {
+            "title": "Burry Just Bought Broadcom, Calling It a “Natural Winner.” Its $43 Billion Backstop Is the Catch",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/opinion-semis-are-the-area-that-could-see-more-buybacks-this-year-nvidia-and-broadcom-holders-should-collect?ref=yahoofinance&tlnk=yf-261226-wc7j4496"
+            "url": "https://www.tikr.com/blog/burry-just-bought-broadcom-calling-it-a-natural-winner-its-43-billion-backstop-is-the-catch?ref=yahoofinance&tlnk=yf-261227-q8hj5vvj"
           },
           {
-            "title": "If Anthropic and Broadcom Are Both Worth $2 Trillion, Alphabet Stock Is a Screaming Buy",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/if-anthropic-broadcom-both-worth-usd2-trillion-alphabet-stock-is-screaming-buy/"
-          },
-          {
-            "title": "Michael Burry Warns Netflix Could Make A 'Big Dumb Deal' After Warner Bros Discovery Setback — Turns Bullish On Broadcom",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-warns-netflix-big-dumb-deal-warner-bros-setback-bullish-broadcom/cNd8Ck4RaB4"
-          },
-          {
-            "title": "Opinion: Chip Stocks Are “Way Oversold” Against the AI Build-Out, per Dan Ives. Time to Buy Nvidia?",
+            "title": "Alphabet Burned $9.1 Billion in Q3. February’s Report Has to Show What the 2027 Bill Buys",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/opinion-chip-stocks-are-way-oversold-against-the-ai-build-out-per-dan-niles-time-to-buy-nvidia?ref=yahoofinance&tlnk=yf-261226-3h9pv462"
+            "url": "https://www.tikr.com/blog/alphabet-burned-9-1-billion-in-q3-februarys-report-has-to-show-what-the-2027-bill-buys?ref=yahoofinance&tlnk=yf-261227-j9h7wvc6"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -12008,7 +12008,7 @@
         {
           "date": "2026-05-08",
           "open": 417.6,
-          "high": 432.73,
+          "high": 432.72,
           "low": 411.83,
           "close": 427.75
         },
@@ -13135,7 +13135,7 @@
       "price": 466.63,
       "changePct": 1.4,
       "pe": 24.35,
-      "forwardPe": 19.26,
+      "forwardPe": 19.22,
       "pb": 7.37,
       "evEbitda": 17.18,
       "roePct": 34.22,
@@ -13217,34 +13217,34 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/meet-unstoppable-vanguard-etf-with-56-9-portfolio-parked-magnificent-seven-stocks/"
+            "title": "Microsoft Is Down 1.3% in 2026 Despite 48% Azure Growth. January’s Report Must Show Capex Pays",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/microsoft-is-down-1-3-in-2026-despite-48-azure-growth-januarys-report-must-show-capex-pays?ref=yahoofinance&tlnk=yf-261227-phcghv3f"
           },
           {
-            "title": "He Swears He’ll Never Give an AI Company a Dime. His $900,000 401(k) Just Bought One Without Asking Him, and the Wrong Way Out Comes With a $120,600 Tax Bill",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/personal-finance/2026/12/26/he-swears-hell-never-give-an-ai-company-a-dime-his-900000-401k-just-bought-one-without-asking-him/"
+            "title": "Vodafone cyber attack: What to do if your personal data is stolen by hackers",
+            "publisher": "The Independent",
+            "url": "https://www.independent.co.uk/tech/vodafone-cyber-attack-data-breach-email-b3108844.html"
           },
           {
-            "title": "SCHD Doesn’t Own Apple or Nvidia. Fidelity’s High Dividend ETF Owns Both, Yields About 3% and Has Averaged Nearly 13% a Year Since 2016",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/etf/2026/12/26/schd-doesnt-own-apple-or-nvidia-fidelitys-high-dividend-etf-owns-both-yields-about-3-and-has-averaged-nearly-13-a-year-since-2016/"
+            "title": "“It’s Time to Move On” From the Magnificent 7, per Steve Sosnick. So Where Does That Leave Nvidia?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/its-time-to-move-on-from-the-magnificent-7-per-steve-sosnick-so-where-does-that-leave-nvidia?ref=yahoofinance&tlnk=yf-261227-2hhx4j86"
           },
           {
-            "title": "Paychex (PAYX) Brings WISE Workforce Intelligence Into More Everyday AI Tools",
-            "publisher": "Simply Wall St.",
-            "url": "https://finance.yahoo.com/technology/ai/articles/paychex-payx-brings-wise-workforce-170855207.html"
+            "title": "Jim Cramer: “The Domestic Users of Semiconductors Are the Winners.” That’s Good News for Meta and Microsoft",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/jim-cramer-the-domestic-users-of-semiconductors-are-the-winners-thats-good-news-for-meta-and-microsoft?ref=yahoofinance&tlnk=yf-261227-v5x2xhcg"
           },
           {
-            "title": "Seagate Could Be Sitting on a Major Opportunity as AI Drives Demand for Data Storage",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/26/seagate-could-be-sitting-on-a-major-opportunity-as-ai-drives-demand-for-data-storage/"
+            "title": "Microsoft, Nvidia And 4 Giants Earn $470 Billion More",
+            "publisher": "Trefis",
+            "url": "https://www.trefis.com/stock/msft/articles/638683/microsoft-nvidia-and-4-giants-earn-470-billion-more/2026-12-27"
           },
           {
-            "title": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/26/the-calculator-company-is-beating-every-magnificent-seven-stock-in-2026/"
+            "title": "AWS Is Growing 39% and Amazon Is Up 21.1% in 2026. Free Cash Flow Is Going the Other Way",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/aws-is-growing-39-and-amazon-is-up-21-1-in-2026-free-cash-flow-is-going-the-other-way?ref=yahoofinance&tlnk=yf-261227-wfwjx6cm"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -15852,34 +15852,34 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
-            "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html"
-          },
-          {
-            "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
+            "title": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/meet-unstoppable-vanguard-etf-with-56-9-portfolio-parked-magnificent-seven-stocks/"
+            "url": "https://www.fool.com/investing/2026/12/27/3-stocks-i-d-be-comfortable-holding-forever-starting-with-berkshire-hathaway/"
           },
           {
-            "title": "Taiwan Semiconductor (TSMC) Makes Chips for Nvidia, AMD, Apple, and Broadcom. Here's Why That's a Superpower.",
+            "title": "Where Will Micron Stock Be in 5 Years?",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/taiwan-semiconductor-tsmc-makes-chips-for-nvidia-amd-apple-and-broadcom-here-s-why-that-s-a-superpower/"
+            "url": "https://www.fool.com/investing/2026/12/27/where-will-micron-stock-be-in-5-years/"
           },
           {
-            "title": "SCHD Doesn’t Own Apple or Nvidia. Fidelity’s High Dividend ETF Owns Both, Yields About 3% and Has Averaged Nearly 13% a Year Since 2016",
+            "title": "The Best \"Magnificent Seven\" Stocks to Buy With $1,000 Right Now",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/27/the-best-magnificent-seven-stocks-to-buy-with-1000-right-now/"
+          },
+          {
+            "title": "Apple Is Up 27.5% in 2026. Its January Report Must Show the Memory Squeeze Is Peaking",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/apple-is-up-27-5-in-2026-its-january-report-must-show-the-memory-squeeze-is-peaking?ref=yahoofinance&tlnk=yf-261227-2f3gfjrr"
+          },
+          {
+            "title": "“It’s Time to Move On” From the Magnificent 7, per Steve Sosnick. So Where Does That Leave Nvidia?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/its-time-to-move-on-from-the-magnificent-7-per-steve-sosnick-so-where-does-that-leave-nvidia?ref=yahoofinance&tlnk=yf-261227-2hhx4j86"
+          },
+          {
+            "title": "Not Apple. Not Nvidia. This Could Be 2027’s Biggest Stock Winner",
             "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/etf/2026/12/26/schd-doesnt-own-apple-or-nvidia-fidelitys-high-dividend-etf-owns-both-yields-about-3-and-has-averaged-nearly-13-a-year-since-2016/"
-          },
-          {
-            "title": "Alphabet vs. Apple: Which Warren Buffett Stock Is the Better Buy for 2027?",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/alphabet-vs-apple-which-warren-buffett-stock-is-the-better-buy-for-2027/"
-          },
-          {
-            "title": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/26/the-calculator-company-is-beating-every-magnificent-seven-stock-in-2026/"
+            "url": "https://247wallst.com/investing/2026/12/27/not-apple-not-nvidia-this-could-be-2027s-biggest-stock-winner/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18404,8 +18404,8 @@
       "currency": "USD",
       "price": 393.52,
       "changePct": -0.13,
-      "pe": 432.44,
-      "forwardPe": 182.16,
+      "pe": 437.24,
+      "forwardPe": 181.77,
       "pb": 17.42,
       "evEbitda": 149.31,
       "roePct": 3.84,
@@ -18487,34 +18487,34 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "America Got Left Behind on EV Tech",
-            "publisher": "The Hustle",
-            "url": "https://thehustle.videonest.co/videos/1786838/america-got-left-behind-on-ev-tech-EUo7UiIXHr"
-          },
-          {
-            "title": "Meet the Unstoppable Vanguard ETF With 56.9% of Its Portfolio Parked in the \"Magnificent Seven\" Stocks",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/26/meet-unstoppable-vanguard-etf-with-56-9-portfolio-parked-magnificent-seven-stocks/"
-          },
-          {
-            "title": "Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway",
-            "publisher": "Benzinga",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-elon-musk-213005706.html"
-          },
-          {
-            "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
-            "publisher": "Washington Post",
-            "url": "https://washingtonpost.com/technology/2026/12/22/elon-musk-is-ready-transform-trucking-will-it-work/"
-          },
-          {
-            "title": "Tesla Got a Cybercab “Out to a Regular Person Before 2027,” and Bears Lost a Talking Point",
+            "title": "Tesla Sold Its First Cybercab for $29,990. Now January 2 Deliveries Have to Clear 477,000",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/tesla-got-a-cybercab-out-to-a-regular-person-before-2027-and-bears-lost-a-talking-point?ref=yahoofinance&tlnk=yf-261226-wpf4m6gv"
+            "url": "https://www.tikr.com/blog/tesla-sold-its-first-cybercab-for-29990-now-january-2-deliveries-have-to-clear-477000?ref=yahoofinance&tlnk=yf-261227-386gqwwf"
           },
           {
-            "title": "Robotaxis Will Need a 'Major Real Estate Build-Out,' Uber's President Says. Few Manhattan Sites Could Charge 500 at Once",
-            "publisher": "Benzinga",
-            "url": "https://finance.yahoo.com/real-estate/articles/robotaxis-major-real-estate-build-170006326.html"
+            "title": "Wall Street Billionaire Sees 25x Upside for SpaceX Stock",
+            "publisher": "BeInCrypto",
+            "url": "https://beincrypto.com/ron-baron-spacex-stock-25x-upside/?utm_source=yahoo&utm_medium=syndication"
+          },
+          {
+            "title": "Trump’s Energy Department Moves to Block Risky Foreign Grid Batteries and Inverters. That’s Good News for Tesla and GE Vernova",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/trumps-energy-department-moves-to-block-risky-foreign-grid-batteries-and-inverters-thats-good-news-for-tesla-and-ge-vernova?ref=yahoofinance&tlnk=yf-261227-hwh8w9h8"
+          },
+          {
+            "title": "Waymo Pays a “Massive 100%+ Tariff” on Its Chinese-Built Cars, per Jason Calacanis. That Widens Tesla’s Cost Lead",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/waymo-pays-a-massive-100-tariff-on-its-chinese-built-cars-per-jason-calacanis-that-widens-teslas-cost-lead?ref=yahoofinance&tlnk=yf-261227-cfx6688w"
+          },
+          {
+            "title": "Tesla, Uber And Lyft’s Robotaxis Could Leave You Stuck In More Traffic — Why ARK Invest Sees Elon Musk’s Tunnels Winning",
+            "publisher": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/markets/equity/tesla-uber-lyft-robotaxi-traffic-overcrowding-ark-elon-musk-boring-company/cNdAJMHRaBn"
+          },
+          {
+            "title": "Tesla Stock And 2 China Exposed Shares Worth A Closer Look",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-2-china-exposed-050954823.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -26229,7 +26229,7 @@
       "currency": "TRY",
       "price": 345.25,
       "changePct": -0.86,
-      "pe": 5.16,
+      "pe": 5.15,
       "forwardPe": 16.65,
       "pb": 1.27,
       "evEbitda": 2.65,
@@ -28808,7 +28808,7 @@
       "currency": "TRY",
       "price": 364.25,
       "changePct": -0.27,
-      "pe": 36.53,
+      "pe": 37.09,
       "forwardPe": 17.46,
       "pb": 4.96,
       "evEbitda": 30.25,
