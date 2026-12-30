@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T05:42:06.345193+00:00",
+  "updatedAt": "2026-12-30T21:07:09.562693+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-30T05:42:06.345213+00:00",
+    "updatedAt": "2026-12-30T21:07:09.562712+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -15,20 +15,20 @@
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7393.4,
-      "return1YPct": 7.21
+      "price": 7331.44,
+      "return1YPct": 7.1
     },
     {
       "symbol": "^IXIC",
       "name": "NASDAQ",
-      "price": 24936.33,
-      "return1YPct": 6.48
+      "price": 24729.82,
+      "return1YPct": 6.4
     },
     {
       "symbol": "GC=F",
       "name": "Altın",
-      "price": 3574.9,
-      "return1YPct": -18.5
+      "price": 3532.4,
+      "return1YPct": -19.47
     },
     {
       "symbol": "^TNX",
@@ -40,7 +40,7 @@
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
       "price": 51.7,
-      "return1YPct": 20.4
+      "return1YPct": 20.41
     }
   ],
   "stocks": [
@@ -49,11 +49,11 @@
       "yfSymbol": "NVDA",
       "market": "US",
       "currency": "USD",
-      "price": 140.11,
-      "changePct": -1.23,
-      "pe": 15.05,
-      "forwardPe": 8.42,
-      "pb": 12.64,
+      "price": 136.67,
+      "changePct": -2.46,
+      "pe": 14.68,
+      "forwardPe": 8.21,
+      "pb": 12.33,
       "evEbitda": 13.67,
       "roePct": 117.36,
       "operatingMarginPct": 66.08,
@@ -63,7 +63,7 @@
       "payoutRatio": 5.59,
       "expectations": {
         "targetLow": 135.0,
-        "targetMean": 233.3939,
+        "targetMean": 231.90237,
         "targetHigh": 360.0,
         "targetMedian": 230.0,
         "analystCount": 59,
@@ -115,7 +115,7 @@
             "period": "0y",
             "current": 9.65313,
             "d7": 9.64922,
-            "d30": 9.65289,
+            "d30": 9.65616,
             "d60": 9.31242,
             "d90": 9.30713
           },
@@ -123,7 +123,7 @@
             "period": "+1y",
             "current": 16.64063,
             "d7": 16.62243,
-            "d30": 16.68292,
+            "d30": 16.68438,
             "d60": 15.9146,
             "d90": 15.68263
           }
@@ -134,34 +134,34 @@
         "nextEarnings": "2027-02-24",
         "news": [
           {
-            "title": "Google's Gemini breach: Can AI labs protect their most valuable asset?",
+            "title": "In a record year for inflows, who were 2026's biggest ETF winners?",
             "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/googles-gemini-breach-can-ai-labs-protect-their-most-valuable-asset-221431581.html"
+            "url": "https://finance.yahoo.com/video/in-a-record-year-for-inflows-who-were-2026s-biggest-etf-winners-142053913.html"
           },
           {
-            "title": "New Year's investing resolutions, OpenAI revenue problems, and Disney's healthcare cuts",
+            "title": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
             "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/new-years-investing-resolutions-openai-revenue-problems-and-disneys-healthcare-cuts-184446786.html"
+            "url": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
           },
           {
-            "title": "What should your New Year's investing resolutions be?",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/what-should-your-new-years-investing-resolutions-be-182923186.html"
-          },
-          {
-            "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
+            "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
             "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html"
+            "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
           },
           {
-            "title": "Did Elon Musk just unlock a secret weapon for SpaceX in the AI arms race?",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/did-elon-musk-just-unlock-a-secret-weapon-for-spacex-in-the-ai-arms-race-150534994.html"
+            "title": "The S&P 500 May Have Cooled Off in Recent Months, but One of Warren Buffett's Favorite Market Indicators Is Still Sending an Ominous Warning to Wall Street",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/30/the-s-and-p-500-may-have-cooled-off-in-recent-months-but-one-of-warren-buffett-s-favorite-market-indicators-is-still-sending-an-ominous-warning-to-wall-street/"
           },
           {
-            "title": "Biggest stock winners of 2026, Cuba strikes not moving markets, CXMT removed from blacklist",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/biggest-stock-winners-of-2026-cuba-strikes-not-moving-markets-cxmt-removed-from-blacklist-144055263.html"
+            "title": "Not Nvidia. Not AMD. This Is the AI Computing Stock I'm Eyeing in 2027.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/30/not-nvidia-not-amd-this-is-the-ai-computing-stock-i-m-eyeing-in-2027/"
+          },
+          {
+            "title": "Should You Forget Anthropic and Buy Nvidia Instead?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/30/should-you-forget-anthropic-and-buy-nvidia-instead/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -921,13 +921,6 @@
       },
       "priceHistory": [
         {
-          "date": "2025-12-30",
-          "open": 187.5,
-          "high": 188.25,
-          "low": 186.2,
-          "close": 186.8
-        },
-        {
           "date": "2025-12-31",
           "open": 188.83,
           "high": 189.81,
@@ -1092,7 +1085,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.23,
+          "low": 171.24,
           "close": 173.51
         },
         {
@@ -2676,6 +2669,13 @@
           "high": 143.15,
           "low": 139.33,
           "close": 140.11
+        },
+        {
+          "date": "2026-12-30",
+          "open": 140.39,
+          "high": 140.48,
+          "low": 135.24,
+          "close": 136.67
         }
       ]
     },
@@ -2684,11 +2684,11 @@
       "yfSymbol": "ORCL",
       "market": "US",
       "currency": "USD",
-      "price": 115.26,
-      "changePct": -2.08,
-      "pe": 19.67,
-      "forwardPe": 10.61,
-      "pb": 4.74,
+      "price": 113.4,
+      "changePct": -1.61,
+      "pe": 19.35,
+      "forwardPe": 10.43,
+      "pb": 4.67,
       "evEbitda": 13.12,
       "roePct": 31.64,
       "operatingMarginPct": 35.27,
@@ -2769,34 +2769,34 @@
         "nextEarnings": "2027-03-11",
         "news": [
           {
-            "title": "Can Oracle survive its massive AI bet?",
+            "title": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
             "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/can-oracle-survive-its-massive-ai-bet-184309596.html"
+            "url": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
           },
           {
-            "title": "Oracle Reportedly Seeks $16B Loan To Buy OpenAI’s AI Chips After Saying No More Capital Raises Till 2030 – ORCL Stock Heads For Worst Year Since 2001",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/oracle-reportedly-seeks-16b-loan-to-buy-openais-ai-chips/cNdy8kXRafq"
+            "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
           },
           {
-            "title": "Asia stocks mixed as AI concerns weigh on chipmakers; Fed minutes eyed",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-mixed-ai-concerns-040624658.html"
+            "title": "Oracle Is Down 40% in 2026 While Palantir Is Up 28%: Which Is the Better Buy?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/oracle-is-down-40-in-2026-while-palantir-is-up-28-which-is-the-better-buy?ref=yahoofinance&tlnk=yf-261230-79g655w4"
           },
           {
-            "title": "Oracle seeks to borrow up to $16 bln to buy OpenAI’s chips - The Information",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/technology/ai/articles/oracle-seeks-borrow-16-bln-033612825.html"
+            "title": "Michael Burry Swapped His NVIDIA Calls for Broadcom Last Week. Broadcom Has Climbed 26% in a Month, While NVIDIA Is Falling 3% Today",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/michael-burry-swapped-his-nvidia-calls-for-broadcom-last-week-broadcom-has-climbed-26-in-a-month-while-nvidia-is-falling-3-today/"
           },
           {
-            "title": "Meta Stock, Oracle, and Alphabet Offer New Ways to Play AI Beyond Nvidia",
-            "publisher": "Simply Wall St.",
-            "url": "https://finance.yahoo.com/technology/ai/articles/meta-stock-oracle-alphabet-offer-030848764.html"
+            "title": "AI’s Build-Out Is “a Credit Problem, Not the Underlying Rate Problem.” Oracle and Meta Holders Should Watch Spreads",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/ais-build-out-is-a-credit-problem-not-the-underlying-rate-problem-oracle-and-meta-holders-should-watch-spreads?ref=yahoofinance&tlnk=yf-261230-p8744586"
           },
           {
-            "title": "Oracle Commodity Holding Corp. (TSXV: ORCL) Closes Private Placement for $150,000",
-            "publisher": "CanadianMarkets.news",
-            "url": "https://canadianmarkets.news/oracle-commodity-holding-corp-tsxv-orcl-closes-private-placement-for-150000/"
+            "title": "Sector Update: Tech Stocks Fall Wednesday Afternoon",
+            "publisher": "MT Newswires",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-fall-wednesday-183700935.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ORCL"
@@ -3556,13 +3556,6 @@
       },
       "priceHistory": [
         {
-          "date": "2025-12-30",
-          "open": 193.47,
-          "high": 195.76,
-          "low": 193.13,
-          "close": 194.61
-        },
-        {
           "date": "2025-12-31",
           "open": 193.83,
           "high": 194.6,
@@ -3594,7 +3587,7 @@
           "date": "2026-01-07",
           "open": 192.72,
           "high": 193.09,
-          "low": 189.47,
+          "low": 189.46,
           "close": 190.29
         },
         {
@@ -5311,6 +5304,13 @@
           "high": 118.97,
           "low": 114.79,
           "close": 115.26
+        },
+        {
+          "date": "2026-12-30",
+          "open": 115.98,
+          "high": 117.1,
+          "low": 111.98,
+          "close": 113.4
         }
       ]
     },
@@ -5319,11 +5319,11 @@
       "yfSymbol": "CRWV",
       "market": "US",
       "currency": "USD",
-      "price": 56.46,
-      "changePct": -2.3,
+      "price": 53.82,
+      "changePct": -4.68,
       "pe": null,
-      "forwardPe": -34.78,
-      "pb": 7.77,
+      "forwardPe": -33.16,
+      "pb": 7.41,
       "evEbitda": 17.95,
       "roePct": -63.95,
       "operatingMarginPct": -0.47,
@@ -5404,34 +5404,34 @@
         "nextEarnings": "2027-02-25",
         "news": [
           {
-            "title": "Opinion: Renting Chips Is “Actually Positive for the Nvidia Model,” per Dan Ives. CoreWeave Holders Should Hope He’s Wrong",
+            "title": "AI’s Build-Out Is “a Credit Problem, Not the Underlying Rate Problem.” Oracle and Meta Holders Should Watch Spreads",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/opinion-renting-chips-is-actually-positive-for-the-nvidia-model-per-dan-ives-coreweave-holders-should-hope-hes-wrong?ref=yahoofinance&tlnk=yf-261229-9qj73grj"
+            "url": "https://www.tikr.com/blog/ais-build-out-is-a-credit-problem-not-the-underlying-rate-problem-oracle-and-meta-holders-should-watch-spreads?ref=yahoofinance&tlnk=yf-261230-p8744586"
           },
           {
-            "title": "Can Oracle survive its massive AI bet?",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/can-oracle-survive-its-massive-ai-bet-184309596.html"
-          },
-          {
-            "title": "CoreWeave Stock Wins a Fresh Vote of Confidence from Altimeter",
-            "publisher": "Barchart",
-            "url": "https://www.barchart.com/story/news/9468515/coreweave-stock-wins-a-fresh-vote-of-confidence-from-altimeter"
-          },
-          {
-            "title": "Cathie Wood and Jim Cramer Are Both Buying Anthropic. The Stock Has Soared 69% in a Month. Should You Follow Them In?",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/29/cathie-wood-and-jim-cramer-are-both-buying-anthropic-the-stock-has-soared-69-in-a-month-should-you-follow-them-in/"
-          },
-          {
-            "title": "Neoclouds That Can’t Finance Their Builds Could “Go to Zero.” That’s a Big Risk for CoreWeave",
+            "title": "Oracle Is Down 39.9% in 2026 After a $24.4 Billion Cash Burn: Buy the Dip, or Wait?",
             "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/neoclouds-that-cant-finance-their-builds-could-go-to-zero-thats-a-big-risk-for-coreweave?ref=yahoofinance&tlnk=yf-261229-pv7g79v6"
+            "url": "https://www.tikr.com/blog/oracle-is-down-39-9-in-2026-after-a-24-4-billion-cash-burn-buy-the-dip-or-wait?ref=yahoofinance&tlnk=yf-261230-x888hh7c"
           },
           {
-            "title": "OpenAI Is Reportedly Missing Its Targets, and CoreWeave Stock Shrugged It Off",
+            "title": "Nebius Is Worth $27 Billion and Wants to Spend Up to $45 Billion Next Year. Buy or Sell?",
             "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/29/openai-is-reportedly-missing-its-targets-and-coreweave-stock-shrugged-it-off/"
+            "url": "https://247wallst.com/investing/2026/12/30/nebius-is-worth-27-billion-and-wants-to-spend-up-to-45-billion-next-year-buy-or-sell/"
+          },
+          {
+            "title": "CoreWeave Could Become a Microsoft Takeover Target Near Build Cost. Its $62 Billion of Debt Is the Catch",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/coreweave-could-become-a-microsoft-takeover-target-near-build-cost-its-62-billion-of-debt-is-the-catch?ref=yahoofinance&tlnk=yf-261230-5ghpmqfj"
+          },
+          {
+            "title": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
+            "publisher": "Zacks",
+            "url": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html"
+          },
+          {
+            "title": "Oracle Is Down 54% From Its June High. What Will It Take to Get Back to $250?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/oracle-is-down-54-from-its-june-high-what-will-it-take-to-get-back-to-250?ref=yahoofinance&tlnk=yf-261230-hwjrcvhg"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=CRWV"
@@ -6092,13 +6092,6 @@
         "source": "SEC_EDGAR_FULL"
       },
       "priceHistory": [
-        {
-          "date": "2025-12-30",
-          "open": 74.75,
-          "high": 75.86,
-          "low": 73.65,
-          "close": 73.9
-        },
         {
           "date": "2025-12-31",
           "open": 73.49,
@@ -7848,6 +7841,13 @@
           "high": 60.27,
           "low": 55.91,
           "close": 56.46
+        },
+        {
+          "date": "2026-12-30",
+          "open": 56.63,
+          "high": 57.46,
+          "low": 53.15,
+          "close": 53.82
         }
       ]
     },
@@ -7856,11 +7856,11 @@
       "yfSymbol": "ASTS",
       "market": "US",
       "currency": "USD",
-      "price": 26.47,
-      "changePct": -0.11,
+      "price": 25.19,
+      "changePct": -4.84,
       "pe": null,
-      "forwardPe": -17.44,
-      "pb": 4.61,
+      "forwardPe": -16.6,
+      "pb": 4.39,
       "evEbitda": -20.12,
       "roePct": -43.23,
       "operatingMarginPct": -393.35,
@@ -7941,6 +7941,21 @@
         "nextEarnings": "2027-03-01",
         "news": [
           {
+            "title": "Elon Musk Called AI ‘Labs’ ‘Extremely Pretentious’ This Morning. Now SpaceX Is Sliding 3% on a Report It Used Anthropic’s AI to Train Grok",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/elon-musk-called-ai-labs-extremely-pretentious-this-morning-now-spacex-is-sliding-3-on-a-report-it-used-anthropics-ai-to-train-grok/"
+          },
+          {
+            "title": "AST SpaceMobile Is Down 7% Today and 66% This Year as Its Carrier-Deal Rally Fades. What Will It Take to Get ASTS Stock Back to $30?",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/ast-spacemobile-is-down-7-today-and-66-this-year-as-its-carrier-deal-rally-fades-what-will-it-take-to-get-asts-stock-back-to-30/"
+          },
+          {
+            "title": "A $40 Billion Hedge Fund Has 55% of Its Stock Portfolio in SpaceX. Its Next-Biggest Holding Is Just 3%",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/a-40-billion-hedge-fund-has-55-of-its-stock-portfolio-in-spacex-its-next-biggest-holding-is-just-3?ref=yahoofinance&tlnk=yf-261230-4r79rqv3"
+          },
+          {
             "title": "Kratos vs Rocket Lab: how the two space stocks compare",
             "publisher": "Investing.com",
             "url": "https://finance.yahoo.com/markets/stocks/articles/kratos-vs-rocket-lab-two-211054990.html"
@@ -7954,21 +7969,6 @@
             "title": "Why Is AST SpaceMobile (ASTS) Central To A New Push To End Dead Zones?",
             "publisher": "Simply Wall St.",
             "url": "https://finance.yahoo.com/technology/articles/why-ast-spacemobile-asts-central-180606924.html"
-          },
-          {
-            "title": "Jim Cramer’s Trust Bought SpaceX This Week, Calling It ‘Small but to Build.’ The Stock Has Gained 15% in a Month After Starship’s First Full Catch",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/29/jim-cramers-trust-bought-spacex-this-week-calling-it-small-but-to-build-the-stock-has-gained-15-in-a-month-after-starships-first-full-catch/"
-          },
-          {
-            "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
-            "publisher": "Zacks",
-            "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html"
-          },
-          {
-            "title": "AST SpaceMobile Holders Could Lose More In A Sell-Off",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/asts/articles/639693/ast-spacemobile-holders-could-lose-more-in-a-sell-off/2026-12-29"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ASTS"
@@ -8727,13 +8727,6 @@
         "source": "SEC_EDGAR_FULL"
       },
       "priceHistory": [
-        {
-          "date": "2025-12-30",
-          "open": 72.36,
-          "high": 78.35,
-          "low": 72.04,
-          "close": 74.68
-        },
         {
           "date": "2025-12-31",
           "open": 75.0,
@@ -10483,6 +10476,13 @@
           "high": 28.36,
           "low": 26.14,
           "close": 26.47
+        },
+        {
+          "date": "2026-12-30",
+          "open": 26.16,
+          "high": 26.32,
+          "low": 24.16,
+          "close": 25.19
         }
       ]
     },
@@ -10491,11 +10491,11 @@
       "yfSymbol": "AVGO",
       "market": "US",
       "currency": "USD",
-      "price": 397.98,
-      "changePct": -1.52,
-      "pe": 42.75,
-      "forwardPe": 12.92,
-      "pb": 16.93,
+      "price": 393.69,
+      "changePct": -1.08,
+      "pe": 42.29,
+      "forwardPe": 12.78,
+      "pb": 16.74,
       "evEbitda": 30.25,
       "roePct": 46.92,
       "operatingMarginPct": 51.74,
@@ -10582,34 +10582,34 @@
         "nextEarnings": "2027-03-03",
         "news": [
           {
-            "title": "5 Stocks I Like More Than Nvidia for 2027",
+            "title": "Broadcom reportedly lending Oracle $15.7B to buy OpenAI chips",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/broadcom-reportedly-lending-oracle-157b-to-buy-openai-chips-141846467.html"
+          },
+          {
+            "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
+          },
+          {
+            "title": "Not Nvidia. Not AMD. This Is the AI Computing Stock I'm Eyeing in 2027.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/30/5-stocks-i-like-more-than-nvidia-for-2027/"
+            "url": "https://www.fool.com/investing/2026/12/30/not-nvidia-not-amd-this-is-the-ai-computing-stock-i-m-eyeing-in-2027/"
           },
           {
-            "title": "Oracle Reportedly Seeks $16B Loan To Buy OpenAI’s AI Chips After Saying No More Capital Raises Till 2030 – ORCL Stock Heads For Worst Year Since 2001",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/oracle-reportedly-seeks-16b-loan-to-buy-openais-ai-chips/cNdy8kXRafq"
+            "title": "Even if Micron’s 2027 Profits “Go Down 50%,” It Would Still Out-Earn Broadcom. So Which One Is Mispriced?",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/even-if-microns-2027-profits-go-down-50-it-would-still-out-earn-broadcom-so-which-one-is-mispriced?ref=yahoofinance&tlnk=yf-261230-6h56c9jq"
           },
           {
-            "title": "Oracle seeks to borrow up to $16 bln to buy OpenAI’s chips - The Information",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/technology/ai/articles/oracle-seeks-borrow-16-bln-033612825.html"
+            "title": "Nvidia’s AI Chip Dominance Faces a 2027 Inference Test",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/nvidias-ai-chip-dominance-faces-a-2027-inference-test/"
           },
           {
-            "title": "NVDA Vs. AVGO — Strategist Picks Nvidia Over Broadcom Even As The Stocks ‘Work Well As A Pair’",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/nvda-vs-avgo-strategist-picks-nvidia-over-broadcom-stocks-work-well-as-a-pair/cNdyZuKRafn"
-          },
-          {
-            "title": "U.S. stock futures muted after Wall St ends lower; Fed mins awaited",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-muted-wall-003500305.html"
-          },
-          {
-            "title": "3 of My Favorite AI Stocks for 2027",
-            "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/29/3-of-my-favorite-ai-stocks-for-2027/"
+            "title": "Michael Burry Swapped His NVIDIA Calls for Broadcom Last Week. Broadcom Has Climbed 26% in a Month, While NVIDIA Is Falling 3% Today",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/michael-burry-swapped-his-nvidia-calls-for-broadcom-last-week-broadcom-has-climbed-26-in-a-month-while-nvidia-is-falling-3-today/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -11369,13 +11369,6 @@
       },
       "priceHistory": [
         {
-          "date": "2025-12-30",
-          "open": 347.41,
-          "high": 350.1,
-          "low": 346.75,
-          "close": 347.29
-        },
-        {
           "date": "2025-12-31",
           "open": 347.17,
           "high": 347.32,
@@ -11568,7 +11561,7 @@
           "date": "2026-02-10",
           "open": 344.93,
           "high": 345.47,
-          "low": 337.35,
+          "low": 337.36,
           "close": 337.95
         },
         {
@@ -11994,7 +11987,7 @@
         {
           "date": "2026-05-08",
           "open": 417.6,
-          "high": 432.72,
+          "high": 432.73,
           "low": 411.83,
           "close": 427.75
         },
@@ -13124,6 +13117,13 @@
           "high": 405.65,
           "low": 397.5,
           "close": 397.98
+        },
+        {
+          "date": "2026-12-30",
+          "open": 399.75,
+          "high": 402.04,
+          "low": 390.61,
+          "close": 393.69
         }
       ]
     },
@@ -13132,11 +13132,11 @@
       "yfSymbol": "MSFT",
       "market": "US",
       "currency": "USD",
-      "price": 461.84,
-      "changePct": -0.41,
-      "pe": 24.1,
-      "forwardPe": 19.06,
-      "pb": 7.29,
+      "price": 462.17,
+      "changePct": 0.07,
+      "pe": 24.12,
+      "forwardPe": 19.08,
+      "pb": 7.3,
       "evEbitda": 17.01,
       "roePct": 34.22,
       "operatingMarginPct": 47.1,
@@ -13217,34 +13217,34 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "Can Oracle survive its massive AI bet?",
+            "title": "Microsoft's AI chief makes 15 bold predictions for 2027",
             "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/can-oracle-survive-its-massive-ai-bet-184309596.html"
+            "url": "https://finance.yahoo.com/video/microsofts-ai-chief-makes-15-bold-predictions-for-2027-142541753.html"
           },
           {
-            "title": "AI isn't triggering mass layoffs. It's quietly freezing out new grads.",
+            "title": "Microsoft’s AI Monetization Push Is Gaining Momentum. Hedge Funds Are Taking Notice",
+            "publisher": "Insider Monkey",
+            "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-ai-monetization-push-gaining-202211339.html"
+          },
+          {
+            "title": "Nvidia’s AI Chip Dominance Faces a 2027 Inference Test",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2026/12/30/nvidias-ai-chip-dominance-faces-a-2027-inference-test/"
+          },
+          {
+            "title": "Don’t wait: Buy these stocks before a 10–15% rally",
+            "publisher": " TheStreet",
+            "url": "https://www.thestreet.com/video/dont-wait-buy-these-stocks-before-a-10-15-rally"
+          },
+          {
+            "title": "AI threats send CrowdStrike, Okta, and other cybersecurity stocks higher",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/article/ai-threats-send-crowdstrike-okta-and-other-cybersecurity-stocks-higher-191155957.html"
+          },
+          {
+            "title": "Biggest AI takeaways from 2026 and a 2027 look-ahead for pharma and industrial stocks",
             "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/ai-isnt-triggering-mass-layoffs-its-quietly-freezing-out-new-grads-142455120.html"
-          },
-          {
-            "title": "Microsoft's Own Leaders Are Worried About AI. Should Stock Investors Be?",
-            "publisher": "BeInCrypto",
-            "url": "https://beincrypto.com/microsoft-leaders-ai-concerns-spending/?utm_source=yahoo&utm_medium=syndication"
-          },
-          {
-            "title": "After 167%, Palo Alto Networks' Upside Starts Small",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/panw/articles/639739/after-167-palo-alto-networks-upside-starts-small/2026-12-29"
-          },
-          {
-            "title": "Google's Gemini breach: Can AI labs protect their most valuable asset?",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/googles-gemini-breach-can-ai-labs-protect-their-most-valuable-asset-221431581.html"
-          },
-          {
-            "title": "Why IonQ's Sold-Out Year Doesn't Settle The Stock",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/ionq/articles/639811/why-ionq-s-sold-out-year-doesn-t-settle-the-stock/2026-12-29"
+            "url": "https://finance.yahoo.com/video/biggest-ai-takeaways-from-2026-and-a-2027-look-ahead-for-pharma-and-industrial-stocks-184335608.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -14003,13 +14003,6 @@
         "source": "SEC_EDGAR_FULL"
       },
       "priceHistory": [
-        {
-          "date": "2025-12-30",
-          "open": 481.94,
-          "high": 485.65,
-          "low": 481.51,
-          "close": 483.47
-        },
         {
           "date": "2025-12-31",
           "open": 483.83,
@@ -15759,6 +15752,13 @@
           "high": 465.3,
           "low": 459.31,
           "close": 461.84
+        },
+        {
+          "date": "2026-12-30",
+          "open": 460.72,
+          "high": 467.22,
+          "low": 457.77,
+          "close": 462.17
         }
       ]
     },
@@ -15767,11 +15767,11 @@
       "yfSymbol": "AAPL",
       "market": "US",
       "currency": "USD",
-      "price": 343.4,
-      "changePct": -0.1,
-      "pe": 38.24,
-      "forwardPe": 32.48,
-      "pb": 44.52,
+      "price": 339.98,
+      "changePct": -1.0,
+      "pe": 37.86,
+      "forwardPe": 32.16,
+      "pb": 44.08,
       "evEbitda": 29.32,
       "roePct": 142.26,
       "operatingMarginPct": 33.01,
@@ -15852,34 +15852,34 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
-            "title": "Dow, S&P 500, Nasdaq Futures Recover Overnight Ahead Of Fed December Minutes — PANW, RBLX, AAPL, FTNT In Focus",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/dow-sp500-nasdaq-futures-today-cuba-iran-santa-rally-fed-minutes-year-enddow-sp500-nasdaq-futures-today-cuba-iran-santa-rally-fed-minutes-year-end/cNdyNLuRaf8"
+            "title": "Does the AI risk feel 'more existential' for the first time?",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/does-the-ai-risk-feel-more-existential-for-the-first-time-180845781.html"
           },
           {
-            "title": "HPQ Owners Should Watch Profit Per Share, Not P/E",
+            "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html"
+          },
+          {
+            "title": "Wall Street's year-end momentum loss, Cyber risks afoot, Meta's AI Chief in hot water",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/wall-streets-year-end-momentum-loss-cyber-risks-afoot-metas-ai-chief-in-hot-water-150510316.html"
+          },
+          {
+            "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
             "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/hpq/articles/639282/hpq-owners-should-watch-profit-per-share-not-p-e/2026-12-29"
+            "url": "https://www.trefis.com/stock/spy/articles/638875/money-mistakes-are-rarest-at-53-how-do-you-stay-sharp/2026-12-30"
           },
           {
-            "title": "Tim Cook Was Told He’d Be ‘a Fool’ to Leave Compaq for Apple in 1998. Apple Promised to Buy Back His Stock Options for $3 Million if He Wanted Out. He Cashed Them In Early, and They Would Be Worth $27 Billion Today",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/29/tim-cook-was-told-hed-be-a-fool-to-leave-compaq-for-apple-in-1998-apple-promised-to-buy-back-his-stock-options-for-3-million-if-he-wanted-out-he-cashed-them-in-early-and-they-would-be-worth/"
+            "title": "Netflix Stock Fell A Third, Its Business Did Not",
+            "publisher": "Trefis",
+            "url": "https://www.trefis.com/stock/nflx/articles/640151/netflix-stock-fell-a-third-its-business-did-not/2026-12-30"
           },
           {
-            "title": "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/trump-almost-all-chips-are-made-in-china-taiwan-heres-the-downside-scenario-for-tsmc-and-nvidia?ref=yahoofinance&tlnk=yf-261229-ffpm33m9"
-          },
-          {
-            "title": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-picks-bloom-energy-over-213900251.html"
-          },
-          {
-            "title": "Mizuho Sends a Wake-Up Call to Nvidia Stock Investors",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/mizuho-sends-wake-call-nvidia-213705313.html"
+            "title": "Biggest AI takeaways from 2026 and a 2027 look-ahead for pharma and industrial stocks",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/biggest-ai-takeaways-from-2026-and-a-2027-look-ahead-for-pharma-and-industrial-stocks-184335608.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -16638,13 +16638,6 @@
         "source": "SEC_EDGAR_FULL"
       },
       "priceHistory": [
-        {
-          "date": "2025-12-30",
-          "open": 271.86,
-          "high": 273.13,
-          "low": 271.33,
-          "close": 272.13
-        },
         {
           "date": "2025-12-31",
           "open": 272.11,
@@ -18394,6 +18387,13 @@
           "high": 345.18,
           "low": 341.63,
           "close": 343.4
+        },
+        {
+          "date": "2026-12-30",
+          "open": 342.43,
+          "high": 343.18,
+          "low": 338.12,
+          "close": 339.98
         }
       ]
     },
@@ -18402,11 +18402,11 @@
       "yfSymbol": "TSLA",
       "market": "US",
       "currency": "USD",
-      "price": 384.24,
-      "changePct": -0.41,
-      "pe": 422.24,
-      "forwardPe": 177.86,
-      "pb": 17.01,
+      "price": 387.54,
+      "changePct": 0.86,
+      "pe": 425.87,
+      "forwardPe": 179.39,
+      "pb": 17.16,
       "evEbitda": 145.72,
       "roePct": 3.84,
       "operatingMarginPct": 3.4,
@@ -18451,10 +18451,10 @@
           {
             "period": "0q",
             "current": 0.50388,
-            "d7": 0.5033,
-            "d30": 0.49897,
-            "d60": 0.49431,
-            "d90": 0.49376
+            "d7": 0.50388,
+            "d30": 0.50473,
+            "d60": 0.50008,
+            "d90": 0.48331
           },
           {
             "period": "+1q",
@@ -18467,18 +18467,18 @@
           {
             "period": "0y",
             "current": 1.72755,
-            "d7": 1.72745,
-            "d30": 1.72424,
-            "d60": 1.75579,
-            "d90": 1.77518
+            "d7": 1.72755,
+            "d30": 1.72866,
+            "d60": 1.72424,
+            "d90": 1.74712
           },
           {
             "period": "+1y",
             "current": 2.16031,
-            "d7": 2.16499,
-            "d30": 2.15922,
-            "d60": 2.18911,
-            "d90": 2.29233
+            "d7": 2.16031,
+            "d30": 2.16378,
+            "d60": 2.15922,
+            "d90": 2.25916
           }
         ],
         "guidance": []
@@ -18487,34 +18487,34 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "Amazon Ousts Tesla As Tom Lee’s Top Mag 7 Bet Ahead Of 2027 — Ron Baron Sees $100K Annual Revenue Per Robotaxi",
+            "title": "Tesla is headed for its biggest annual stock decline since 2022",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/article/tesla-is-headed-for-its-biggest-annual-stock-decline-since-2022-153234891.html"
+          },
+          {
+            "title": "Elon Musk's golden rule that he wants SpaceX, Tesla employees to follow",
+            "publisher": "Yahoo Finance Video",
+            "url": "https://finance.yahoo.com/video/elon-musks-golden-rule-that-he-wants-spacex-tesla-employees-to-follow-150806293.html"
+          },
+          {
+            "title": "Elon Musk just revealed what makes Tesla and SpaceX different from other companies",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/markets/article/elon-musk-just-revealed-what-makes-tesla-and-spacex-different-from-other-companies-134051367.html"
+          },
+          {
+            "title": "Tesla is on the cusp of record annual sales after 2 years of declines",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/article/tesla-is-on-the-cusp-of-record-annual-sales-after-2-years-of-declines-120000552.html"
+          },
+          {
+            "title": "Musk: “Tesla Shanghai Is Incredible.” It Built 1 Million Cars in 2026, and a Record Year Is in Reach",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/musk-tesla-shanghai-is-incredible-it-built-1-million-cars-in-2026-and-a-record-year-is-in-reach?ref=yahoofinance&tlnk=yf-261230-68vcx88m"
+          },
+          {
+            "title": "Elon Musk Clarifies That He Cut Off Anthropic Usage At SpaceX Over ‘Tainted Data’",
             "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/amazon-ousts-tesla-tom-lee-top-mag-7-bet-2027-ron-baron-100k-annual-revenue-per-robotaxi/cNdyl9qRafS"
-          },
-          {
-            "title": "Toyota Could Challenge GM For US Market Lead By 2027, Hyundai Eyes Ford’s Spot, Says Former Ford CEO",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/toyota-could-challenge-gm-for-us-market-lead-by-2027-hyundai-eyes-ford-s-spot-says-former-ford-ceo/cNdy0UDRafh"
-          },
-          {
-            "title": "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip",
-            "publisher": "Stocktwits",
-            "url": "https://stocktwits.com/news-articles/markets/equity/tesla-q4-deliveries-forecast-to-rise-15-yo-y-despite-slight-sequential-dip/cNdy0v5RafW"
-          },
-          {
-            "title": "Elon Musk Says Manually Driving a Gas Car Will Be ‘Like Riding a Horse While Using a Flip Phone’ as Autonomous EVs Take Over Nearly 100% of Miles",
-            "publisher": "Benzinga",
-            "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-manually-driving-223005397.html"
-          },
-          {
-            "title": "Cathie Wood Bet $5 Million on Herself at an Age When Most Americans Are Planning for Retirement",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/29/cathie-wood-bet-5-million-on-herself-at-an-age-when-most-americans-are-planning-for-retirement/"
-          },
-          {
-            "title": "Elon Musk Gets Major Court Decision After 8 Years",
-            "publisher": "GuruFocus.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-gets-major-court-213201463.html"
+            "url": "https://stocktwits.com/news-articles/markets/equity/elon-musk-clarifies-that-he-cut-off-anthropic-usage-at-space-x-over-tainted-data/cNdzOLtRaXG"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -19273,13 +19273,6 @@
         "source": "SEC_EDGAR_FULL"
       },
       "priceHistory": [
-        {
-          "date": "2025-12-30",
-          "open": 461.09,
-          "high": 463.12,
-          "low": 453.83,
-          "close": 454.43
-        },
         {
           "date": "2025-12-31",
           "open": 456.1,
@@ -21029,6 +21022,13 @@
           "high": 389.6,
           "low": 382.97,
           "close": 384.24
+        },
+        {
+          "date": "2026-12-30",
+          "open": 388.0,
+          "high": 390.5,
+          "low": 382.33,
+          "close": 387.54
         }
       ]
     }
