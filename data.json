@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T21:02:01.837862+00:00",
+  "updatedAt": "2027-01-01T05:46:47.802108+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2026-12-31T21:02:01.837874+00:00",
+    "updatedAt": "2027-01-01T05:46:47.802123+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -15,8 +15,8 @@
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
-      "price": 7265.43,
-      "return1YPct": 5.93
+      "price": 7265.61,
+      "return1YPct": 5.94
     },
     {
       "symbol": "^IXIC",
@@ -27,8 +27,8 @@
     {
       "symbol": "GC=F",
       "name": "Altın",
-      "price": 3587.8,
-      "return1YPct": -17.35
+      "price": 3596.7,
+      "return1YPct": -16.93
     },
     {
       "symbol": "^TNX",
@@ -39,8 +39,8 @@
     {
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
-      "price": 51.83,
-      "return1YPct": 20.67
+      "price": 51.84,
+      "return1YPct": 20.57
     }
   ],
   "stocks": [
@@ -54,12 +54,12 @@
       "pe": 14.48,
       "forwardPe": 8.1,
       "pb": 12.17,
-      "evEbitda": 13.33,
+      "evEbitda": 13.15,
       "roePct": 117.36,
       "operatingMarginPct": 66.08,
       "debtToEquity": 0.15,
       "revenueGrowthPct": 103.2,
-      "dividendYield": 73.0,
+      "dividendYield": 74.0,
       "payoutRatio": 5.59,
       "expectations": {
         "targetLow": 135.0,
@@ -134,34 +134,34 @@
         "nextEarnings": "2027-02-24",
         "news": [
           {
-            "title": "Growth stocks got punched in the mouth in 2026. Don't count them out.",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/growth-stocks-got-punched-in-the-mouth-in-2026-dont-count-them-out-131902149.html"
-          },
-          {
-            "title": "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/nvidia-lost-the-stock-market-crown-history-says-that-usually-ends-in-a-rebound-chart-of-the-day-110000278.html"
-          },
-          {
-            "title": "Prediction: A $10,000 Investment in Nvidia on the First Trading Day of 2027 Will Be Worth This Much by Year's End",
+            "title": "Should You Forget IonQ and Buy This Other Quantum Computing Stock Instead?",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/31/prediction-a-usd10-000-investment-in-nvidia-on-the-first-trading-day-of-2027-will-be-worth-this-much-by-year-s-end/"
+            "url": "https://www.fool.com/investing/2027/01/01/should-you-forget-ionq-and-buy-this-other-quantum-computing-stock-instead/"
           },
           {
-            "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
-            "publisher": "Investing.com",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html"
+            "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
+            "publisher": "Benzinga",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html"
           },
           {
-            "title": "Rocket Lab's Biggest Business Isn't Rockets",
+            "title": "Should You Sell the Semiconductor ETF After One of Its Worst Quarters Ever?",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/31/rocket-lab-s-biggest-business-isn-t-rockets/"
+            "url": "https://www.fool.com/investing/2026/12/31/should-you-sell-the-semiconductor-etf-after-one-of-its-worst-quarters-ever/"
           },
           {
-            "title": "My Top 3 Dividend Stocks to Buy for 2027 and Hold Forever",
+            "title": "Quanta Services' $63.7 Billion Backlog, Explained",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2026/12/31/my-top-3-dividend-stocks-to-buy-for-2027-and-hold-forever/"
+            "url": "https://www.fool.com/investing/2026/12/31/quanta-services-637-billion-backlog-explained/"
+          },
+          {
+            "title": "Why JetBlue Stock Dived by Almost 14% Today",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2026/12/31/why-jetblue-stock-dived-by-almost-14-today/"
+          },
+          {
+            "title": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
+            "publisher": "Benzinga",
+            "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -1078,7 +1078,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.23,
+          "low": 171.24,
           "close": 173.51
         },
         {
@@ -1548,7 +1548,7 @@
           "open": 217.7,
           "high": 222.88,
           "low": 214.09,
-          "close": 219.93
+          "close": 219.92
         },
         {
           "date": "2026-05-13",
@@ -2672,7 +2672,7 @@
         },
         {
           "date": "2026-12-31",
-          "open": 135.46,
+          "open": 135.45,
           "high": 136.64,
           "low": 133.91,
           "close": 134.85
@@ -2684,17 +2684,17 @@
       "yfSymbol": "ORCL",
       "market": "US",
       "currency": "USD",
-      "price": 111.01,
-      "changePct": -2.12,
-      "pe": 18.94,
-      "forwardPe": 10.21,
+      "price": 111.04,
+      "changePct": -2.1,
+      "pe": 18.95,
+      "forwardPe": 10.22,
       "pb": 4.57,
-      "evEbitda": 12.98,
+      "evEbitda": 12.79,
       "roePct": 31.64,
       "operatingMarginPct": 35.27,
       "debtToEquity": 2.3,
       "revenueGrowthPct": 37.6,
-      "dividendYield": 176.0,
+      "dividendYield": 180.0,
       "payoutRatio": 34.13,
       "expectations": {
         "targetLow": 100.0,
@@ -2769,9 +2769,9 @@
         "nextEarnings": "2027-03-11",
         "news": [
           {
-            "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
+            "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw"
           },
           {
             "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
@@ -2789,14 +2789,14 @@
             "url": "https://247wallst.com/investing/2026/12/31/broadcoms-reported-15-7b-oracle-deal-locks-out-nvidia-buy-the-custom-silicon-breakout/"
           },
           {
+            "title": "Amazon Is the Only Hyperscaler Beating the Nasdaq-100 in 2026. Here’s Why.",
+            "publisher": "Barchart",
+            "url": "https://www.barchart.com/story/news/9496819/amazon-is-the-only-hyperscaler-beating-the-nasdaq-100-in-2026-heres-why"
+          },
+          {
             "title": "What Are IBM Stock Bears Missing?",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/ibm/articles/640775/what-are-ibm-stock-bears-missing/2026-12-31"
-          },
-          {
-            "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Jalapeño Chips. Cerebras Is the Real Loser",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-jalapeno-chips-cerebras-is-the-real-loser?ref=yahoofinance&tlnk=yf-261231-fc9h37fx"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ORCL"
@@ -3580,7 +3580,7 @@
           "date": "2026-01-07",
           "open": 192.72,
           "high": 193.09,
-          "low": 189.46,
+          "low": 189.47,
           "close": 190.29
         },
         {
@@ -5310,7 +5310,7 @@
           "open": 112.87,
           "high": 113.76,
           "low": 109.5,
-          "close": 111.01
+          "close": 111.04
         }
       ]
     },
@@ -5324,7 +5324,7 @@
       "pe": null,
       "forwardPe": -31.77,
       "pb": 7.1,
-      "evEbitda": 17.67,
+      "evEbitda": 17.43,
       "roePct": -63.95,
       "operatingMarginPct": -0.47,
       "debtToEquity": 16.45,
@@ -7846,7 +7846,7 @@
           "date": "2026-12-31",
           "open": 53.15,
           "high": 53.94,
-          "low": 50.95,
+          "low": 50.7,
           "close": 51.57
         }
       ]
@@ -7859,9 +7859,9 @@
       "price": 24.83,
       "changePct": -1.43,
       "pe": null,
-      "forwardPe": -16.36,
+      "forwardPe": -16.49,
       "pb": 4.32,
-      "evEbitda": -19.32,
+      "evEbitda": -19.1,
       "roePct": -43.23,
       "operatingMarginPct": -393.35,
       "debtToEquity": 1.9,
@@ -7870,10 +7870,10 @@
       "payoutRatio": null,
       "expectations": {
         "targetLow": 25.0,
-        "targetMean": 53.32308,
+        "targetMean": 52.15714,
         "targetHigh": 108.0,
-        "targetMedian": 44.0,
-        "analystCount": 13,
+        "targetMedian": 43.5,
+        "analystCount": 14,
         "recommendation": "buy",
         "surprises": [
           {
@@ -7920,17 +7920,17 @@
           },
           {
             "period": "0y",
-            "current": -2.30338,
-            "d7": -2.29958,
-            "d30": -2.29386,
+            "current": -2.29301,
+            "d7": -2.30338,
+            "d30": -2.29958,
             "d60": -2.29385,
             "d90": -2.28385
           },
           {
             "period": "+1y",
-            "current": -1.80514,
-            "d7": -1.74328,
-            "d30": -1.64953,
+            "current": -1.77062,
+            "d7": -1.80514,
+            "d30": -1.74328,
             "d60": -1.27824,
             "d90": -1.10157
           }
@@ -10496,19 +10496,19 @@
       "pe": 41.55,
       "forwardPe": 12.56,
       "pb": 16.45,
-      "evEbitda": 29.93,
+      "evEbitda": 29.42,
       "roePct": 46.92,
       "operatingMarginPct": 51.74,
       "debtToEquity": 0.52,
       "revenueGrowthPct": 96.7,
-      "dividendYield": 73.0,
+      "dividendYield": 74.0,
       "payoutRatio": 27.93,
       "expectations": {
         "targetLow": 350.0,
-        "targetMean": 502.06512,
+        "targetMean": 504.2839,
         "targetHigh": 690.0,
         "targetMedian": 490.0,
-        "analystCount": 47,
+        "analystCount": 46,
         "recommendation": "strong_buy",
         "surprises": [
           {
@@ -10545,35 +10545,35 @@
         "epsTrend": [
           {
             "period": "0q",
-            "current": 4.26137,
-            "d7": 4.08578,
+            "current": 4.26172,
+            "d7": 4.26137,
             "d30": 4.08779,
-            "d60": 4.08301,
-            "d90": 4.07566
+            "d60": 4.08779,
+            "d90": 4.07938
           },
           {
             "period": "+1q",
-            "current": 4.62332,
-            "d7": 4.46566,
-            "d30": 4.47971,
-            "d60": 4.46915,
-            "d90": 4.46027
+            "current": 4.62402,
+            "d7": 4.62332,
+            "d30": 4.4735,
+            "d60": 4.47971,
+            "d90": 4.46513
           },
           {
             "period": "0y",
-            "current": 19.75174,
-            "d7": 19.7541,
+            "current": 19.74802,
+            "d7": 19.75174,
             "d30": 19.39576,
             "d60": 19.39576,
-            "d90": 19.35783
+            "d90": 19.36487
           },
           {
             "period": "+1y",
-            "current": 30.80855,
-            "d7": 30.68706,
-            "d30": 30.50431,
+            "current": 30.78443,
+            "d7": 30.80855,
+            "d30": 30.18451,
             "d60": 30.36103,
-            "d90": 30.29366
+            "d90": 30.273
           }
         ],
         "guidance": []
@@ -10581,6 +10581,26 @@
       "events": {
         "nextEarnings": "2027-03-03",
         "news": [
+          {
+            "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
+            "publisher": "Benzinga",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html"
+          },
+          {
+            "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw"
+          },
+          {
+            "title": "Why Credo Technology Group Holding (CRDO) Is Getting Attention Today",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/why-credo-technology-group-holding-210835166.html"
+          },
+          {
+            "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html"
+          },
           {
             "title": "OpenAI’s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
             "publisher": "TIKR",
@@ -10590,26 +10610,6 @@
             "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31"
-          },
-          {
-            "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/arista-is-up-74-in-2026-at-record-highs-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261231-pc9mqv48"
-          },
-          {
-            "title": "In 2028, Anthropic “Will Be Broadcom’s Largest Customer,” per Gil Luria. Broadcom’s Growth Now Rides on Two AI Labs",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/in-2028-anthropic-will-be-broadcoms-largest-customer-per-gil-luria-broadcoms-growth-now-rides-on-two-ai-labs?ref=yahoofinance&tlnk=yf-261231-75hrr8wq"
-          },
-          {
-            "title": "Broadcom’s Reported $15.7B Oracle Deal Locks Out Nvidia—Buy the Custom Silicon Breakout",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/31/broadcoms-reported-15-7b-oracle-deal-locks-out-nvidia-buy-the-custom-silicon-breakout/"
-          },
-          {
-            "title": "OpenAI Is Getting Its Own Chips. CoreWeave Holds Up to $22.4 Billion of Its Contracts",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/openai-is-getting-its-own-chips-coreweave-holds-up-to-22-4-billion-of-its-contracts?ref=yahoofinance&tlnk=yf-261231-prqg257c"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AVGO"
@@ -13122,7 +13122,7 @@
           "date": "2026-12-31",
           "open": 390.65,
           "high": 391.85,
-          "low": 385.26,
+          "low": 385.25,
           "close": 386.85
         }
       ]
@@ -13135,14 +13135,14 @@
       "price": 457.31,
       "changePct": -1.05,
       "pe": 23.87,
-      "forwardPe": 18.88,
+      "forwardPe": 18.84,
       "pb": 7.22,
-      "evEbitda": 17.02,
+      "evEbitda": 16.85,
       "roePct": 34.22,
       "operatingMarginPct": 47.1,
       "debtToEquity": 0.28,
       "revenueGrowthPct": 18.8,
-      "dividendYield": 85.0,
+      "dividendYield": 86.0,
       "payoutRatio": 19.0,
       "expectations": {
         "targetLow": 440.0,
@@ -13217,9 +13217,14 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
+            "title": "Microsoft (MSFT) Declines More Than Market: Some Information for Investors",
+            "publisher": "Zacks",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-declines-more-market-214503765.html"
+          },
+          {
+            "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/opinion-the-next-bailout-will-be-for-altman-huang-and-nadella-per-scott-galloway-nvidia-and-microsoft-holders-should-worry?ref=yahoofinance&tlnk=yf-261231-pg2xf73c"
           },
           {
             "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
@@ -13240,11 +13245,6 @@
             "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/31/big-techs-1-2-trillion-spending-bill-for-2027-beats-the-rest-of-the-sp-500-put-together/"
-          },
-          {
-            "title": "Tesla’s (TSLA) Global EV and Charging Infrastructure Supports Its Competitive Position",
-            "publisher": "Insider Monkey",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-global-ev-charging-181104800.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -15757,7 +15757,7 @@
           "date": "2026-12-31",
           "open": 461.39,
           "high": 462.6,
-          "low": 452.99,
+          "low": 452.97,
           "close": 457.31
         }
       ]
@@ -15772,7 +15772,7 @@
       "pe": 37.56,
       "forwardPe": 31.91,
       "pb": 43.74,
-      "evEbitda": 29.03,
+      "evEbitda": 28.81,
       "roePct": 142.26,
       "operatingMarginPct": 33.01,
       "debtToEquity": 0.84,
@@ -15862,9 +15862,14 @@
             "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html"
           },
           {
-            "title": "6 predictions for 2027: Volatility, Fed woes, OpenAI booming, and more",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/technology/article/6-predictions-for-2027-volatility-fed-woes-openai-booming-and-more-110000659.html"
+            "title": "Apple (AAPL) Is Carrying A Record $14.5 Billion Of Inventory",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-carrying-record-14-001111132.html"
+          },
+          {
+            "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/coverage/better-buy/2026/12/31/mercadolibre-vs-shopify-which-stock-is-a-better-buy-for-2027/"
           },
           {
             "title": "Apple’s $249 AirPods may be causing an unexpected iPhone problem",
@@ -15875,11 +15880,6 @@
             "title": "How the Mag 7 became the Lag 7 in 2026",
             "publisher": "Investing.com",
             "url": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html"
-          },
-          {
-            "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
-            "publisher": "Benzinga",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/congresswoman-bought-sold-millions-stocks-193008474.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18391,7 +18391,7 @@
         {
           "date": "2026-12-31",
           "open": 339.94,
-          "high": 340.22,
+          "high": 340.23,
           "low": 335.1,
           "close": 337.33
         }
@@ -18404,10 +18404,10 @@
       "currency": "USD",
       "price": 389.99,
       "changePct": 0.63,
-      "pe": 428.56,
-      "forwardPe": 180.53,
+      "pe": 433.32,
+      "forwardPe": 180.13,
       "pb": 17.27,
-      "evEbitda": 146.99,
+      "evEbitda": 147.94,
       "roePct": 3.84,
       "operatingMarginPct": 3.4,
       "debtToEquity": 0.18,
@@ -18458,11 +18458,11 @@
           },
           {
             "period": "+1q",
-            "current": 0.45933,
-            "d7": 0.45533,
-            "d30": 0.46,
+            "current": 0.45667,
+            "d7": 0.45933,
+            "d30": 0.45643,
             "d60": 0.46,
-            "d90": 0.52414
+            "d90": 0.5005
           },
           {
             "period": "0y",
@@ -18474,7 +18474,7 @@
           },
           {
             "period": "+1y",
-            "current": 2.16031,
+            "current": 2.15414,
             "d7": 2.16031,
             "d30": 2.16378,
             "d60": 2.15922,
@@ -18486,6 +18486,11 @@
       "events": {
         "nextEarnings": "2027-01-27",
         "news": [
+          {
+            "title": "Tesla stock suffers second-worst annual decline of all time",
+            "publisher": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html"
+          },
           {
             "title": "Tesla debuts Optimus V3 in action",
             "publisher": "Yahoo Finance",
@@ -18502,19 +18507,14 @@
             "url": "https://finance.yahoo.com/video/oil-prices-climb-copper-prices-surge-and-more-rate-hikes-could-be-in-the-feds-future-144103788.html"
           },
           {
-            "title": "Tesla’s Robotaxi Fleet Passes 20 Million Autonomous Miles. So When Do the Miles Show Up in Revenue?",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/teslas-robotaxi-fleet-passes-20-million-autonomous-miles-so-when-do-the-miles-show-up-in-revenue?ref=yahoofinance&tlnk=yf-261231-jhx96934"
+            "title": "What Does Tesla (TSLA) Face From The 15 Year China Car Ban?",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/economy/policy/articles/does-tesla-tsla-face-15-050859706.html"
           },
           {
-            "title": "Musk: Grok Is “Exceeding All Publicly Released Frontier Models” on Some Tests. Grok 5’s Beta Must Prove It",
-            "publisher": "TIKR",
-            "url": "https://www.tikr.com/blog/musk-grok-is-exceeding-all-publicly-released-frontier-models-on-some-tests-grok-5s-beta-must-prove-it?ref=yahoofinance&tlnk=yf-261231-cx8ff392"
-          },
-          {
-            "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
-            "publisher": "Trefis",
-            "url": "https://www.trefis.com/stock/spy/articles/638201/us-growth-may-slow-to-0-8-as-the-fed-raises-rates-is-your-s-p-500-fund-safe/2026-12-31"
+            "title": "China just handed Tesla a battery problem",
+            "publisher": "TheStreet",
+            "url": "https://www.thestreet.com/automotive/china-just-handed-tesla-a-battery-problem"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
@@ -21025,7 +21025,7 @@
         },
         {
           "date": "2026-12-31",
-          "open": 387.36,
+          "open": 387.48,
           "high": 393.19,
           "low": 383.6,
           "close": 389.99
