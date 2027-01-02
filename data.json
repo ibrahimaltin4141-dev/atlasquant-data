@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T21:02:21.044056+00:00",
+  "updatedAt": "2027-01-02T05:29:53.862198+00:00",
   "macro": {
     "source": "FRED",
-    "updatedAt": "2027-01-01T21:02:21.044065+00:00",
+    "updatedAt": "2027-01-02T05:29:53.862203+00:00",
     "fedDate": "2026-11-01",
     "fedFundsRate": 3.88,
     "cpiDate": "2026-11-01",
@@ -39,8 +39,8 @@
     {
       "symbol": "USDTRY=X",
       "name": "USD/TRY",
-      "price": 51.84,
-      "return1YPct": 20.57
+      "price": 51.79,
+      "return1YPct": 20.46
     }
   ],
   "stocks": [
@@ -134,34 +134,34 @@
         "nextEarnings": "2027-02-24",
         "news": [
           {
-            "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html"
-          },
-          {
-            "title": "2 Quantum Computing Stocks That Could Help Make You a Fortune",
+            "title": "Vanguard's Growth ETF Finished 2026 Within a Penny of Where It Started. Here's Why I Think That's Good News for Buyers.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2027/01/01/2-quantum-computing-stocks-that-could-help-make-you-a-fortune/"
+            "url": "https://www.fool.com/investing/2027/01/01/vanguard-s-growth-etf-finished-2026-within-a-penny-of-where-it-started-here-s-why-i-think-that-s-good-news-for-buyers/"
           },
           {
-            "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+            "title": "Nvidia Is Down 28% for 2026. Here's What History Says About the Year After a Down Year. (Hint: It's a Smart Time to Buy)",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
+            "url": "https://www.fool.com/investing/2027/01/01/nvidia-is-down-28-for-2026-heres-what-history-says-about-the-year-after-a-down-year/"
           },
           {
-            "title": "Uranium Fell From $136 a Pound to $18 After Its Last Boom. Here's What Happened to Cameco Shareholders.",
+            "title": "Cathie Wood dumped Nvidia stock for $1 billion tech bet in 2026",
+            "publisher": "TheStreet",
+            "url": "https://www.thestreet.com/investing/stocks/cathie-wood-dumped-nvidia-stock-1-billion-tech-bet-2026"
+          },
+          {
+            "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2027/01/01/uranium-fell-from-136-a-pound-to-18-after-its-last-boom-heres-what-happened-to-cameco-shareholders/"
+            "url": "https://www.fool.com/investing/2027/01/01/microsoft-costco-and-micron-have-gone-decades-without-a-stock-split-here-s-the-one-i-think-goes-first/"
           },
           {
-            "title": "How to Invest in Rare Earths in 2027: 3 Stocks to Know",
+            "title": "Inflation Is Running Hot. 3 Ways Retirees Can Protect Their Income in 2027.",
             "publisher": "Motley Fool",
-            "url": "https://www.fool.com/investing/2027/01/01/how-to-invest-in-rare-earths-in-2027-3-stocks-to-know/"
+            "url": "https://www.fool.com/retirement/2027/01/01/inflation-is-running-hot-3-ways-retirees-can-protect-their-income-in-2027/"
           },
           {
-            "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
-            "publisher": "Benzinga",
-            "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html"
+            "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/technology/articles/nvidia-stock-california-tech-shares-001231102.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=NVDA"
@@ -1078,7 +1078,7 @@
           "date": "2026-02-04",
           "open": 178.76,
           "high": 178.87,
-          "low": 171.24,
+          "low": 171.23,
           "close": 173.51
         },
         {
@@ -1548,7 +1548,7 @@
           "open": 217.7,
           "high": 222.88,
           "low": 214.09,
-          "close": 219.92
+          "close": 219.93
         },
         {
           "date": "2026-05-13",
@@ -2769,6 +2769,11 @@
         "nextEarnings": "2027-03-11",
         "news": [
           {
+            "title": "PFF Charges 0.45% and Yields About 6.4%. Global X’s Preferred Stock ETF Charges 0.23% and Yields About 7.3%",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/etf/2027/01/01/pff-charges-0-45-and-yields-about-6-4-global-xs-preferred-stock-etf-charges-0-23-and-yields-about-7-3/"
+          },
+          {
             "title": "Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?",
             "publisher": "Motley Fool",
             "url": "https://www.fool.com/investing/2027/01/01/oracle-vs-alphabet-which-is-the-better-ai-cloud-stock-to-own-for-the-next-3-years/"
@@ -2792,11 +2797,6 @@
             "title": "“Single Best Long Idea” for 2027: Bloom Energy Ripped 137% in 2026. Is It Too Late to Buy?",
             "publisher": "TIKR",
             "url": "https://www.tikr.com/blog/single-best-long-idea-for-2027-bloom-energy-ripped-137-in-2026-is-it-too-late-to-buy?ref=yahoofinance&tlnk=yf-270101-8c4g49h9"
-          },
-          {
-            "title": "Oracle (ORCL) Stock May Be 41% Undervalued Despite Fresh AI Chip Financing",
-            "publisher": "Simply Wall St.",
-            "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-stock-may-41-130707472.html"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ORCL"
@@ -3580,7 +3580,7 @@
           "date": "2026-01-07",
           "open": 192.72,
           "high": 193.09,
-          "low": 189.46,
+          "low": 189.47,
           "close": 190.29
         },
         {
@@ -7946,6 +7946,11 @@
             "url": "https://247wallst.com/investing/2027/01/01/you-cant-compete-against-a-terrestrial-network-with-satellite-verizons-ceo-on-spacex/"
           },
           {
+            "title": "Why This Quarter Could Be the Season to Speculate on AST SpaceMobile (ASTS) Stock",
+            "publisher": "Barchart",
+            "url": "https://www.barchart.com/story/news/9506211/why-this-quarter-could-be-the-season-to-speculate-on-ast-spacemobile-asts-stock"
+          },
+          {
             "title": "ASTS Stock Fell 66% Despite Carrier Deal As Debt Swelled",
             "publisher": "Trefis",
             "url": "https://www.trefis.com/stock/asts/articles/640675/what-matters-now-for-asts-stock/2026-12-31"
@@ -7964,11 +7969,6 @@
             "title": "Sell AST SpaceMobile Near $25: Howard Marks’ Cycle Warning Flags the One Dilution Clue Most Retail Bulls Are Ignoring",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2026/12/31/sell-ast-spacemobile-near-25-howard-marks-cycle-warning-flags-the-one-dilution-clue-most-retail-bulls-are-ignoring/"
-          },
-          {
-            "title": "The $1 Trillion Satellite Opportunity Behind ASTS",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2026/12/31/the-1-trillion-satellite-opportunity-behind-asts/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=ASTS"
@@ -13217,6 +13217,21 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
+            "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2027/01/01/microsoft-costco-and-micron-have-gone-decades-without-a-stock-split-here-s-the-one-i-think-goes-first/"
+          },
+          {
+            "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+            "publisher": "Fortune",
+            "url": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html"
+          },
+          {
+            "title": "Steve Ballmer Was 24 in 1980 When He Told His Parents He Was Leaving Stanford for a Software Company. His Father Asked What Software Was. His Microsoft Stake Is Now Worth About $150 Billion",
+            "publisher": "24/7 Wall St.",
+            "url": "https://247wallst.com/investing/2027/01/01/steve-ballmer-was-24-in-1980-when-he-told-his-parents-he-was-leaving-stanford-for-a-software-company-his-father-asked-what-software-was-his-microsoft-stake-is-now-worth-about-150-billion/"
+          },
+          {
             "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
             "publisher": "Motley Fool",
             "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
@@ -13230,21 +13245,6 @@
             "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
             "publisher": "24/7 Wall St.",
             "url": "https://247wallst.com/investing/2027/01/01/everyone-is-chasing-flashy-ai-while-apple-collects-a-toll-on-two-billion-devices-im-still-buying/"
-          },
-          {
-            "title": "$6K/month teaching Microsoft Excel",
-            "publisher": "Starter Story",
-            "url": "https://starterstory.videonest.co/videos/1787633/6k-month-teaching-microsoft-excel-iX2hC3YLw3"
-          },
-          {
-            "title": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2027/01/01/big-short-steve-eisman-warned-coreweave-could-go-bankrupt-brad-gerstner-just-called-it-too-cheap-to-ignore/"
-          },
-          {
-            "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2027/01/01/a-congressman-on-the-panel-investigating-nvidia-just-sold-nvidia-stock/"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=MSFT"
@@ -15852,6 +15852,16 @@
         "nextEarnings": "2027-01-28",
         "news": [
           {
+            "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/corning-will-triple-production-at-harrodsburg-and-grow-its-workforce-50-says-its-ceo?ref=yahoofinance&tlnk=yf-270101-98m939jh"
+          },
+          {
+            "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
+            "publisher": "Simply Wall St.",
+            "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html"
+          },
+          {
             "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
             "publisher": "Motley Fool",
             "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
@@ -15867,19 +15877,9 @@
             "url": "https://247wallst.com/investing/2027/01/01/everyone-is-chasing-flashy-ai-while-apple-collects-a-toll-on-two-billion-devices-im-still-buying/"
           },
           {
-            "title": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2027/01/01/micron-surged-139-in-2026-as-ai-demand-delivered-record-revenue-and-sold-out-its-high-bandwidth-memory-for-2027/"
-          },
-          {
-            "title": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2027/01/01/apple-stock-is-beating-the-sp-500-by-12-points-since-tim-cook-stepped-down/"
-          },
-          {
-            "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock",
-            "publisher": "24/7 Wall St.",
-            "url": "https://247wallst.com/investing/2027/01/01/a-congressman-on-the-panel-investigating-nvidia-just-sold-nvidia-stock/"
+            "title": "Apple Stock Is Treading Water - But This AAPL Play Has Made Serious Money",
+            "publisher": "Barchart",
+            "url": "https://www.barchart.com/story/news/9506594/apple-stock-is-treading-water-but-this-aapl-play-has-made-serious-money"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=AAPL"
@@ -18487,16 +18487,6 @@
         "nextEarnings": "2027-01-27",
         "news": [
           {
-            "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
-            "publisher": "Yahoo Finance",
-            "url": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html"
-          },
-          {
-            "title": "8 bold AI predictions for 2027",
-            "publisher": "Yahoo Finance Video",
-            "url": "https://finance.yahoo.com/video/8-bold-ai-predictions-2027-120000017.html"
-          },
-          {
             "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
             "publisher": "Motley Fool",
             "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
@@ -18515,6 +18505,16 @@
             "title": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
             "publisher": "TIKR",
             "url": "https://www.tikr.com/blog/robots-will-have-10-times-the-memory-of-todays-self-driving-cars-says-microns-ceo-thats-microns-next-wave?ref=yahoofinance&tlnk=yf-270101-gv3q94j7"
+          },
+          {
+            "title": "Tesla Is About to Do Something It Hasn't Done in 3 Years. Is the Stock a Buy?",
+            "publisher": "Motley Fool",
+            "url": "https://www.fool.com/investing/2027/01/01/tesla-is-about-to-do-something-it-hasn-t-done-in-3-years-is-the-stock-a-buy/"
+          },
+          {
+            "title": "Rivian Lost 35% in 2026. Now Its Q4 Deliveries Have to Beat a Record by 31%",
+            "publisher": "TIKR",
+            "url": "https://www.tikr.com/blog/rivian-lost-35-in-2026-now-its-q4-deliveries-have-to-beat-a-record-by-31?ref=yahoofinance&tlnk=yf-270101-4x683499"
           }
         ],
         "filingsUrl": "https://www.sec.gov/edgar/search/#/entityName=TSLA"
